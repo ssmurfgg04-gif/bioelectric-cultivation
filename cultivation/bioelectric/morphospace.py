@@ -25,8 +25,9 @@ def twoheaded_target(n: int, head_v: float = -20.0, trunk_v: float = -50.0,
     """Reprogrammed axis: depolarized zones at BOTH ends (two-headed worm)."""
     t = np.full(n, trunk_v)
     h = int(n * head_fraction)
-    t[:h] = head_v
-    t[-h:] = head_v
+    if h > 0:
+        t[:h] = head_v
+        t[-h:] = head_v
     return t
 
 

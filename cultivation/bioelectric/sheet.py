@@ -75,12 +75,26 @@ class BioelectricSheet:
         out = np.zeros_like(f)
         out[1:-1, :] += f[:-2, :] + f[2:, :]
         out[:, 1:-1] += f[:, :-2] + f[:, 2:]
-        deg = np.full_like(f, 2.0)
-        deg[:, 1:-1] = 4.0
-        deg[0, :] = deg[-1, :] = (2.0 if self.h <= 2 else 3.0)
-        deg[:, 0] = deg[:, -1] = np.minimum(deg[:, 0], 3.0)
-        # corners: degree 2
-        deg[0, 0] = deg[0, -1] = deg[-1, 0] = deg[-1, -1] = 2.0
+        # boundary rows/cols: add the inward neighbor the slices above miss
+        if self.h > 1:
+            out[0, :] += f[1, :]
+            out[-1, :] += f[-2, :]
+        if self.w > 1:
+            out[:, 0] += f[:, 1]
+            out[:, -1] += f[:, -2]
+        # degree = number of existing grid neighbors (interior 4, edge 3,
+        # corner 2; a size-1 axis contributes no neighbors along it)
+        deg = np.full(f.shape, 4.0)
+        if self.h == 1:
+            deg -= 2.0
+        else:
+            deg[0, :] -= 1.0
+            deg[-1, :] -= 1.0
+        if self.w == 1:
+            deg -= 2.0
+        else:
+            deg[:, 0] -= 1.0
+            deg[:, -1] -= 1.0
         return out - deg * f
 
     def settle(self, steps: int = 240, diffusion: float = 0.05,

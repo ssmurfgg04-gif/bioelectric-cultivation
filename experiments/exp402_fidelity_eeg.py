@@ -7,6 +7,7 @@ model's FIDELITY notion (the settled pattern's stability under the
 collective's own noise) map onto REAL human electrophysiology — is a
 human cortical pattern's stability the same KIND of quantity, with the
 same ORDER of drift, as the model's?
+[SCOPE: data are HCP group-average FUNCTIONAL connectivity, not a structural human connectome; transfer claims narrowed per CLAIMS_AUDIT A5 / docs/STATUS.md.]
 
 THE REAL DATA (handoff Section 3: mine what exists): Sleep-EDF, the
 same subject TWO CONSECUTIVE NIGHTS (SC4001: nights SC4001E0 and

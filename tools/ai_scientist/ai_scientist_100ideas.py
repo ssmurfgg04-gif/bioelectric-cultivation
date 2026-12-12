@@ -28,11 +28,13 @@ import time
 TARGET = int(os.environ.get("TARGET_IDEAS", 100))
 ROUND_IDEAS = int(os.environ.get("ROUND_IDEAS", 12))
 MAX_ROUNDS = int(os.environ.get("MAX_ROUNDS", 16))
-TEMPLATE = "/home/z/AI-Scientist/templates/bioelectric_fidelity"
-OUT_DIR = "/home/z/AI-Scientist/results/bioelectric_fidelity"
+AI_SCIENTIST_ROOT = os.environ.get(
+    "AI_SCIENTIST_ROOT", os.path.expanduser("~/AI-Scientist"))
+TEMPLATE = os.path.join(AI_SCIENTIST_ROOT, "templates/bioelectric_fidelity")
+OUT_DIR = os.path.join(AI_SCIENTIST_ROOT, "results/bioelectric_fidelity")
 POOL = os.path.join(OUT_DIR, "pool_checkpoint.json")
 ROUND_CMD = [sys.executable, "-u",
-             "/home/z/AI-Scientist/run_round.py"]
+             os.path.join(AI_SCIENTIST_ROOT, "run_round.py")]
 
 os.makedirs(OUT_DIR, exist_ok=True)
 

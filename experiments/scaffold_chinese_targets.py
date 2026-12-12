@@ -12,7 +12,7 @@ research/chinese_targets_gates.md (the gates in that document are the
 registration; this file is only their carriage).
 
 THE THREE TARGETS (subagent 2-b's deposit,
-/home/z/my-project/research/papers/chinese_planaria_mining.md):
+chinese_planaria_mining.md — external research note, not in this repo):
   T1  metformin 10-point dose ladder, D. japonica, eyespot regeneration
       time in hours, biphasic — Genes 2025, PMID 40282325 (companion
       IJMS 2025, PMID 40806224).

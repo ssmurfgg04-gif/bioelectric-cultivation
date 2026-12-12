@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """exp150 — THE GENERATOR COMPLETION (diversity corpus + emission
 pricing; workstream P; the L127-registered repairs (a)+(b)+(c)).
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 ======================================================================
 PRE-REGISTERED (this docstring written BEFORE the run; the gates are

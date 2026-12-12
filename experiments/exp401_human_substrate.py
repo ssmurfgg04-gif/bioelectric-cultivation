@@ -8,6 +8,7 @@ history register, the composed carrier, the deadline law — are
 universal properties of bioelectric systems, not planarian-specific.
 THE FIRST STEP IS INGESTION: extend the model to a REAL human
 connectome and show the machinery runs on it.
+[SCOPE: data are HCP group-average FUNCTIONAL connectivity, not a structural human connectome; transfer claims narrowed per CLAIMS_AUDIT A5 / docs/STATUS.md.]
 
 THE REAL DATA (handoff Section 3: mine what exists, no new
 experiments): the HCP group-average functional connectome at the

@@ -4,25 +4,37 @@
 Usage: python3 scripts/dispatch_batch.py <batch_id> <workstream> <matrix.json>
   matrix.json: {"include":[{"module":"exp135_walk_chain","args":"--gamma 1","job_id":"B-g1"}, ...]}
 Module must exist on origin/main. Artifacts land as "<batch_id>-<job_id>".
-Token is read from $GITHUB_TOKEN or extracted from the origin remote URL.
+Token comes from $GITHUB_TOKEN or `gh auth token` (never scraped from
+the remote URL, never printed).
 """
-import json, os, re, subprocess, sys
+import json
+import os
+import subprocess
+import sys
+import urllib.request
 
 URL = "https://api.github.com/repos/ssmurfgg04-gif/bioelectric-cultivation/actions/workflows/experiments.yml/dispatches"
 
+
 def token():
-    if os.environ.get("GITHUB_TOKEN"):
-        return os.environ["GITHUB_TOKEN"]
-    remote = subprocess.run(["git", "remote", "get-url", "origin"],
-                            capture_output=True, text=True).stdout
-    m = re.search(r":([A-Za-z0-9_]+)@", remote)
-    if not m:
-        sys.exit("no token: set GITHUB_TOKEN")
-    return m.group(1)
+    tok = os.environ.get("GITHUB_TOKEN")
+    if tok:
+        return tok
+    try:
+        out = subprocess.run(
+            ["gh", "auth", "token"],
+            capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        out = None
+    if out is not None and out.returncode == 0 and out.stdout.strip():
+        return out.stdout.strip()
+    sys.exit("no token: set GITHUB_TOKEN or run `gh auth login`")
+
 
 def main():
     batch_id, workstream, matrix_path = sys.argv[1], sys.argv[2], sys.argv[3]
-    matrix = json.load(open(matrix_path))
+    with open(matrix_path) as fh:
+        matrix = json.load(fh)
     body = json.dumps({"ref": "main", "inputs": {
         "batch_id": batch_id, "workstream": workstream,
         "job_matrix": json.dumps(matrix)}}).encode()
@@ -33,6 +45,6 @@ def main():
     r = urllib.request.urlopen(req)
     print("DISPATCHED", r.status, batch_id, workstream, len(matrix["include"]), "jobs")
 
+
 if __name__ == "__main__":
-    import urllib.request
     main()

@@ -57,6 +57,7 @@ from cultivation.bioelectric.morpho_engineering import (
     target_third_eye, LEVELS,
 )
 from cultivation.bioelectric.morphospace import twoheaded_target
+from cultivation.validation.stats import spearman_exact_p
 from experiments.viz import setup, dump_json, fig_path, PALETTE
 
 import matplotlib.pyplot as plt
@@ -170,7 +171,10 @@ def main(stage: str = "all") -> dict:
 
     nb = [disc[n]["novel_cells"] for n in names]
     err = [1.0 - disc[n]["val_mean"] for n in names]
-    rho, p = spearmanr(nb, err)
+    rho, _p_asymp = spearmanr(nb, err)
+    # exact small-n p (scipy asymptotic t is anti-conservative at n=6;
+    # see docs/REVIEW-stats-fixes.md)
+    p = spearman_exact_p(nb, err)
 
     third_eye = disc["third_eye"]["val_mean"]
     dual_zone = disc["dual_zone"]["val_mean"]

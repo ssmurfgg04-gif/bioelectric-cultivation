@@ -29,32 +29,50 @@ def load_celegans_gap_junctions(prefer: str = "cook2019") -> tuple[np.ndarray, l
     """
     path = os.path.join(DATA_DIR, "herm_full_edgelist.csv")
     if prefer == "cook2019" and os.path.exists(path):
-        edges: dict[tuple[str, str], int] = {}
+        # undirected pair -> list of reported weights. The Cook edgelist
+        # header is Source,Target,Weight,Type (Weight BEFORE Type) and
+        # lists most electrical pairs in BOTH directions with (usually)
+        # the same synapse count — mirrored reports of one undirected
+        # junction, so the pair weight is their mean, not their sum.
+        pair_w: dict[tuple[str, str], list[int]] = {}
         names: set[str] = set()
         with open(path, newline="") as f:
             reader = csv.reader(f)
             header = next(reader, None)
+            cols = [h.strip().lower() for h in header] if header else []
+            def _col(cands, default):
+                for c in cands:
+                    if c in cols:
+                        return cols.index(c)
+                return default
+            i_src = _col(["source"], 0)
+            i_trg = _col(["target"], 1)
+            i_w = _col(["weight", "synapses", "count"], 2)
+            i_typ = _col(["type", "connection type", "kind"], 3)
+            need = max(i_src, i_trg, i_w, i_typ)
             for row in reader:
-                if len(row) < 4:
+                if len(row) <= need:
                     continue
-                src, trg, typ = row[0], row[1], row[2]
-                w = row[3] if len(row) > 3 else "1"
+                src, trg = row[i_src].strip(), row[i_trg].strip()
+                typ = row[i_typ]
                 if "electrical" in typ.lower() or "gap" in typ.lower():
                     try:
-                        weight = int(float(w))
+                        weight = int(float(row[i_w]))
                     except ValueError:
                         weight = 1
-                    edges[(src, trg)] = edges.get((src, trg), 0) + weight
+                    key = (src, trg) if src <= trg else (trg, src)
+                    pair_w.setdefault(key, []).append(weight)
                     names.update((src, trg))
-        if edges:
+        if pair_w:
             names = sorted(names)
             idx = {nm: i for i, nm in enumerate(names)}
             A = np.zeros((len(names), len(names)))
-            for (s, t), w in edges.items():
+            for (s, t), ws in pair_w.items():
                 if s == t:
                     continue
-                A[idx[s], idx[t]] += w
-                A[idx[t], idx[s]] += w  # gap junctions are bidirectional
+                w = float(np.mean(ws))  # mirrored reports of one junction
+                A[idx[s], idx[t]] = w
+                A[idx[t], idx[s]] = w  # gap junctions are bidirectional
             return A, names
 
     path = os.path.join(DATA_DIR, "celegans_connectome.csv")

@@ -62,10 +62,17 @@ information*. Fields: gap junctions, ion channels, voltage-gated gene
 programs. Discreteness: cells occupy Vmem bands whose identity, not proximity,
 gates behavior.
 
-**Modeled here** [MODEL]: the 9/9 Level-1 reproductions; Gompertz mortality
-emerging from three degradation mechanisms (β ≈ 0.090, the human range);
-cross-species lifespan ordering ρ = 1.00; I(V;M) decaying 1.55 → 0.83 bits
-with age; and (new this milestone) the fidelity layer — discrete-state
+**Modeled here** [MODEL]: the 9/9 Level-1 reproductions; Gompertz-form
+mortality emerging from three degradation mechanisms (corrected
+β = 0.054 ± 0.002/yr, exp447 — the original β ≈ 0.090 "human range"
+figure is **WITHDRAWN**, and no model parameter controls β);
+cross-species lifespan ordering ρ = 1.00 **[WITHDRAWN as evidence —
+the species presets are ordered by lifespan by construction
+(CLAIMS_AUDIT A4)]**; I(V;M) decaying 1.55 → 0.44 bits with age in the
+exp5 deposit (`results/exp5_information.json`, MI at age 1.0 =
+0.4426 bits — the older "0.83 bits" figure matches no deposit; the
+pre-P4 framing is superseded by P4, exp454: +0.08 bits beyond noise);
+and (new this milestone) the fidelity layer — discrete-state
 mortality, regional jump corruption, the aging clock (ρ ≈ 0.45), verified
 maintenance ×1.09, regeneration ×1.25, the two-bottleneck law.
 
@@ -430,7 +437,7 @@ PMC10468776, WISH/smFISH, scrape-load dye coupling).
 | Claim | Where it lives |
 |---|---|
 | 9/9 Level-1 biology reproductions | `exp1`, `exp2` |
-| Gompertz emergence (β=0.090), species ranking | `exp3`, `exp4`, sharded sweep (24 runners) |
+| Gompertz form (corrected β=0.054 ± 0.002, exp447; original β=0.090 **WITHDRAWN**), species ranking ρ=1.00 **WITHDRAWN as evidence** (presets ordered by construction) | `exp3`, `exp4`, `exp447` |
 | Information decay I(V;M) | `exp5` |
 | The exp6 negative (and its resolution) | `exp6` → `exp8` |
 | The Level-3 gate: verified > consensus | `exp8` (T3.1b) |

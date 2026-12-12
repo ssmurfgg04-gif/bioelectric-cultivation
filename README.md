@@ -3,7 +3,10 @@
 > ## Status (2026-11-16): exploratory simulation toolkit, claims under audit
 >
 > This repository is a **simulation toolkit plus a set of open
-> hypotheses**. It is not a completed result. An external review
+> hypotheses**. It is not a completed result. **Canonical status:
+> [docs/STATUS.md](docs/STATUS.md)** (distilled status + P1–P10
+> scoreboard; if anything here disagrees with it, STATUS.md +
+> CLAIMS_AUDIT win). An external review
 > ([docs/CLAIMS_AUDIT.md](docs/CLAIMS_AUDIT.md)) re-checked the headline
 > claims:
 >
@@ -58,7 +61,16 @@
   - [DATA_CONTACT.md](docs/DATA_CONTACT.md): wet-lab predictions W1–W5.
   - [ROADMAP.md](docs/ROADMAP.md): what's next.
 - `paper/preprint.md`: draft preprint.
+- [docs/STATUS.md](docs/STATUS.md): canonical current status (stands / withdrawn / narrowed + P1–P10 scoreboard).
+- `human/`: human-FC ingestion layer (`human/substrate.py`) for the exp401+ human-graph runs.
+- `data/`: tracked inputs — human Schaefer-400 functional-connectivity/parcellation `.npy`, PlanformDB `.edb` (PhysioNet data is gitignored/absent).
+- `research/`: literature intake — data-mining notes and raw corpora, pre-experiment research material.
+- `scripts/`: batch operations — fleet dispatch/merge matrices, W5 Node sweeps, figure batch.
+- `scripts_dev/`: dev one-offs — probes/debug scripts, state JSONs and checkpoints, sweep artifacts (plus the load-bearing `verify_m26_bitexact.py`).
+- `tools/`: `codegraph.py` (used by CI) + the `ai_scientist/` idea-generation toolkit.
+- `helix-analysis/`: snapshot analysis of the sibling helix-codec repo + a live stress payload for CI.
 - [docs/HISTORY.md](docs/HISTORY.md): the original night-by-night research log (historical, unaudited).
+- [docs/FALSIFICATION.md](docs/FALSIFICATION.md): the falsification ledger (**historical and unaudited** — predates the 2026-11-16 audit; withdrawn claims may appear unannotated except where bracketed `[AUDIT …]` notes mark them. Check [docs/STATUS.md](docs/STATUS.md) / [docs/CLAIMS_AUDIT.md](docs/CLAIMS_AUDIT.md) before citing).
 
 ## Run
 ```bash

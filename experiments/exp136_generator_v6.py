@@ -2,6 +2,7 @@
 """exp136 — GENERATOR V6: NOVEL-ANATOMY INVENTION (the 101% Stage-3
 generator; the sketch is research/101path_designs.md Section 1, lifted
 into a runnable pre-registration).
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 ======================================================================
 PRE-REGISTERED (this docstring was written BEFORE the first run; the

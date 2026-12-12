@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """exp81 — COMPILER V4: THE GENERATOR (Stage-3's 101% star; continuous
 batch; ledger L62).
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 THE OPEN ITEM (the handoff's compiler list; exp61's successor): v2
 compiled SPECIFIED novel layouts zero-search; v3 closed the corpus

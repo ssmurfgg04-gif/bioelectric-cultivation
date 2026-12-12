@@ -13,6 +13,7 @@ humans (post-stroke motor training): PNS+tDCS +41.3% over double sham;
 PNS(sham)+tDCS -> E_tDCS = 18.6%. THE ADDITIVE PREDICTION = 44.5;
 THE EXCESS = 41.3 − 44.5 = −3.2; THE EXCESS FRACTION = −0.072
 (slightly sub-additive, i.e. APPROXIMATELY ADDITIVE).
+[SCOPE: data are HCP group-average FUNCTIONAL connectivity, not a structural human connectome; transfer claims narrowed per CLAIMS_AUDIT A5 / docs/STATUS.md.]
 
 THE MODEL INSTRUMENT (exp403's landed stressed walk + TWO carrier
 arms, on the human graph, self-contained):

@@ -1,3 +1,13 @@
+> ## ⚠ SUPERSEDED / ARCHIVED — 2026-11-16 audit
+>
+> **The "PROJECT COMPLETE" verdict and all stage percentages in this
+> document (e.g. "~95%", "~90%", "101% PASSED") are WITHDRAWN — no
+> definition of those percentages exists (CLAIMS_AUDIT A7).** This file
+> is retained unchanged below as a historical record of the pre-audit
+> position. **Canonical current status: [docs/STATUS.md](STATUS.md)**,
+> with details in [docs/CLAIMS_AUDIT.md](CLAIMS_AUDIT.md). Do not cite
+> the percentages or the completion verdict from this document.
+
 # PROJECT COMPLETE — bioelectric-cultivation
 
 **Completion date:** 2026-09-21 · **Final HEAD:** `e38b34b` (main) ·

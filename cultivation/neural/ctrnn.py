@@ -49,7 +49,7 @@ class CTRNN:
     def jacobian(self, V: np.ndarray | None = None) -> np.ndarray:
         """Jacobian of the continuous dynamics at state V."""
         V = self.V if V is None else V
-        D = (1 - np.tanh(V) ** 2) / self.tau  # diagonal of d(activation)/dV
+        D = 1 - np.tanh(V) ** 2  # diagonal of d(activation)/dV
         return (-np.eye(self.n) + self.W * D[None, :]) / self.tau
 
     def coherent_drive(self, strength: float, subset: np.ndarray | None = None) -> np.ndarray:

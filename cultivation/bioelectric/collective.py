@@ -658,7 +658,9 @@ class BioElectricCollective:
                 d += 1
                 chain_base = self.theta[src]
                 if g > 0.0:
-                    extrap = anchor + slope * d
+                    # slope is d(theta)/d(index); a backward walk moves to
+                    # decreasing indices, so continuation subtracts it
+                    extrap = anchor - sign * slope * d
                     if gradient_clip and rep_lo < rep_hi:
                         extrap = min(max(extrap, rep_lo), rep_hi)
                     chain_base = (1.0 - g) * chain_base + g * extrap

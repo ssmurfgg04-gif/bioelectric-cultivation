@@ -106,7 +106,8 @@ def linearized_phi(J: np.ndarray, dt: float = 0.1, Q: np.ndarray | None = None) 
     """
     J = np.asarray(J, float)
     n = J.shape[0]
-    A = np.eye(n) + dt * J
+    from scipy.linalg import expm
+    A = expm(dt * J)
     if Q is None:
         Q = np.eye(n) * 0.05
     return phi_integration(A, Q)

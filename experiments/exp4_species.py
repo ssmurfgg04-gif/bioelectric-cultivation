@@ -19,6 +19,7 @@ from scipy.stats import spearmanr
 sys.path.insert(0, ".")
 
 from cultivation.bioelectric.aging import AgingCohort, AgingParams, SPECIES_PRESETS
+from cultivation.validation.stats import spearman_exact
 from experiments.viz import setup, dump_json, fig_path, PALETTE
 
 import matplotlib.pyplot as plt
@@ -52,7 +53,16 @@ def main() -> dict:
 
     finite = [(n, predicted[n], SPECIES_PRESETS[n]["observed_lifespan_yr"])
               for n in predicted if np.isfinite(predicted[n])]
-    rho, pval = spearmanr([f[1] for f in finite], [f[2] for f in finite])
+    # rho computation unchanged; the p-value MUST NOT come from
+    # scipy's spearmanr here: at n=5 with rho=1 its asymptotic
+    # t approximation gives ~1e-24, below the smallest attainable
+    # exact p (two-sided 2/120, one-sided 1/120). Use the exact
+    # permutation p-value (n<=12 no-ties exact; ties/>12 seeded MC).
+    rho, _pval_asymptotic_superseded = spearmanr(
+        [f[1] for f in finite], [f[2] for f in finite])
+    _exact = spearman_exact([f[1] for f in finite], [f[2] for f in finite],
+                            alternative="two-sided")
+    pval = _exact["p"]
     results["predicted_vs_observed"] = [
         {"species": n, "predicted_yr": (None if np.isfinite(p) is False else p),
          "observed_yr": SPECIES_PRESETS[n]["observed_lifespan_yr"]}
@@ -60,6 +70,9 @@ def main() -> dict:
     ]
     results["spearman_rho"] = float(rho)
     results["spearman_p"] = float(pval)
+    results["spearman_n"] = int(_exact["n"])
+    results["spearman_alternative"] = _exact["alternative"]
+    results["spearman_p_method"] = _exact["method"]
     results["hydra_immortal"] = np.isinf(medians["hydra"])
     results["C_species_ordering"] = rho >= 0.9 and results["hydra_immortal"]
     print(f"  Spearman rho (finite species): {rho:.3f} (p={pval:.4f})")

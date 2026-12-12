@@ -3,8 +3,6 @@ __pycache__/
 *.egg-info/
 .venv/
 node_modules/
-results/
-!results/.gitkeep
 *.log
 .DS_Store
 .pytest_cache/
@@ -12,8 +10,27 @@ results/
 dist/
 build/
 data/physionet/
-scripts/exp401_W_smoke.npy
+
+# Regenerable results bulk — curated deposits remain tracked
+# (results/*.json primaries, results/figures/); publish bulk via
+# GitHub Releases or Zenodo instead.
+results/*.smoke.json
+results/_*_replay_*.json
+results/*_pilot.json
+results/batches/**/*.zip
+results/codegraph.*
+
+# Search-session scratch and AI-Scientist chat log
+research/search_tmp*/
+research/ai_scientist_trial/aider_chat.txt
+
+# scripts_dev regenerable checkpoints / sweep cells
+scripts_dev/*_state.json
+scripts_dev/*.ckpt
+scripts_dev/sweep_artifacts/
+
 # large/binary artefacts — publish via GitHub Releases or Zenodo instead
 *.ckpt
 *.zip
-research/search_tmp*/
+
+.opencode/

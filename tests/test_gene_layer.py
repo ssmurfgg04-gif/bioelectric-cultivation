@@ -76,3 +76,14 @@ def test_neoblate_dose_monotone():
         errs.append(_regen_region_err(c, TAILP))
     assert errs[0] >= errs[-1]
     print(f"  neoblast dose regional errors {[round(e, 2) for e in errs]}: OK")
+
+
+def main():
+    test_neoblast_default_bit_exact()
+    test_neoblast_scar_regional()
+    test_neoblate_dose_monotone()
+    print("\nALL GENE-LAYER TESTS PASSED")
+
+
+if __name__ == "__main__":
+    main()

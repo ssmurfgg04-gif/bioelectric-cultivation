@@ -15,8 +15,9 @@ Output: research/data/gene_mapping/ion_genes_smesg.json
 import gzip
 import json
 import os
+from pathlib import Path
 
-ROOT = "/home/z/my-project/bioelectric-cultivation"
+ROOT = str(Path(__file__).resolve().parents[1])
 RS = os.path.join(ROOT, "research/data/gene_mapping/rosettastone_2020.txt.gz")
 CUR = os.path.join(ROOT, "research/data/psca/gene_mining/curated_ion_genes.json")
 OUT = os.path.join(ROOT, "research/data/gene_mapping/ion_genes_smesg.json")

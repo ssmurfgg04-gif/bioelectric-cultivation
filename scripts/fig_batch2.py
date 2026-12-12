@@ -5,12 +5,13 @@ reader's price map). House style: constrained_layout, Okabe-Ito,
 import json
 import os
 import sys
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = "/home/z/my-project/bioelectric-cultivation"
+ROOT = str(Path(__file__).resolve().parents[1])
 FIG = os.path.join(ROOT, "docs", "figures")
 
 OK = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9"]

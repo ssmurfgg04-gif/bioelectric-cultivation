@@ -1,3 +1,15 @@
+> ## ⚠ SCOPE CORRECTION — read before citing any conclusion below
+>
+> **The human-side data are HCP group-average FUNCTIONAL connectivity**
+> (BOLD correlations, Schaefer-400; `data/human_fc_schaefer400.npy`),
+> used as graph conductance — **not a structural connectome** and not
+> evidence of transfer to humans. The "Outcome B — PARTIAL TRANSFER"
+> language below is **narrowed per [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md)
+> A5**: the human runs are a graph-robustness / direction-shape test
+> on a functional-connectivity graph, nothing more. Canonical current
+> status: [docs/STATUS.md](STATUS.md). The body below is retained as
+> the historical record, with corrections annotated inline.
+
 # THE HUMAN EXTENSION — SYNTHESIS AND CLOSURE
 
 **Batch HU-1 through HU-6 (experiments exp401–exp406; ledger L295–L301).**
@@ -105,6 +117,11 @@ beat-span bar), deposits in `results/`, ledger entries L295–L300.
 ## 5. THE OUTCOME DETERMINATION
 
 **Outcome B — PARTIAL TRANSFER.** Leg by leg:
+> [AUDIT 2026-11-16 — correction: this determination is **narrowed
+> (CLAIMS_AUDIT A5)**. The substrate is HCP group-average *functional*
+> connectivity, not a structural connectome; read "transfer" below as
+> qualitative robustness of model behaviour to graph topology, not
+> human transfer. Canonical status: STATUS.md.]
 
 ### What transfers (the structural directions)
 

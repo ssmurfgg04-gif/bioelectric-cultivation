@@ -9,6 +9,7 @@ transfer claim): does the HISTORY REGISTER — the planarian corpus's
 — protect a pattern on a REAL HUMAN CONNECTOME? And does the human-side
 literature (ischemic preconditioning: prior brief injury protects
 against later injury) carry the same DIRECTION of effect?
+[SCOPE: data are HCP group-average FUNCTIONAL connectivity, not a structural human connectome; transfer claims narrowed per CLAIMS_AUDIT A5 / docs/STATUS.md.]
 
 THE MODEL INSTRUMENT (exp293's landed 2×2 form, ported to the human
 graph; self-contained — no planarian deposit dependency):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """exp137 — THE UNIVERSAL READER: OUT-OF-DOMAIN MEDIA (the 101% target
 Stage 5 path 1; ledger L~117).
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 THE CLAIM (pre-registered before running)
 -----------------------------------------

@@ -1,5 +1,15 @@
 # Night log — memory carryover
 
+> ## ⚠ UNAUDITED HISTORICAL LEDGER — read before citing any entry below
+>
+> This file is a **historical, unaudited ledger** predating the
+> 2026-11-16 external audit. Stage percentages / "101%" scoreboards
+> below are **WITHDRAWN** (no definition exists; CLAIMS_AUDIT A7) and
+> are annotated at the specific headings. **Canonical current
+> status: [docs/STATUS.md](STATUS.md)** and
+> [docs/CLAIMS_AUDIT.md](CLAIMS_AUDIT.md). Do not cite entries below
+> as current verdicts without checking those two files.
+
 Per-run lessons appended after each overnight session; the next night reads
 this file BEFORE starting. Knowledge lives here, not in any chat.
 
@@ -238,7 +248,7 @@ DeepScientist binary itself is still pending install on the user's box)
 - **N6.6 exp49 regen-window light cone** (L31): LC-G4 RESOLVED — the rewrite regime is the REGEN WINDOW. 2h pulse during the walk writes 2.44 mV across the whole regenerate (intact: 0.00 — contrast amendment PASS); persists 15h; collapses to 0.00 under blockade (the instrument's missing guess-mix was caught via the blocked-arm profile and corrected — the model's r-mix decays the delta x0.05/commit); dose saturates (chain-re-carries at the light-cone level); DIRECTIONALLY ASYMMETRIC cone (face 2.44 vs 5-anterior 0.00) — novel optogenetics prediction. Pushed 853bb5b.
 - **N6.7 Docs**: FALSIFICATION L27-L31, README night-six inventory, this log.
 
-### Stage scoreboard after night six
+### Stage scoreboard after night six *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 - Stage 1 炼气 complete | Stage 2 筑基 COMPLETE at slice+corpus-instrument level (every arm-level signature explained) | Stage 3 金丹 compiler v1 verified incl. ectopic novel anatomy (Golden Core threshold fully crossed) | Stage 4 元婴 light cone complete (rewrite regime named; directional-cone prediction) | Stage 5 飞升 mechanism universal / form substrate-conditioned, enforced at compile time.
 
 ### Night-seven queue (priority order)
@@ -256,7 +266,7 @@ DeepScientist binary itself is still pending install on the user's box)
 - **N7.3 exp52** (L34): R5 calibration — C1 PASS (no mu rescues random-3/scale-free: refusal robust); C2 refuted -> C2' table (path IN 4.13@mu=0.01, grid MARGINAL-OUT 7.51, failures REFUSED); b2v refined: necessary, not sufficient under wound recovery. Directional-cone + gene-layer + chained deposits written to research/NOVEL_PREDICTIONS.md.
 - **N7.4 Docs**: L32-L34, this log, deposits.
 
-### Stage scoreboard after night seven
+### Stage scoreboard after night seven *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 - Stage 2: every corpus residual OWNED (mechanism or measurement layer, named and measured).
 - Stage 3: compiler v1 + per-substrate calibration table + robust refusals.
 - Stage 4: directional-cone prediction deposited (falsifiable in vivo).

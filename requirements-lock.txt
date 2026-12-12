@@ -2,6 +2,11 @@
 # and exp447 (Python 3.13). "Bit-exact" claims are only meaningful against
 # a pinned environment: NumPy RNG streams and BLAS builds change results.
 # Install with: pip install -r requirements-lock.txt
+# NOTE (Phase 0, 2026-12): this lock was NOT regenerated. pandas==3.0.5
+# below is stale (no `import pandas` in the repo; removed from
+# requirements.txt/pyproject.toml) and pytest (needed by tests/) is
+# absent — CI installs pytest separately. Drop pandas / add pytest on
+# the next re-pin; Python target stays 3.13 per the header above.
 numpy==2.5.3
 scipy==1.18.1
 scikit-learn==1.9.1

@@ -9,6 +9,7 @@ formalizations (b2v, label energy, mean per-node force, algebraic
 connectivity lambda2, conductance: all five separate the pass/fail
 sets, CF-G3). L49's own honest report: the 101% path needs a NEW
 MECHANISM, not a re-metricization.
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 THE ONE CANDIDATE MECHANISM (this probe's object):
   TEMPORAL COHERENCE WITHOUT SPATIAL SUPPORT. The deadline law

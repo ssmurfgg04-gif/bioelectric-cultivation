@@ -5,10 +5,11 @@ part of the experiment)."""
 import json
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 
-ROOT = "/home/z/my-project/bioelectric-cultivation"
+ROOT = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, ROOT)
 
 dep287 = json.load(open(os.path.join(ROOT, "results",

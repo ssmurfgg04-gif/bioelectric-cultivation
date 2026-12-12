@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """exp141 — GENERATOR V6, WIDENED DOMAIN (the L119-registered repair
 run; the 101% Stage-3 generator, second registered run).
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 ======================================================================
 PRE-REGISTERED (this docstring was written BEFORE the run; the search

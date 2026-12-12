@@ -108,7 +108,7 @@ python -m experiments.exp7_stress --shard 0/4 --out results/   # sharded sweep
 **Level 2 — the aging hypothesis: 7 PASS + 5 diagnosed negatives (2 now resolved).**
 - Gompertz-form mortality EMERGES and wins the pre-saturation window (all seeds); Weibull edges the full adult window; mean fitted beta across the 162-run sweep: 0.090/yr. *[WITHDRAWN 2026-11-16: that fit ignored left truncation; the corrected β is 0.054 and is not controlled by any model parameter. See exp447 / docs/CLAIMS_AUDIT.md A2.]*
 - Cross-species: Spearman **rho = 1.00** (mouse, rat, naked mole rat, human, bowhead; hydra negligible senescence by preset), robust to +-20% jitter. *[WITHDRAWN as evidence: presets are monotone in lifespan by construction. See CLAIMS_AUDIT A4.]* Documented limitation: Gompertz-family ratio compression (Strehler-Mildvan).
-- I(V;M): **1.55 -> 0.83 bits** as the gap-junction denoiser degrades (aging = information loss, measured).
+- I(V;M): **1.55 -> 0.83 bits** as the gap-junction denoiser degrades (aging = information loss, measured). *[AUDIT 2026-11-16: the 0.83 figure is corrected — the exp5 deposit (`results/exp5_information.json`) stores 0.44 bits at age 1.0; the pre-P4 framing is superseded by P4 (exp454: +0.08 bits beyond noise, 92% noise). See CLAIMS_AUDIT / STATUS.md.]*
 - Phi: peaks at intermediate coupling, ~0 for modular systems; **0.12 bits mean on real C. elegans gap-junction motifs** (Cook et al. 2019 connectome).
 - Maintenance: error-corrected write-back extends median lifespan **x1.08-1.10** single-cohort, **x1.13 mean across the 162-run parameter sweep** (24 GitHub runners). One-shot mid-life correction gains nothing; sustained practice does.
 
@@ -757,7 +757,7 @@ partitioning + per-substrate calibration, night-six queue). Ledger L26.
 ## Night four/five (2026-09-15) — the phase inventory
 
 All five stages now have run results on main:
-Stage 1 (炼气) ~95% | Stage 2 (筑基): per-experiment instrument
+Stage 1 (炼气) ~95% | Stage 2 (筑基): per-experiment instrument *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 delivered, corpus-scaled ordering, ion|trunk resolved, Levin 6/6,
 dose-response closed; remaining: innexin|head plane-dependent readout,
 M31 stored anchor availability, M32 threshold fitting | Stage 3 (金丹):
@@ -944,7 +944,7 @@ and the literature.
   classified sustained/delayed/washout; e329 matched exactly;
   MAE 0.524 -> 0.522.
 
-### Stage scoreboard after the continuous batch
+### Stage scoreboard after the continuous batch *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 - Stage 1 炼气 complete | Stage 2 筑基: the GENE LAYER exists (families,
   coin, channels); corpus MAE 0.595 -> 0.522 with every residual
   owned | Stage 3 金丹: compiler v2 (4 novel layouts, 3 h window,
@@ -956,7 +956,7 @@ and the literature.
   constraint ROBUST across formalizations (the star stays blocked
   by the dynamics — the honest step-1 report).
 
-### Stage scoreboard after the STAR-SEARCH ARC (exp73-exp79)
+### Stage scoreboard after the STAR-SEARCH ARC (exp73-exp79) *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 - Stage 5 飞升: **THE STAR IS CROSSED AT THE MODEL LEVEL.** The
   star-search arc ran eight steps: (1) the coherence constraint is
   formalization-robust (exp68); (2-6) every LOCAL remodeling
@@ -986,7 +986,7 @@ and the literature.
   propagation — TC-G6's honest refutation), and the two dials'
   interaction term is the next theory task (TC-G1: Spearman 0.838).
 
-### Stage scoreboard after the protocol/generator batch (exp80-exp83)
+### Stage scoreboard after the protocol/generator batch (exp80-exp83) *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 - Stage 2 筑基: GL-G4 CLOSED by record correction (the control hot
   bias 0.270 measured; the corrected generic target 0.585 puts the
   N1 protocol's 0.655 inside the band — the protocol was never too
@@ -1014,7 +1014,7 @@ and the literature.
   required part of the protocol) with the wet-lab companion document
   (docs/STAGE5_EXTERNAL_STORAGE_PROTOCOL.md).
 
-### Stage scoreboard after the quantitative-law batch (exp84-exp90)
+### Stage scoreboard after the quantitative-law batch (exp84-exp90) *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 - Stage 2 筑基: **THE GENE LAYER IS CLOSED END TO END.** The record's
   plane profile is statistically FLAT (exp85: trunk-head z=0.32 — the
   profile could never refute a one-parameter coin); the coin-digest
@@ -1050,7 +1050,7 @@ and the literature.
 
 ---
 
-### Stage scoreboard after the corpus-and-boundary batch (exp91-exp106)
+### Stage scoreboard after the corpus-and-boundary batch (exp91-exp106) *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 
 Ledger L73-L88. The batch: the corpus residual closed as a RECORD
 property, the refusal price battery, the reader's scale-up, the
@@ -1115,7 +1115,7 @@ pre-registered bench gates).
   rebuild (down in this env — flagged, non-blocking); the token
   rotation (ELEVATED — rotate before the next session).
 
-### Stage scoreboard, batch 2 (exp97-exp106, ledger L79-L88)
+### Stage scoreboard, batch 2 (exp97-exp106, ledger L79-L88) *[AUDIT 2026-11-16: stage percentages in this historical scoreboard are WITHDRAWN — no definition exists (CLAIMS_AUDIT A7). Canonical status: STATUS.md.]*
 
 - THE COVERAGE REPAIR (exp97, 5/5): the deg-99 star's 8.5 mV floor
   was ~32 amputated-never-rebuilt gap cells (the blastema frontier

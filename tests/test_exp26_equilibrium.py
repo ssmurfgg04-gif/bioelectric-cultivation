@@ -158,3 +158,18 @@ def test_architecture_maintain_integration():
     ok = (quantize(ch.V[:, 0:3], 7)
           == quantize(np.broadcast_to(fidelity_target(), (4, ch.n))[:, 0:3], 7))
     assert ok.all()
+
+
+def main():
+    test_n_clusters_default_bit_exact()
+    test_n_clusters_validation()
+    test_cluster_granularity_jump_size()
+    test_jump_audit_records_and_consumes_no_rng()
+    test_repair_bookkeeping_via_on_write()
+    test_source_classification_handbuilt()
+    test_architecture_maintain_integration()
+    print("\nALL EXP26 EQUILIBRIUM TESTS PASSED")
+
+
+if __name__ == "__main__":
+    main()

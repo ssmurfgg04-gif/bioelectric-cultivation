@@ -259,7 +259,7 @@ def substrate_partition_check(spec: AnatomySpec, adjacency: np.ndarray,
     for k, z in enumerate(spec.zones):
         i0, i1 = int(round(z.f0 * n)), int(round(z.f1 * n))
         identity[i0:min(max(i1, i0 + 1), n)] = k
-    total = int(np.sum(np.triu(adjacency, 1)))
+    total = int(np.sum(np.triu(adjacency > 0, 1)))
     crossing = 0
     for i in range(n):
         for j in np.where(adjacency[i] > 0)[0]:

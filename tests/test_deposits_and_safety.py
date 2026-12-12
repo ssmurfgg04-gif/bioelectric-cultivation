@@ -32,17 +32,27 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results")
-WALL_TOKENS = ("time", "clock", "stamp", "duration", "elapsed",
+# NOTE: "clock" is deliberately NOT a token: repair-clock arm names
+# (e.g. M2_clock_10yr in exp457) are physics nomenclature in this repo,
+# not wall-clock fields. Genuine leaks carry wall/timestamp/elapsed/
+# runtime/duration tokens (or "time", matched above).
+WALL_TOKENS = ("time", "stamp", "duration", "elapsed",
                "runtime", "wall")
 PAT_RE = re.compile(r"ghp_[A-Za-z0-9]{20,}")
 CACHE_HINTS = ("checkpoint", "cache")
+
+# Regenerable bulk untracked by the Phase-0 .gitignore policy
+# (results/*.smoke.json, results/*_pilot.json): not curated deposits,
+# so D4's tracked requirement (and D1/D2's corpus) excludes them.
+REGENERABLE_HINTS = (".smoke.", "_pilot.")
 
 
 def _main_deposits():
     return sorted(
         os.path.join(RES, f) for f in os.listdir(RES)
         if f.startswith("exp") and f.endswith(".json")
-        and not any(h in f for h in CACHE_HINTS))
+        and not any(h in f for h in CACHE_HINTS)
+        and not any(h in f for h in REGENERABLE_HINTS))
 
 
 # The pre-named exception set for D1 (computed 2026-09-21 over the whole
@@ -176,6 +186,11 @@ def test_classify_vectorized_bit_equals_reference():
         pj = deg >= 2
         cls = np.zeros(n, dtype=int)
         cls[pj] = 1
+        # REVIEW fix (docs/REVIEW-math-fixes.md): interior must be class 2
+        # per the documented labelling — the reference previously copied
+        # the library's missing assignment, so this equality test passed
+        # on the bug itself.
+        cls[~(bnd | pj)] = 2
         cls[bnd] = 0
         return {"boundary": bnd, "junction": pj & ~bnd,
                 "interior": ~(bnd | pj), "class": cls}
@@ -211,3 +226,16 @@ def test_classify_vectorized_bit_equals_reference():
             for key in ("boundary", "junction", "interior", "class"):
                 assert np.array_equal(ref[key], vec[key]), \
                     f"{name}/{key}: the vectorized classify drifted"
+
+
+def main():
+    test_d1_deposit_fingerprints_bit_exact()
+    test_d2_no_wall_clock_fields_in_the_frozen_era()
+    test_d3_no_token_literals_in_tracked_files()
+    test_d4_all_main_deposits_are_tracked()
+    test_classify_vectorized_bit_equals_reference()
+    print("\nALL DEPOSIT + SAFETY TESTS PASSED")
+
+
+if __name__ == "__main__":
+    main()

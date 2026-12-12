@@ -6,26 +6,25 @@ import json
 import os
 import subprocess
 import zipfile
+from pathlib import Path
 
 import numpy as np
-
-import re as _re
 
 
 def _token():
     if os.environ.get("GITHUB_TOKEN"):
         return os.environ["GITHUB_TOKEN"]
-    remote = subprocess.run(["git", "remote", "get-url", "origin"],
-                            capture_output=True, text=True,
-                            cwd=ROOT).stdout
-    m = _re.search(r":([A-Za-z0-9_]+)@", remote)
-    if not m:
-        raise SystemExit("no token: set GITHUB_TOKEN")
-    return m.group(1)
+    gh = subprocess.run(["gh", "auth", "token"],
+                        capture_output=True, text=True, timeout=30,
+                        cwd=ROOT)
+    tok = gh.stdout.strip()
+    if gh.returncode or not tok:
+        raise SystemExit("no token: set GITHUB_TOKEN or run `gh auth login`")
+    return tok
 
 
 REPO = "ssmurfgg04-gif/bioelectric-cultivation"
-ROOT = "/home/z/my-project/bioelectric-cultivation"
+ROOT = str(Path(__file__).resolve().parents[1])
 TOKEN = _token()
 
 

@@ -1,6 +1,7 @@
 """Pareto-vet the AI-Scientist's pooled ideas (the 100-idea deliverable).
 
-Input:  /home/z/AI-Scientist/results/bioelectric_fidelity/pool_checkpoint.json
+Input:  $AI_SCIENTIST_ROOT/results/bioelectric_fidelity/pool_checkpoint.json
+        (default ~/AI-Scientist)
 Output: research/ai_scientist_100/{ideas_pooled.json, pareto_vetted.json,
         vetting_report.json} in the REPO (committed artifact).
 
@@ -27,10 +28,14 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
-POOL = ("/home/z/AI-Scientist/results/bioelectric_fidelity/"
-        "pool_checkpoint.json")
-REPO_OUT = "/home/z/my-project/repo/research/ai_scientist_100"
+AI_SCIENTIST_ROOT = os.environ.get(
+    "AI_SCIENTIST_ROOT", os.path.expanduser("~/AI-Scientist"))
+POOL = os.path.join(AI_SCIENTIST_ROOT,
+                    "results/bioelectric_fidelity/pool_checkpoint.json")
+REPO_OUT = str(Path(__file__).resolve().parents[2]
+               / "research/ai_scientist_100")
 FRONTIER_BRIEF = """
 OUR STACK'S CURRENT FRONTIER (do NOT re-award ideas that merely restate
 these; DO award ideas that move past them):

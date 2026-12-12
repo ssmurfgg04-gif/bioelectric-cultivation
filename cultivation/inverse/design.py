@@ -128,7 +128,7 @@ def policy_intervention(policy: dict, n_cells: int = 60,
 
         # ---------- scheduled verified maintenance ----------
         if t >= policy["start_age"] - 1e-9 and \
-                abs((t - policy["start_age"]) % policy["period"]) <= 0.26:
+                abs((t - policy["start_age"]) % policy["period"]) <= 0.125:
             budget_eff, boost_eff = decayed(t)
             if budget_eff != codec.budget:
                 codec.budget = budget_eff
@@ -150,7 +150,7 @@ def policy_intervention(policy: dict, n_cells: int = 60,
 
         # ---------- scheduled full re-derivation ----------
         if not policy["regen_never"] and t >= policy["regen_start"] - 1e-9 and \
-                abs((t - policy["regen_start"]) % policy["regen_period"]) <= 0.26:
+                abs((t - policy["regen_start"]) % policy["regen_period"]) <= 0.125:
             before = int(cohort.alive.sum())
             cohort.regenerate()
             proc_events += 60.0 * cohort.alive  # whole-body re-derivation writes

@@ -9,6 +9,7 @@ rejections OOD. exp148's registered (a) named the channel-split; the
 101% Stage-4 target named here is the CONE: "self-expansion protocol.
 M33 reader bypasses junctions — use it. Test: cone expands without
 external control, cross-organism, survives blockade."
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 THIS EXPERIMENT: a cone = a growing region of COMMITTED MORPHOLOGY on a
 substrate. The expansion step is EMITTED BY THE CONE'S OWN READ — the

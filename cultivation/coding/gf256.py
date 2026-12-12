@@ -60,7 +60,8 @@ def gf_pow(a: int, n: int) -> int:
 
 
 def poly_mul(p1: list[int], p2: list[int]) -> list[int]:
-    """Multiply two polynomials (coefficient lists, highest degree last)."""
+    """Multiply two polynomials (coefficient lists, highest degree FIRST —
+    descending order, the convention rs_generator_poly/poly_eval use)."""
     r = [0] * (len(p1) + len(p2) - 1)
     for i, a in enumerate(p1):
         if a == 0:
@@ -72,7 +73,8 @@ def poly_mul(p1: list[int], p2: list[int]) -> list[int]:
 
 
 def poly_eval(poly: list[int], x: int) -> int:
-    """Evaluate polynomial at x (Horner). poly is highest-degree-last? -> use descending?"""
+    """Evaluate polynomial at x (Horner). poly is in descending-coefficient
+    order (highest degree first), matching poly_mul/rs_generator_poly."""
     y = poly[0]
     for c in poly[1:]:
         y = gf_mul(y, x) ^ c

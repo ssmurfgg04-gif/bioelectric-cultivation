@@ -28,14 +28,16 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-REPO = os.environ.get("CULTIVATION_ROOT",
-                      "/home/z/my-project/bioelectric-cultivation")
+REPO = os.environ.get(
+    "CULTIVATION_ROOT",
+    str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, REPO)
 
 from cultivation.bioelectric.fidelity import FidelityCodec  # noqa: E402

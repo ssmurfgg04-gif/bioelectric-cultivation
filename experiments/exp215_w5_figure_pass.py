@@ -93,8 +93,8 @@ def main() -> dict:
         "the w5b bank (pass-2 baseline) missing"
     assert os.path.exists(sources_path), (
         "sources file 3 missing — run "
-        "scripts/exp215_w5_sources_sweep3.mjs first (from "
-        "/home/z/my-project/zai-proxy so the SDK resolves)")
+        "scripts/exp215_w5_sources_sweep3.mjs first (from the "
+        "zai-proxy checkout, via $ZAI_PROXY_DIR, so the SDK resolves)")
     w5b_sha0 = E206.sha256_file(W5B_BANK)
 
     with open(W5_SOURCES, encoding="utf-8") as f:

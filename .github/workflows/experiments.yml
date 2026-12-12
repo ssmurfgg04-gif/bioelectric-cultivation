@@ -33,9 +33,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install -r requirements-lock.txt
       - name: Run ${{ matrix.module }} [${{ matrix.job_id }}]
         env:
           BATCH_ID: ${{ inputs.batch_id }}

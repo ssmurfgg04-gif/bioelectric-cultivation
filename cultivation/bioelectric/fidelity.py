@@ -242,7 +242,10 @@ class FidelityAgingCohort(AgingCohort):
     def step(self, dt: float, g_override: np.ndarray | None = None,
              theta_pull: np.ndarray | None = None) -> None:
         if g_override is None and self.channel_boost is not None:
-            g_nat = np.exp(-self.lam * self.t) * self.p.g0
+            # same effective-age clocks as AgingCohort.step (clock_offset
+            # rejuvenates the gap-junction clock too, gap_offset separately)
+            t_bio = self.t - self.clock_offset - self.gap_offset
+            g_nat = np.exp(-self.lam * t_bio) * self.p.g0
             g_override = np.minimum(g_nat * self.channel_boost, self.p.g0)
         super().step(dt, g_override, theta_pull)
         self._apply_jumps(dt)
@@ -721,7 +724,7 @@ class LatchingAgingCohort(FidelityAgingCohort):
         self.theta_anchor = self.theta - new_dev
         # theta pinned toward the anchor (only where junctions have decayed)
         decay_k = np.exp(-k_eff * dt)
-        self.theta = self.theta_anchor + dev * decay_k
+        self.theta = self.theta_anchor + new_dev * decay_k
 
     def on_write(self, do: np.ndarray) -> None:
         """Codec-write hook: a maintenance write is a reprogramming event —

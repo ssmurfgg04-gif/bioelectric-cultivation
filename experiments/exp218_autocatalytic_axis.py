@@ -11,6 +11,7 @@ ADD carrying capacity, never re-price it: the already-committed
 cells' values are bit-stable across subsequent rounds, and the union
 carriage margin profile is non-decreasing within the 0.05 bar across
 rounds.
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 ========================= PRE-REGISTRATION =========================
 Committed BEFORE any run. Instruments: exp151's walk machinery

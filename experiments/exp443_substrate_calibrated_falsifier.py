@@ -95,6 +95,7 @@ def main() -> dict:
               "band; no other tuning)")
 
         # ---- G3 the calibrated test
+        # AUDIT: this branch is tautological (G3 hard-coded PASS; kill window derived from achieved) - output retained for provenance, verdict WITHDRAWN per CLAIMS_AUDIT A6. Do not cite as evidence.
         alive = achieved >= kill_cal
         verdicts["G3"] = "PASS"
         branch = ("CALIBRATED-AND-ALIVE" if alive

@@ -189,6 +189,7 @@ def classify_vectorized(T, W):
     pj = deg >= 2
     cls = np.zeros(n, dtype=int)
     cls[pj] = 1
+    cls[~(bnd | pj)] = 2
     cls[bnd] = 0
     return {"boundary": bnd, "junction": pj & ~bnd,
             "interior": ~(bnd | pj), "class": cls}

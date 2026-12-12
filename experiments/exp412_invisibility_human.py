@@ -13,6 +13,7 @@ split)? If the bypass transfers, invisibility is a property of the
 commit ARCHITECTURE (substrate-general); if it breaks, it is a
 property of the substrate's coupling (and shares a mechanism with
 exp404's additivity — the charter's recorded question advances).
+[SCOPE: data are HCP group-average FUNCTIONAL connectivity, not a structural human connectome; transfer claims narrowed per CLAIMS_AUDIT A5 / docs/STATUS.md.]
 
 THE INSTRUMENT (exp403's ported human walk VERBATIM, composed with
 exp407's 2-arm face): the exp401 pre-registered human adjacency (the

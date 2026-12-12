@@ -340,7 +340,13 @@ def c3_noreward_robustness(results: dict) -> dict:
     nb = [out["targets"][n]["novel_boundaries"] for n in names]
     surv = [out["targets"][n]["last_fifth_mean"] for n in names]
     from scipy.stats import spearmanr
-    rho, pval = spearmanr(nb, surv)
+
+    from cultivation.validation.stats import spearman_exact_p
+
+    rho, _p_asymp = spearmanr(nb, surv)
+    # exact small-n p (scipy asymptotic t is anti-conservative here;
+    # see docs/REVIEW-stats-fixes.md)
+    pval = spearman_exact_p(nb, surv)
     out["survival_vs_difficulty_spearman"] = {"rho": float(rho), "p": float(pval)}
     _p(f"    survival vs novel-boundary count: rho = {rho:+.2f} (p={pval:.3f})")
 

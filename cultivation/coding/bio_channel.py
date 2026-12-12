@@ -34,5 +34,5 @@ def corrupt_symbols(symbols: np.ndarray, preset: dict,
     flips = rng.random(n) < preset["symbol_err"]
     mag = rng.integers(1, 8, size=n)
     observed = np.where(flips, observed ^ mag, observed)
-    observed[dead] = rng.integers(0, 256, size=n)
+    observed[dead] = rng.integers(0, 256, size=int(dead.sum()))
     return observed, dead

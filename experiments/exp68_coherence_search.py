@@ -11,6 +11,7 @@ SUPPORTS, the constraint's boundary moves — the 101% path is
 formalization-dependent. If no such substrate exists across the
 battery, the constraint is robust under formalization variation and
 the honest report is "not yet formalization-dependent".
+[AUDIT 2026-11-16: '101%' stage framing withdrawn (CLAIMS_AUDIT A7) - historical target language, not a current claim. See docs/STATUS.md.]
 
 WHY b2v MAY BE THE WRONG NORMALIZATION: the dynamics' Laplacian is
 UNNORMALIZED (lap = deg*v - G*v) — its pull at a boundary node scales

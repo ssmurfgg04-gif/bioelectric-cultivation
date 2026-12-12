@@ -8,6 +8,7 @@ exp422 landed the recipe VIABLE at n=4 (refresh at g = 0.05 visible
 + carrier-retained; the G2 direction honestly REFUTE-recorded). THE
 OPEN QUESTION: does the recipe SCALE — does saturate-then-refresh-
 below-g* carry an invisible zone on the human connectome's wiring?
+[SCOPE: data are HCP group-average FUNCTIONAL connectivity, not a structural human connectome; transfer claims narrowed per CLAIMS_AUDIT A5 / docs/STATUS.md.]
 
 THE INSTRUMENT (exp412's connectome form verbatim + exp422's recipe
 schedule verbatim; zero new knobs): the connectome host, the

@@ -52,7 +52,12 @@ $I(V; M)$: the gap-junction network is a denoiser — young tissue cleans a
 noisy voltage pattern so the state still predicts the morphology it will
 build; aged tissue (noise grown, junctions decayed) cannot, and the state
 decouples from the morphology it is supposed to encode. Measured: 1.55 bits
-young → 0.83 bits aged (exp5).
+young → 0.44 bits aged (exp5 deposit, `results/exp5_information.json`:
+MI at age 1.0 = 0.4426 bits; the older "0.83 bits" figure matches no
+deposit). **[Correction: this pre-P4 framing is superseded by P4
+(exp454) — gap-junction decay adds only +0.08 bits of loss beyond
+noise alone, and noise explains 92% of the loss. See
+PRIMARY_RESULTS_ROUND2.md / STATUS.md.]**
 
 $\Phi$ (linear-Gaussian integration, in the Barrett & Seth 2011 /
 Oizumi et al. family): $\Phi(P) = I_{whole} - I_{part} - I_{\bar{part}}$

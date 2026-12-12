@@ -64,12 +64,12 @@ def measure_lightcone(seed: int, n: int = 100,
     times: list[float] = []
     influence: np.ndarray | None = None
     for t in range(steps_total):
+        if t == steps_pulse:
+            b.release_clamps()              # pulse ends after pulse_hours
         a.step(dt)
         b.step(dt)
         dV = np.abs(b.V - a.V)
-        if t < steps_pulse:
-            pass
-        else:
+        if t >= steps_pulse:
             dV[pulse_cell] = 0.0            # exclude the pulse site itself
         if t % 10 == 0:                     # record every 1 time unit
             far = np.where(dV > epsilon_mv)[0]
