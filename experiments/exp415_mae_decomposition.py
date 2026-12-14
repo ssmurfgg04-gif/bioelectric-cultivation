@@ -61,6 +61,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 # frozen at pre-registration
 N_RESAMPLES = 200
@@ -229,10 +230,7 @@ def main() -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp415_mae_decomposition.json", out)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

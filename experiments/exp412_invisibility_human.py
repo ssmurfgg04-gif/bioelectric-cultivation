@@ -80,6 +80,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 # frozen at pre-registration
 GLADDER = [1.0, 0.75, 0.5, 0.25, 0.0]
@@ -537,11 +538,7 @@ def main() -> dict:
             "pre-registered; no budget cut was needed",
         ],
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp412_invisibility_human.json", dep)
     assert os.path.exists(DEPOSIT)
     # the exit discipline: the floor + the bytes re-asserted
     assert _read_floor() == PROD_FLOOR, "floor drifted at exit"

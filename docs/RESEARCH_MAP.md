@@ -225,7 +225,11 @@ curve-fitting.** Pio-Lopez & Levin 2024 proposed it; this repository derives
 Gompertz mortality from three degradation mechanisms, matches the human β,
 ranks five species correctly, and measures the information decay (1.55 → 0.83
 bits). The model's clock — *discrete pattern fidelity* — predicts remaining
-lifespan at ρ ≈ 0.45.
+lifespan at ρ ≈ 0.45. [AUDIT 2026-11-16: this A1 paragraph's β-match /
+species-ranking / 0.83-bits figures are WITHDRAWN or superseded — corrected
+β = 0.054 with no controlling parameter (exp447), ρ = 1.00 is by construction,
+aged MI = 0.44 bits (exp5 deposit); see the corrected passage at :65-74 above
+and docs/STATUS.md.]
 
 **A2 — Regeneration rejuvenates because it re-derives the pattern from the
 one error-free archive in the body.** The regen arm is the largest effect in

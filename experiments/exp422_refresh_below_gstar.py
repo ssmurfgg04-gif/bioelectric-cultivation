@@ -44,6 +44,7 @@ sys.path.insert(0, ROOT)
 
 import cultivation.bioelectric.collective as CORE
 from cultivation.substrate.graph import GraphCollective, path
+from experiments._common import write_result
 
 # frozen at pre-registration (N/DT/WINDOW = the exp407 instrument's
 # landed constants, docstring-named; body-side completion, disclosed)
@@ -231,11 +232,7 @@ def main(budget_mode: str = "full") -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp422_refresh_below_gstar.json", out)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

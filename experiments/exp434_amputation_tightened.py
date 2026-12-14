@@ -44,6 +44,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 RESTORE_BAR = 2.0          # the tightened restoration bar (was 3.0)
 SEED_BAR = 2               # >= 2/3 seeds per geometry per cell
@@ -289,11 +290,7 @@ def main(budget_mode: str = "full") -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(out_d, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp434_amputation_tightened.json", out_d)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

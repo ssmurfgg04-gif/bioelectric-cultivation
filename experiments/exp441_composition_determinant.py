@@ -56,6 +56,7 @@ from experiments.exp427_protection_motif_census import (
 from experiments.exp418_minimal_substrate import _adjacency
 from experiments.exp431_triangle_independent import _has_triangle
 from experiments.exp439_conjunction_floor import _cycle_rank
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(ROOT, "results", "exp441_composition_determinant.json")
 
@@ -290,8 +291,7 @@ def main() -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    with open(DEPOSIT, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+    write_result("exp441_composition_determinant.json", out)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)
     print("EXP441 VERDICT: %s %s" % (verdicts, branch))

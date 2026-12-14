@@ -119,6 +119,7 @@ sys.path.insert(0, ROOT)
 
 from cultivation.substrate.graph import GraphCollective
 from human.substrate import build_human_adjacency, human_target, load_human_fc
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(ROOT, "results", "exp408_refinement_loop.json")
 K = 8
@@ -413,11 +414,7 @@ def main() -> dict:
                     if not detail["g4s"]
                     else "REFINEMENT-SUSTAINED"),
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp408_refinement_loop.json", dep)
     assert os.path.exists(DEPOSIT)
     verdicts["G6"] = "PASS"
     print("G6 PASS (deposit %s)" % DEPOSIT)

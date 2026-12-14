@@ -53,6 +53,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from experiments.exp437_d02_wetlab_test import _zone_signature
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(
     ROOT, "results", "exp443_substrate_calibrated_falsifier.json")
@@ -124,8 +125,7 @@ def main() -> dict:
             "gates": verdicts,
             "verdict": branch,
         }
-        with open(DEPOSIT, "w") as f:
-            json.dump(out, f, indent=1, sort_keys=True)
+        write_result("exp443_substrate_calibrated_falsifier.json", out)
         verdicts["G5"] = "PASS"
         print("G5 PASS (deposit %s)" % DEPOSIT)
         print("EXP443 VERDICT: %s %s" % (verdicts, branch))

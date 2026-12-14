@@ -44,6 +44,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(ROOT, "results", "exp438_toolbox_extension.json")
 
@@ -189,8 +190,7 @@ def main() -> dict:
             "gates": verdicts,
             "verdict": branch,
         }
-        with open(DEPOSIT, "w") as f:
-            json.dump(out, f, indent=1, sort_keys=True)
+        write_result("exp438_toolbox_extension.json", out)
         verdicts["G5"] = "PASS"
         print("G5 PASS (deposit %s)" % DEPOSIT)
         print("EXP438 VERDICT: %s %s" % (verdicts, branch))

@@ -67,6 +67,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 G_CTX = 0.5
 COMMIT_NOISE = 0.6
@@ -400,11 +401,7 @@ def main(budget: str = "full") -> dict:
     }
     import json
     import os
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp425_register_channel_split.json", dep)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)
     print("EXP425 VERDICT: %s %s" % (verdicts, branch))

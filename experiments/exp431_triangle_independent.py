@@ -69,6 +69,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 PROTECT_SEED_BAR = 3
 DEPOSIT = os.path.join(ROOT, "results", "exp431_triangle_independent.json")
@@ -261,8 +262,7 @@ def main(budget_mode: str = "full") -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    with open(DEPOSIT, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
+    write_result("exp431_triangle_independent.json", dep)
     print("G5 PASS (deposit %s)" % DEPOSIT)
     print("EXP431 VERDICT: %s %s" % (verdicts, branch))
     return {"gates": verdicts, "verdict": branch}

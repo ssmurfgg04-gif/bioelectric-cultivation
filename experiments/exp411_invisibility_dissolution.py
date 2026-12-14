@@ -84,6 +84,7 @@ sys.path.insert(0, ROOT)
 
 import cultivation.bioelectric.collective as CORE
 from cultivation.substrate.graph import GraphCollective, path
+from experiments._common import write_result
 
 # frozen at pre-registration
 N = 100        # the exp407 chain substrate (docstring-named; the stub
@@ -318,11 +319,7 @@ def main() -> dict:
                               "MEMORY-DISCIPLINE-VIABLE" if viable
                               else "MEMORY-DISCIPLINE-COSTLY"),
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp411_invisibility_dissolution.json", dep)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

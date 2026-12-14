@@ -51,6 +51,7 @@ from experiments.exp427_protection_motif_census import (
     _custom, _census_target, _region_for, _flags)
 from experiments.exp431_triangle_independent import _has_triangle
 from experiments.exp439_conjunction_floor import _cycle_rank, _conj_pred
+from experiments._common import write_result
 
 PROTECT_SEED_BAR = 3
 SEEDS = [0, 1, 2, 3, 4]
@@ -174,8 +175,7 @@ def main(budget_mode: str = "full") -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    with open(DEPOSIT, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+    write_result("exp440_conjunction_forward.json", out)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)
     print("EXP440 VERDICT: %s %s" % (verdicts, branch))

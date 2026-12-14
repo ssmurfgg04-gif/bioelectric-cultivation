@@ -44,6 +44,7 @@ from collections import deque
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 G_STAR = 0.117
 GLADDER_433 = [0.05, 0.08, 0.117, 0.15, 0.20]
@@ -336,11 +337,7 @@ def main(budget_mode: str = "full") -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp433_recipe_on_connectome.json", out)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

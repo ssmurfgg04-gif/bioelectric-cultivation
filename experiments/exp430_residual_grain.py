@@ -63,6 +63,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from experiments._common import write_result
 
 ENTRY_MAE = 0.2552
 TWOKEY_MAE = 0.2317
@@ -284,8 +285,7 @@ def main() -> dict:
         "verdict": branch,
     }
     out["detail"] = detail
-    with open(DEPOSIT, "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+    write_result("exp430_residual_grain.json", out)
     print("G5 PASS (deposit %s)" % DEPOSIT)
     print("EXP430 VERDICT: %s" % branch)
     return {"gates": verdicts, "verdict": branch}

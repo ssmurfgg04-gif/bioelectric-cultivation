@@ -101,6 +101,7 @@ sys.path.insert(0, ROOT)
 import cultivation.bioelectric.collective as CORE
 from cultivation.substrate.graph import GraphCollective
 from human.substrate import build_human_adjacency, human_target, load_human_fc
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(ROOT, "results", "exp403_history_preconditioning.json")
 SEEDS = [0, 1, 2, 3, 4]
@@ -274,11 +275,7 @@ def main() -> dict:
         "gates": verdicts,
         "verdict": "HISTORY-PROTECTS-HUMAN",
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp403_history_preconditioning.json", dep)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

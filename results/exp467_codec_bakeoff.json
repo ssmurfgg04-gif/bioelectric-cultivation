@@ -1,0 +1,2754 @@
+{
+  "exp": "exp467_codec_bakeoff",
+  "script": "exp467_codec_bakeoff.py",
+  "seeds": [
+    2101,
+    2102,
+    2103,
+    2104,
+    2105
+  ],
+  "argv": [
+    "/home/ryioshi/Projects/bioelectric-cultivation/experiments/exp467_codec_bakeoff.py"
+  ],
+  "git_commit": "75da6ee",
+  "experiment": "exp467_codec_bakeoff",
+  "prereg": "docs/REVIEW-exp467.md",
+  "question": "C3: matched-budget RS erasure maintenance vs BP vs local vs FidelityCodec under fidelity mortality; parity sweep for cliff",
+  "design": {
+    "seeds": [
+      2101,
+      2102,
+      2103,
+      2104,
+      2105
+    ],
+    "K_per_run": 150,
+    "years": 130.0,
+    "dt": 0.25,
+    "n_cells": 60,
+    "n_clusters": 12,
+    "budget_cells_per_individual_per_trigger": 6,
+    "schedule": "exp8 trigger replicated exactly: every 5 yr from age 30 (abs((t-30)%5)<=0.26 at dt=0.25), channel preset by age",
+    "regime": {
+      "kappa_noise": 0.02,
+      "lambda_gap": 0.024,
+      "mu_theta": 0.03,
+      "h_sys": 0.05,
+      "seed_rate": 6e-05,
+      "h_inflam": 0.03,
+      "mortality_k": 0.1
+    },
+    "primary_arms": [
+      "none",
+      "local",
+      "bp",
+      "fidelity",
+      "rs2",
+      "rs4",
+      "rs6",
+      "rs4_lvl16"
+    ],
+    "degraded_arms_channel_factor": 2.5,
+    "degraded_arms": [
+      "none",
+      "local",
+      "bp",
+      "fidelity",
+      "rs4"
+    ],
+    "rs_contract": "k=12 data cluster symbols (levels=7 primary = fidelity band alphabet, rs4_lvl16 levels=16 control), nsym=n-k in {2,4,6} archive-side parity + CRC16 digest; rs_erase_decode + single/pair-error probing over live data positions (repo decode strategy), refusal on CRC failure; decoded values snapped to 7-level grid, cluster-constant writes",
+    "bp_contract": "bp_smooth(consensus, A_cluster, readable, noise_var=meas^2, iters=20) standalone detection; code coefficient-1 convention used as-is per REVIEW-math-fixes objective-factor note",
+    "budget_accounting": "offered budget equal: 2x12 cluster reads and 6 cell writes per alive individual per trigger for all maintenance arms; actual ops counted per run; stored archive symbols reported per cycle (secondary)",
+    "primary_metric": "pooled mean of KM median lifespan across seeds (legacy median fallback if KM is inf)"
+  },
+  "notes": [
+    "exp8 maintenance trigger replicated exactly, including double-fire at cycle and cycle+0.25 yr under dt=0.25 (exp8 behaviour).",
+    "Fidelity (incumbent) writes per-cell archive values; bp/rs/local write cluster-constant values. Decoder-only comparison is local vs bp vs rs; fidelity is the bundled incumbent reference (declared in prereg).",
+    "rs4_lvl16 is a quantization control; PASS requires the primary levels=7 RS arms.",
+    "pre-main-run amendment (REVIEW-exp467.md): BP write source corrected to snapped archive levels; RS primary quantization levels=7 with levels=16 control, after a 1-seed smoke exposed anti-repair BP writes and levels=16 drift-as-errors refusal collapse. Gates unchanged."
+  ],
+  "primary_pool": {
+    "none": {
+      "primary_median_pooled": 76.25,
+      "per_seed": {
+        "2101": {
+          "arm": "none",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 79.25,
+          "median_legacy": 75.25,
+          "primary_median": 79.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 82.02166666666666,
+          "survival": {
+            "60": 0.7066666666666667,
+            "80": 0.5,
+            "100": 0.32666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7215511760966308,
+            "60.0": 0.6848693759071117
+          },
+          "survivors_at_end": 16,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "none",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 80.0,
+          "median_legacy": 70.75,
+          "primary_median": 80.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 81.29333333333334,
+          "survival": {
+            "60": 0.6466666666666666,
+            "80": 0.49333333333333335,
+            "100": 0.36
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7231827805222301,
+            "60.0": 0.6871530531324347
+          },
+          "survivors_at_end": 26,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "none",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 76.0,
+          "median_legacy": 68.25,
+          "primary_median": 76.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.60666666666667,
+          "survival": {
+            "60": 0.6533333333333333,
+            "80": 0.47333333333333333,
+            "100": 0.30666666666666664
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7115384615384616,
+            "60.0": 0.6842621664050236
+          },
+          "survivors_at_end": 17,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "none",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 74.0,
+          "median_legacy": 65.625,
+          "primary_median": 74.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.04666666666667,
+          "survival": {
+            "60": 0.66,
+            "80": 0.44666666666666666,
+            "100": 0.29333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7316126855600539,
+            "60.0": 0.6989121989121989
+          },
+          "survivors_at_end": 20,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "none",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 72.0,
+          "median_legacy": 66.625,
+          "primary_median": 72.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 74.10166666666667,
+          "survival": {
+            "60": 0.6266666666666667,
+            "80": 0.4,
+            "100": 0.25333333333333335
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7180086268871314,
+            "60.0": 0.6898527004909984
+          },
+          "survivors_at_end": 14,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 0,
+        "reads_cluster_reads": 0,
+        "cycles": 0,
+        "verified_individuals": 0,
+        "refused_individuals": 0,
+        "rs_decode_calls": 0,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 0,
+      "rmst130_pooled": 78.41400000000002,
+      "survival80_pooled": 0.46266666666666667
+    },
+    "local": {
+      "primary_median_pooled": 76.1,
+      "per_seed": {
+        "2101": {
+          "arm": "local",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 84.5,
+          "median_legacy": 75.75,
+          "primary_median": 84.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 83.67,
+          "survival": {
+            "60": 0.7066666666666667,
+            "80": 0.54,
+            "100": 0.38666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7196870925684485,
+            "60.0": 0.6848693759071118
+          },
+          "survivors_at_end": 20,
+          "ops": {
+            "writes": 163,
+            "reads_cluster_reads": 81168,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 163
+          }
+        },
+        "2102": {
+          "arm": "local",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 74.75,
+          "median_legacy": 70.375,
+          "primary_median": 74.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 75.78333333333333,
+          "survival": {
+            "60": 0.64,
+            "80": 0.44,
+            "100": 0.26
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7353988603988604,
+            "60.0": 0.702724358974359
+          },
+          "survivors_at_end": 12,
+          "ops": {
+            "writes": 186,
+            "reads_cluster_reads": 69816,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 186
+          }
+        },
+        "2103": {
+          "arm": "local",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 77.25,
+          "median_legacy": 71.375,
+          "primary_median": 77.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 80.32,
+          "survival": {
+            "60": 0.7,
+            "80": 0.4866666666666667,
+            "100": 0.3333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7203880190605854,
+            "60.0": 0.6857142857142857
+          },
+          "survivors_at_end": 22,
+          "ops": {
+            "writes": 251,
+            "reads_cluster_reads": 76608,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 251
+          }
+        },
+        "2104": {
+          "arm": "local",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 72.25,
+          "median_legacy": 67.0,
+          "primary_median": 72.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.81,
+          "survival": {
+            "60": 0.6466666666666666,
+            "80": 0.4266666666666667,
+            "100": 0.30666666666666664
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7220426632191338,
+            "60.0": 0.6958762886597938
+          },
+          "survivors_at_end": 20,
+          "ops": {
+            "writes": 175,
+            "reads_cluster_reads": 73296,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 175
+          }
+        },
+        "2105": {
+          "arm": "local",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 71.75,
+          "median_legacy": 70.25,
+          "primary_median": 71.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 76.195,
+          "survival": {
+            "60": 0.6733333333333333,
+            "80": 0.43333333333333335,
+            "100": 0.28
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7062334217506631,
+            "60.0": 0.6814546839299315
+          },
+          "survivors_at_end": 10,
+          "ops": {
+            "writes": 180,
+            "reads_cluster_reads": 70416,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 180
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 955,
+        "reads_cluster_reads": 371304,
+        "cycles": 205,
+        "verified_individuals": 0,
+        "refused_individuals": 0,
+        "rs_decode_calls": 0,
+        "bp_calls": 205,
+        "bp_iters": 4100
+      },
+      "stored_archive_symbols_per_cycle": 0,
+      "rmst130_pooled": 78.75566666666666,
+      "survival80_pooled": 0.46533333333333343
+    },
+    "bp": {
+      "primary_median_pooled": 84.8,
+      "per_seed": {
+        "2101": {
+          "arm": "bp",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 88.0,
+          "median_legacy": 82.0,
+          "primary_median": 88.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 87.82833333333333,
+          "survival": {
+            "60": 0.74,
+            "80": 0.62,
+            "100": 0.42
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7350769230769231,
+            "60.0": 0.7214137214137216
+          },
+          "survivors_at_end": 25,
+          "ops": {
+            "writes": 16488,
+            "reads_cluster_reads": 87024,
+            "cycles": 41,
+            "verified_individuals": 2748,
+            "refused_individuals": 878,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "bp",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 79.75,
+          "median_legacy": 76.75,
+          "primary_median": 79.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 81.37666666666667,
+          "survival": {
+            "60": 0.7333333333333333,
+            "80": 0.5,
+            "100": 0.32666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7465775749674055,
+            "60.0": 0.7083916083916082
+          },
+          "survivors_at_end": 15,
+          "ops": {
+            "writes": 15666,
+            "reads_cluster_reads": 78048,
+            "cycles": 41,
+            "verified_individuals": 2611,
+            "refused_individuals": 641,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "bp",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 84.25,
+          "median_legacy": 71.5,
+          "primary_median": 84.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 82.12166666666667,
+          "survival": {
+            "60": 0.6933333333333334,
+            "80": 0.5266666666666666,
+            "100": 0.3933333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7334710743801653,
+            "60.0": 0.7028476331360947
+          },
+          "survivors_at_end": 21,
+          "ops": {
+            "writes": 15210,
+            "reads_cluster_reads": 79008,
+            "cycles": 41,
+            "verified_individuals": 2535,
+            "refused_individuals": 757,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "bp",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 89.5,
+          "median_legacy": 76.0,
+          "primary_median": 89.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 84.91166666666666,
+          "survival": {
+            "60": 0.72,
+            "80": 0.54,
+            "100": 0.4266666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7379807692307693,
+            "60.0": 0.7120726495726495
+          },
+          "survivors_at_end": 23,
+          "ops": {
+            "writes": 15630,
+            "reads_cluster_reads": 83328,
+            "cycles": 41,
+            "verified_individuals": 2605,
+            "refused_individuals": 867,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "bp",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 82.5,
+          "median_legacy": 75.25,
+          "primary_median": 82.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 81.78833333333333,
+          "survival": {
+            "60": 0.7,
+            "80": 0.52,
+            "100": 0.35333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7309350132625995,
+            "60.0": 0.7062271062271062
+          },
+          "survivors_at_end": 20,
+          "ops": {
+            "writes": 15198,
+            "reads_cluster_reads": 78312,
+            "cycles": 41,
+            "verified_individuals": 2533,
+            "refused_individuals": 730,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 78192,
+        "reads_cluster_reads": 405720,
+        "cycles": 205,
+        "verified_individuals": 13032,
+        "refused_individuals": 3873,
+        "rs_decode_calls": 0,
+        "bp_calls": 205,
+        "bp_iters": 4100
+      },
+      "stored_archive_symbols_per_cycle": 12,
+      "rmst130_pooled": 83.60533333333333,
+      "survival80_pooled": 0.5413333333333333
+    },
+    "fidelity": {
+      "primary_median_pooled": 124.3,
+      "per_seed": {
+        "2101": {
+          "arm": "fidelity",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": null,
+          "median_legacy": 111.0,
+          "primary_median": 111.0,
+          "primary_fallback_legacy": true,
+          "rmst130": 115.42,
+          "survival": {
+            "60": 0.92,
+            "80": 0.9133333333333333,
+            "100": 0.86
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9177197802197802,
+            "60.0": 0.9191750278706801
+          },
+          "survivors_at_end": 81,
+          "ops": {
+            "writes": 10252,
+            "reads_cluster_reads": 127032,
+            "cycles": 41,
+            "verified_individuals": 3327,
+            "refused_individuals": 1966,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 3327,
+            "refused": 1966,
+            "restored": 10252
+          }
+        },
+        "2102": {
+          "arm": "fidelity",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 126.25,
+          "median_legacy": 106.75,
+          "primary_median": 126.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 107.41666666666667,
+          "survival": {
+            "60": 0.8666666666666667,
+            "80": 0.8266666666666667,
+            "100": 0.76
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9132413388138579,
+            "60.0": 0.9041420118343196
+          },
+          "survivors_at_end": 64,
+          "ops": {
+            "writes": 9852,
+            "reads_cluster_reads": 115464,
+            "cycles": 41,
+            "verified_individuals": 3099,
+            "refused_individuals": 1712,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 3099,
+            "refused": 1712,
+            "restored": 9852
+          }
+        },
+        "2103": {
+          "arm": "fidelity",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 125.75,
+          "median_legacy": 113.375,
+          "primary_median": 125.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 107.87833333333333,
+          "survival": {
+            "60": 0.8466666666666667,
+            "80": 0.82,
+            "100": 0.7933333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9161242603550297,
+            "60.0": 0.9088431253785583
+          },
+          "survivors_at_end": 62,
+          "ops": {
+            "writes": 9510,
+            "reads_cluster_reads": 116232,
+            "cycles": 41,
+            "verified_individuals": 3079,
+            "refused_individuals": 1764,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 3079,
+            "refused": 1764,
+            "restored": 9510
+          }
+        },
+        "2104": {
+          "arm": "fidelity",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 129.75,
+          "median_legacy": 110.0,
+          "primary_median": 129.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 110.895,
+          "survival": {
+            "60": 0.88,
+            "80": 0.88,
+            "100": 0.82
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9047202797202797,
+            "60.0": 0.9147727272727273
+          },
+          "survivors_at_end": 74,
+          "ops": {
+            "writes": 9833,
+            "reads_cluster_reads": 120984,
+            "cycles": 41,
+            "verified_individuals": 3171,
+            "refused_individuals": 1870,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 3171,
+            "refused": 1870,
+            "restored": 9833
+          }
+        },
+        "2105": {
+          "arm": "fidelity",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 128.75,
+          "median_legacy": 107.5,
+          "primary_median": 128.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 110.54,
+          "survival": {
+            "60": 0.8733333333333333,
+            "80": 0.84,
+            "100": 0.8266666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9059988518943743,
+            "60.0": 0.9095713446858485
+          },
+          "survivors_at_end": 71,
+          "ops": {
+            "writes": 10032,
+            "reads_cluster_reads": 119520,
+            "cycles": 41,
+            "verified_individuals": 3158,
+            "refused_individuals": 1822,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 3158,
+            "refused": 1822,
+            "restored": 10032
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 49479,
+        "reads_cluster_reads": 599232,
+        "cycles": 205,
+        "verified_individuals": 15834,
+        "refused_individuals": 9134,
+        "rs_decode_calls": 0,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 60,
+      "rmst130_pooled": 110.42999999999999,
+      "survival80_pooled": 0.8560000000000001
+    },
+    "rs2": {
+      "primary_median_pooled": 107.1,
+      "per_seed": {
+        "2101": {
+          "arm": "rs2",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 115.0,
+          "median_legacy": 97.0,
+          "primary_median": 115.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 101.24833333333333,
+          "survival": {
+            "60": 0.82,
+            "80": 0.7666666666666667,
+            "100": 0.6333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8260555234239445,
+            "60.0": 0.8216072545340836
+          },
+          "survivors_at_end": 48,
+          "ops": {
+            "writes": 6067,
+            "reads_cluster_reads": 106296,
+            "cycles": 41,
+            "verified_individuals": 1874,
+            "refused_individuals": 2555,
+            "rs_decode_calls": 110508,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 3,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "rs2",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 96.25,
+          "median_legacy": 87.25,
+          "primary_median": 96.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 91.87333333333333,
+          "survival": {
+            "60": 0.7933333333333333,
+            "80": 0.6933333333333334,
+            "100": 0.4866666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8014346764346765,
+            "60.0": 0.7721396250808017
+          },
+          "survivors_at_end": 37,
+          "ops": {
+            "writes": 5054,
+            "reads_cluster_reads": 93120,
+            "cycles": 41,
+            "verified_individuals": 1595,
+            "refused_individuals": 2285,
+            "rs_decode_calls": 112606,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 3,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "rs2",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 104.75,
+          "median_legacy": 92.375,
+          "primary_median": 104.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 92.815,
+          "survival": {
+            "60": 0.7866666666666666,
+            "80": 0.6533333333333333,
+            "100": 0.5533333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8055384615384615,
+            "60.0": 0.7794980443285529
+          },
+          "survivors_at_end": 36,
+          "ops": {
+            "writes": 5149,
+            "reads_cluster_reads": 94728,
+            "cycles": 41,
+            "verified_individuals": 1613,
+            "refused_individuals": 2334,
+            "rs_decode_calls": 109765,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 3,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "rs2",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 112.75,
+          "median_legacy": 97.375,
+          "primary_median": 112.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 97.71833333333333,
+          "survival": {
+            "60": 0.8133333333333334,
+            "80": 0.7266666666666667,
+            "100": 0.62
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8108721986674741,
+            "60.0": 0.7903530895334172
+          },
+          "survivors_at_end": 40,
+          "ops": {
+            "writes": 5574,
+            "reads_cluster_reads": 101736,
+            "cycles": 41,
+            "verified_individuals": 1771,
+            "refused_individuals": 2468,
+            "rs_decode_calls": 108456,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 3,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "rs2",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 106.75,
+          "median_legacy": 92.5,
+          "primary_median": 106.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 94.905,
+          "survival": {
+            "60": 0.8,
+            "80": 0.68,
+            "100": 0.5733333333333334
+          },
+          "fid_alive_mean": {
+            "50.0": 0.796,
+            "60.0": 0.7759615384615385
+          },
+          "survivors_at_end": 33,
+          "ops": {
+            "writes": 5427,
+            "reads_cluster_reads": 97392,
+            "cycles": 41,
+            "verified_individuals": 1628,
+            "refused_individuals": 2430,
+            "rs_decode_calls": 112784,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 3,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 27271,
+        "reads_cluster_reads": 493272,
+        "cycles": 205,
+        "verified_individuals": 8481,
+        "refused_individuals": 12072,
+        "rs_decode_calls": 554119,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 3,
+      "rmst130_pooled": 95.71199999999999,
+      "survival80_pooled": 0.704
+    },
+    "rs4": {
+      "primary_median_pooled": 109.2,
+      "per_seed": {
+        "2101": {
+          "arm": "rs4",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 114.5,
+          "median_legacy": 101.75,
+          "primary_median": 114.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 102.05166666666666,
+          "survival": {
+            "60": 0.82,
+            "80": 0.78,
+            "100": 0.68
+          },
+          "fid_alive_mean": {
+            "50.0": 0.825910931174089,
+            "60.0": 0.8209818636647903
+          },
+          "survivors_at_end": 51,
+          "ops": {
+            "writes": 6680,
+            "reads_cluster_reads": 107496,
+            "cycles": 41,
+            "verified_individuals": 1979,
+            "refused_individuals": 2500,
+            "rs_decode_calls": 108108,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "rs4",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 103.5,
+          "median_legacy": 91.75,
+          "primary_median": 103.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 93.64666666666666,
+          "survival": {
+            "60": 0.8,
+            "80": 0.6866666666666666,
+            "100": 0.52
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8046638400969109,
+            "60.0": 0.7716346153846153
+          },
+          "survivors_at_end": 37,
+          "ops": {
+            "writes": 5712,
+            "reads_cluster_reads": 95496,
+            "cycles": 41,
+            "verified_individuals": 1704,
+            "refused_individuals": 2275,
+            "rs_decode_calls": 111301,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "rs4",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 110.0,
+          "median_legacy": 93.25,
+          "primary_median": 110.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 95.37666666666667,
+          "survival": {
+            "60": 0.8,
+            "80": 0.7066666666666667,
+            "100": 0.5866666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8053846153846154,
+            "60.0": 0.7753205128205127
+          },
+          "survivors_at_end": 42,
+          "ops": {
+            "writes": 5642,
+            "reads_cluster_reads": 98400,
+            "cycles": 41,
+            "verified_individuals": 1701,
+            "refused_individuals": 2399,
+            "rs_decode_calls": 110441,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "rs4",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 114.25,
+          "median_legacy": 94.75,
+          "primary_median": 114.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 98.94833333333334,
+          "survival": {
+            "60": 0.8133333333333334,
+            "80": 0.74,
+            "100": 0.62
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8122350090854026,
+            "60.0": 0.7944514501891551
+          },
+          "survivors_at_end": 45,
+          "ops": {
+            "writes": 6285,
+            "reads_cluster_reads": 103416,
+            "cycles": 41,
+            "verified_individuals": 1896,
+            "refused_individuals": 2413,
+            "rs_decode_calls": 105766,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "rs4",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 103.75,
+          "median_legacy": 88.375,
+          "primary_median": 103.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 93.15333333333334,
+          "survival": {
+            "60": 0.76,
+            "80": 0.66,
+            "100": 0.5466666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8016439205955336,
+            "60.0": 0.7818825910931173
+          },
+          "survivors_at_end": 34,
+          "ops": {
+            "writes": 6116,
+            "reads_cluster_reads": 94632,
+            "cycles": 41,
+            "verified_individuals": 1757,
+            "refused_individuals": 2186,
+            "rs_decode_calls": 104526,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 30435,
+        "reads_cluster_reads": 499440,
+        "cycles": 205,
+        "verified_individuals": 9037,
+        "refused_individuals": 11773,
+        "rs_decode_calls": 540142,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 5,
+      "rmst130_pooled": 96.63533333333332,
+      "survival80_pooled": 0.7146666666666667
+    },
+    "rs6": {
+      "primary_median_pooled": 109.3,
+      "per_seed": {
+        "2101": {
+          "arm": "rs6",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 114.5,
+          "median_legacy": 101.75,
+          "primary_median": 114.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 102.05166666666666,
+          "survival": {
+            "60": 0.82,
+            "80": 0.78,
+            "100": 0.68
+          },
+          "fid_alive_mean": {
+            "50.0": 0.825910931174089,
+            "60.0": 0.8209818636647903
+          },
+          "survivors_at_end": 51,
+          "ops": {
+            "writes": 6686,
+            "reads_cluster_reads": 107496,
+            "cycles": 41,
+            "verified_individuals": 1980,
+            "refused_individuals": 2499,
+            "rs_decode_calls": 108144,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 7,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "rs6",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 103.5,
+          "median_legacy": 91.75,
+          "primary_median": 103.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 93.64666666666666,
+          "survival": {
+            "60": 0.8,
+            "80": 0.6866666666666666,
+            "100": 0.52
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8046638400969109,
+            "60.0": 0.7716346153846153
+          },
+          "survivors_at_end": 37,
+          "ops": {
+            "writes": 5730,
+            "reads_cluster_reads": 95496,
+            "cycles": 41,
+            "verified_individuals": 1707,
+            "refused_individuals": 2272,
+            "rs_decode_calls": 111301,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 7,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "rs6",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 110.0,
+          "median_legacy": 93.25,
+          "primary_median": 110.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 95.37666666666667,
+          "survival": {
+            "60": 0.8,
+            "80": 0.7066666666666667,
+            "100": 0.5866666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8053846153846154,
+            "60.0": 0.7753205128205127
+          },
+          "survivors_at_end": 42,
+          "ops": {
+            "writes": 5660,
+            "reads_cluster_reads": 98400,
+            "cycles": 41,
+            "verified_individuals": 1704,
+            "refused_individuals": 2396,
+            "rs_decode_calls": 110365,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 7,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "rs6",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 114.25,
+          "median_legacy": 94.75,
+          "primary_median": 114.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 98.94833333333334,
+          "survival": {
+            "60": 0.8133333333333334,
+            "80": 0.74,
+            "100": 0.62
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8122350090854026,
+            "60.0": 0.7944514501891551
+          },
+          "survivors_at_end": 45,
+          "ops": {
+            "writes": 6303,
+            "reads_cluster_reads": 103416,
+            "cycles": 41,
+            "verified_individuals": 1899,
+            "refused_individuals": 2410,
+            "rs_decode_calls": 105716,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 7,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "rs6",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 104.25,
+          "median_legacy": 88.0,
+          "primary_median": 104.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 92.56833333333333,
+          "survival": {
+            "60": 0.76,
+            "80": 0.6666666666666666,
+            "100": 0.54
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8017990074441689,
+            "60.0": 0.7820512820512819
+          },
+          "survivors_at_end": 33,
+          "ops": {
+            "writes": 6159,
+            "reads_cluster_reads": 93744,
+            "cycles": 41,
+            "verified_individuals": 1765,
+            "refused_individuals": 2141,
+            "rs_decode_calls": 104353,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 7,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 30538,
+        "reads_cluster_reads": 498552,
+        "cycles": 205,
+        "verified_individuals": 9055,
+        "refused_individuals": 11718,
+        "rs_decode_calls": 539879,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 7,
+      "rmst130_pooled": 96.51833333333333,
+      "survival80_pooled": 0.716
+    },
+    "rs4_lvl16": {
+      "primary_median_pooled": 74.7,
+      "per_seed": {
+        "2101": {
+          "arm": "rs4_lvl16",
+          "seed": 2101,
+          "channel_factor": 1.0,
+          "median_km": 81.0,
+          "median_legacy": 76.0,
+          "primary_median": 81.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 81.26,
+          "survival": {
+            "60": 0.7,
+            "80": 0.52,
+            "100": 0.3466666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.716916558018253,
+            "60.0": 0.683150183150183
+          },
+          "survivors_at_end": 17,
+          "ops": {
+            "writes": 159,
+            "reads_cluster_reads": 77712,
+            "cycles": 41,
+            "verified_individuals": 27,
+            "refused_individuals": 3211,
+            "rs_decode_calls": 196946,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "rs4_lvl16",
+          "seed": 2102,
+          "channel_factor": 1.0,
+          "median_km": 75.5,
+          "median_legacy": 68.75,
+          "primary_median": 75.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 76.15333333333334,
+          "survival": {
+            "60": 0.62,
+            "80": 0.46,
+            "100": 0.2866666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7331056793673616,
+            "60.0": 0.7043010752688174
+          },
+          "survivors_at_end": 16,
+          "ops": {
+            "writes": 133,
+            "reads_cluster_reads": 70320,
+            "cycles": 41,
+            "verified_individuals": 23,
+            "refused_individuals": 2907,
+            "rs_decode_calls": 180313,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "rs4_lvl16",
+          "seed": 2103,
+          "channel_factor": 1.0,
+          "median_km": 72.75,
+          "median_legacy": 67.25,
+          "primary_median": 72.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 74.84166666666667,
+          "survival": {
+            "60": 0.6266666666666667,
+            "80": 0.4533333333333333,
+            "100": 0.24666666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7197552447552445,
+            "60.0": 0.6918985270049101
+          },
+          "survivors_at_end": 14,
+          "ops": {
+            "writes": 144,
+            "reads_cluster_reads": 68616,
+            "cycles": 41,
+            "verified_individuals": 25,
+            "refused_individuals": 2834,
+            "rs_decode_calls": 177767,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "rs4_lvl16",
+          "seed": 2104,
+          "channel_factor": 1.0,
+          "median_km": 72.5,
+          "median_legacy": 67.0,
+          "primary_median": 72.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.73833333333333,
+          "survival": {
+            "60": 0.6466666666666666,
+            "80": 0.46,
+            "100": 0.29333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7239819004524888,
+            "60.0": 0.6994448850118954
+          },
+          "survivors_at_end": 19,
+          "ops": {
+            "writes": 178,
+            "reads_cluster_reads": 73032,
+            "cycles": 41,
+            "verified_individuals": 31,
+            "refused_individuals": 3012,
+            "rs_decode_calls": 184020,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "rs4_lvl16",
+          "seed": 2105,
+          "channel_factor": 1.0,
+          "median_km": 71.75,
+          "median_legacy": 67.125,
+          "primary_median": 71.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 76.69666666666667,
+          "survival": {
+            "60": 0.6733333333333333,
+            "80": 0.44,
+            "100": 0.26
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7049071618037136,
+            "60.0": 0.6768849961919269
+          },
+          "survivors_at_end": 18,
+          "ops": {
+            "writes": 121,
+            "reads_cluster_reads": 71040,
+            "cycles": 41,
+            "verified_individuals": 24,
+            "refused_individuals": 2936,
+            "rs_decode_calls": 182379,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 735,
+        "reads_cluster_reads": 360720,
+        "cycles": 205,
+        "verified_individuals": 130,
+        "refused_individuals": 14900,
+        "rs_decode_calls": 921425,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 5,
+      "rmst130_pooled": 77.338,
+      "survival80_pooled": 0.4666666666666667
+    }
+  },
+  "parity_curve_pooled_primary_median": {
+    "rs2": 107.1,
+    "rs4": 109.2,
+    "rs6": 109.3
+  },
+  "ratios_primary": {
+    "rs6_vs_none": 1.4334426229508197,
+    "rs6_vs_local": 1.4362680683311433,
+    "rs6_vs_bp": 1.2889150943396226,
+    "rs6_vs_fidelity": 0.8793242156074015,
+    "rs6_vs_rs2": 1.0205415499533146,
+    "rs4_vs_rs2": 1.019607843137255,
+    "rs6_vs_rs4": 1.000915750915751,
+    "rs4_lvl16_vs_local": 0.9816031537450723,
+    "rs4_lvl16_vs_none": 0.979672131147541,
+    "bp_vs_local": 1.1143232588699081,
+    "fidelity_vs_local": 1.633377135348226
+  },
+  "paired_seed_wins_best_rs": {
+    "none": 5,
+    "local": 5,
+    "bp": 5,
+    "fidelity": 1
+  },
+  "degraded_pool": {
+    "none": {
+      "primary_median_pooled": 76.25,
+      "per_seed": {
+        "2101": {
+          "arm": "none",
+          "seed": 2101,
+          "channel_factor": 2.5,
+          "median_km": 79.25,
+          "median_legacy": 75.25,
+          "primary_median": 79.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 82.02166666666666,
+          "survival": {
+            "60": 0.7066666666666667,
+            "80": 0.5,
+            "100": 0.32666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7215511760966308,
+            "60.0": 0.6848693759071117
+          },
+          "survivors_at_end": 16,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "none",
+          "seed": 2102,
+          "channel_factor": 2.5,
+          "median_km": 80.0,
+          "median_legacy": 70.75,
+          "primary_median": 80.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 81.29333333333334,
+          "survival": {
+            "60": 0.6466666666666666,
+            "80": 0.49333333333333335,
+            "100": 0.36
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7231827805222301,
+            "60.0": 0.6871530531324347
+          },
+          "survivors_at_end": 26,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "none",
+          "seed": 2103,
+          "channel_factor": 2.5,
+          "median_km": 76.0,
+          "median_legacy": 68.25,
+          "primary_median": 76.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.60666666666667,
+          "survival": {
+            "60": 0.6533333333333333,
+            "80": 0.47333333333333333,
+            "100": 0.30666666666666664
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7115384615384616,
+            "60.0": 0.6842621664050236
+          },
+          "survivors_at_end": 17,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "none",
+          "seed": 2104,
+          "channel_factor": 2.5,
+          "median_km": 74.0,
+          "median_legacy": 65.625,
+          "primary_median": 74.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.04666666666667,
+          "survival": {
+            "60": 0.66,
+            "80": 0.44666666666666666,
+            "100": 0.29333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7316126855600539,
+            "60.0": 0.6989121989121989
+          },
+          "survivors_at_end": 20,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "none",
+          "seed": 2105,
+          "channel_factor": 2.5,
+          "median_km": 72.0,
+          "median_legacy": 66.625,
+          "primary_median": 72.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 74.10166666666667,
+          "survival": {
+            "60": 0.6266666666666667,
+            "80": 0.4,
+            "100": 0.25333333333333335
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7180086268871314,
+            "60.0": 0.6898527004909984
+          },
+          "survivors_at_end": 14,
+          "ops": {
+            "writes": 0,
+            "reads_cluster_reads": 0,
+            "cycles": 0,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 0,
+        "reads_cluster_reads": 0,
+        "cycles": 0,
+        "verified_individuals": 0,
+        "refused_individuals": 0,
+        "rs_decode_calls": 0,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 0,
+      "rmst130_pooled": 78.41400000000002,
+      "survival80_pooled": 0.46266666666666667
+    },
+    "local": {
+      "primary_median_pooled": 76.1,
+      "per_seed": {
+        "2101": {
+          "arm": "local",
+          "seed": 2101,
+          "channel_factor": 2.5,
+          "median_km": 84.5,
+          "median_legacy": 75.75,
+          "primary_median": 84.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 83.67,
+          "survival": {
+            "60": 0.7066666666666667,
+            "80": 0.54,
+            "100": 0.38666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7191981747066494,
+            "60.0": 0.6845065312046444
+          },
+          "survivors_at_end": 20,
+          "ops": {
+            "writes": 163,
+            "reads_cluster_reads": 81168,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 163
+          }
+        },
+        "2102": {
+          "arm": "local",
+          "seed": 2102,
+          "channel_factor": 2.5,
+          "median_km": 74.75,
+          "median_legacy": 69.5,
+          "primary_median": 74.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 75.78666666666666,
+          "survival": {
+            "60": 0.64,
+            "80": 0.4533333333333333,
+            "100": 0.2733333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7353988603988605,
+            "60.0": 0.702323717948718
+          },
+          "survivors_at_end": 14,
+          "ops": {
+            "writes": 258,
+            "reads_cluster_reads": 69816,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 258
+          }
+        },
+        "2103": {
+          "arm": "local",
+          "seed": 2103,
+          "channel_factor": 2.5,
+          "median_km": 77.25,
+          "median_legacy": 71.375,
+          "primary_median": 77.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 80.325,
+          "survival": {
+            "60": 0.7,
+            "80": 0.4866666666666667,
+            "100": 0.3333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7203880190605854,
+            "60.0": 0.6851648351648352
+          },
+          "survivors_at_end": 22,
+          "ops": {
+            "writes": 254,
+            "reads_cluster_reads": 76608,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 254
+          }
+        },
+        "2104": {
+          "arm": "local",
+          "seed": 2104,
+          "channel_factor": 2.5,
+          "median_km": 72.25,
+          "median_legacy": 67.0,
+          "primary_median": 72.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 77.715,
+          "survival": {
+            "60": 0.6466666666666666,
+            "80": 0.4266666666666667,
+            "100": 0.30666666666666664
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7220426632191338,
+            "60.0": 0.6958762886597938
+          },
+          "survivors_at_end": 18,
+          "ops": {
+            "writes": 159,
+            "reads_cluster_reads": 73152,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 159
+          }
+        },
+        "2105": {
+          "arm": "local",
+          "seed": 2105,
+          "channel_factor": 2.5,
+          "median_km": 71.75,
+          "median_legacy": 70.25,
+          "primary_median": 71.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 76.195,
+          "survival": {
+            "60": 0.6733333333333333,
+            "80": 0.43333333333333335,
+            "100": 0.28
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7065649867374005,
+            "60.0": 0.6824067022086824
+          },
+          "survivors_at_end": 10,
+          "ops": {
+            "writes": 180,
+            "reads_cluster_reads": 70416,
+            "cycles": 41,
+            "verified_individuals": 0,
+            "refused_individuals": 0,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 0,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 0,
+            "refused": 0,
+            "restored": 180
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 1014,
+        "reads_cluster_reads": 371160,
+        "cycles": 205,
+        "verified_individuals": 0,
+        "refused_individuals": 0,
+        "rs_decode_calls": 0,
+        "bp_calls": 205,
+        "bp_iters": 4100
+      },
+      "stored_archive_symbols_per_cycle": 0,
+      "rmst130_pooled": 78.73833333333333,
+      "survival80_pooled": 0.46799999999999997
+    },
+    "bp": {
+      "primary_median_pooled": 82.5,
+      "per_seed": {
+        "2101": {
+          "arm": "bp",
+          "seed": 2101,
+          "channel_factor": 2.5,
+          "median_km": 89.0,
+          "median_legacy": 81.375,
+          "primary_median": 89.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 87.45,
+          "survival": {
+            "60": 0.7466666666666667,
+            "80": 0.6066666666666667,
+            "100": 0.4266666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7358870967741935,
+            "60.0": 0.7184065934065934
+          },
+          "survivors_at_end": 24,
+          "ops": {
+            "writes": 7992,
+            "reads_cluster_reads": 86640,
+            "cycles": 41,
+            "verified_individuals": 1332,
+            "refused_individuals": 2278,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "bp",
+          "seed": 2102,
+          "channel_factor": 2.5,
+          "median_km": 85.0,
+          "median_legacy": 75.5,
+          "primary_median": 85.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 81.91,
+          "survival": {
+            "60": 0.74,
+            "80": 0.5333333333333333,
+            "100": 0.3333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7364732724902215,
+            "60.0": 0.6890159390159388
+          },
+          "survivors_at_end": 15,
+          "ops": {
+            "writes": 7716,
+            "reads_cluster_reads": 78480,
+            "cycles": 41,
+            "verified_individuals": 1286,
+            "refused_individuals": 1984,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "bp",
+          "seed": 2103,
+          "channel_factor": 2.5,
+          "median_km": 82.25,
+          "median_legacy": 71.625,
+          "primary_median": 82.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 82.55,
+          "survival": {
+            "60": 0.72,
+            "80": 0.5133333333333333,
+            "100": 0.36
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7309268600252209,
+            "60.0": 0.6988960113960113
+          },
+          "survivors_at_end": 24,
+          "ops": {
+            "writes": 7656,
+            "reads_cluster_reads": 80016,
+            "cycles": 41,
+            "verified_individuals": 1276,
+            "refused_individuals": 2058,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "bp",
+          "seed": 2104,
+          "channel_factor": 2.5,
+          "median_km": 83.0,
+          "median_legacy": 77.5,
+          "primary_median": 83.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 82.86333333333333,
+          "survival": {
+            "60": 0.7266666666666667,
+            "80": 0.5333333333333333,
+            "100": 0.38666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7440206851971557,
+            "60.0": 0.7062455892731123
+          },
+          "survivors_at_end": 17,
+          "ops": {
+            "writes": 7608,
+            "reads_cluster_reads": 80352,
+            "cycles": 41,
+            "verified_individuals": 1268,
+            "refused_individuals": 2080,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "bp",
+          "seed": 2105,
+          "channel_factor": 2.5,
+          "median_km": 73.25,
+          "median_legacy": 70.25,
+          "primary_median": 73.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 79.38333333333334,
+          "survival": {
+            "60": 0.6666666666666666,
+            "80": 0.46,
+            "100": 0.3466666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7302761341222879,
+            "60.0": 0.7157692307692307
+          },
+          "survivors_at_end": 13,
+          "ops": {
+            "writes": 7614,
+            "reads_cluster_reads": 74880,
+            "cycles": 41,
+            "verified_individuals": 1269,
+            "refused_individuals": 1851,
+            "rs_decode_calls": 0,
+            "bp_calls": 41,
+            "bp_iters": 820
+          },
+          "stored_archive_symbols_per_cycle": 12,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 38586,
+        "reads_cluster_reads": 400368,
+        "cycles": 205,
+        "verified_individuals": 6431,
+        "refused_individuals": 10251,
+        "rs_decode_calls": 0,
+        "bp_calls": 205,
+        "bp_iters": 4100
+      },
+      "stored_archive_symbols_per_cycle": 12,
+      "rmst130_pooled": 82.83133333333333,
+      "survival80_pooled": 0.5293333333333333
+    },
+    "fidelity": {
+      "primary_median_pooled": 109.35,
+      "per_seed": {
+        "2101": {
+          "arm": "fidelity",
+          "seed": 2101,
+          "channel_factor": 2.5,
+          "median_km": 112.5,
+          "median_legacy": 96.875,
+          "primary_median": 112.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 103.25333333333333,
+          "survival": {
+            "60": 0.8866666666666667,
+            "80": 0.8133333333333334,
+            "100": 0.64
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9117892976588629,
+            "60.0": 0.8833140543666859
+          },
+          "survivors_at_end": 46,
+          "ops": {
+            "writes": 7153,
+            "reads_cluster_reads": 109056,
+            "cycles": 41,
+            "verified_individuals": 1393,
+            "refused_individuals": 3151,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 1393,
+            "refused": 3151,
+            "restored": 7153
+          }
+        },
+        "2102": {
+          "arm": "fidelity",
+          "seed": 2102,
+          "channel_factor": 2.5,
+          "median_km": 106.75,
+          "median_legacy": 97.625,
+          "primary_median": 106.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 97.69833333333334,
+          "survival": {
+            "60": 0.84,
+            "80": 0.8,
+            "100": 0.5666666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9093195266272188,
+            "60.0": 0.8679792429792429
+          },
+          "survivors_at_end": 32,
+          "ops": {
+            "writes": 6908,
+            "reads_cluster_reads": 101640,
+            "cycles": 41,
+            "verified_individuals": 1330,
+            "refused_individuals": 2905,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 1330,
+            "refused": 2905,
+            "restored": 6908
+          }
+        },
+        "2103": {
+          "arm": "fidelity",
+          "seed": 2103,
+          "channel_factor": 2.5,
+          "median_km": 109.75,
+          "median_legacy": 95.75,
+          "primary_median": 109.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 97.03166666666667,
+          "survival": {
+            "60": 0.8333333333333334,
+            "80": 0.7266666666666667,
+            "100": 0.5733333333333334
+          },
+          "fid_alive_mean": {
+            "50.0": 0.9029376135675348,
+            "60.0": 0.8707692307692307
+          },
+          "survivors_at_end": 39,
+          "ops": {
+            "writes": 6743,
+            "reads_cluster_reads": 100752,
+            "cycles": 41,
+            "verified_individuals": 1301,
+            "refused_individuals": 2897,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 1301,
+            "refused": 2897,
+            "restored": 6743
+          }
+        },
+        "2104": {
+          "arm": "fidelity",
+          "seed": 2104,
+          "channel_factor": 2.5,
+          "median_km": 110.0,
+          "median_legacy": 97.125,
+          "primary_median": 110.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 98.845,
+          "survival": {
+            "60": 0.8466666666666667,
+            "80": 0.7533333333333333,
+            "100": 0.6133333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8956469886702445,
+            "60.0": 0.8806783767413687
+          },
+          "survivors_at_end": 42,
+          "ops": {
+            "writes": 6601,
+            "reads_cluster_reads": 103176,
+            "cycles": 41,
+            "verified_individuals": 1314,
+            "refused_individuals": 2985,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 1314,
+            "refused": 2985,
+            "restored": 6601
+          }
+        },
+        "2105": {
+          "arm": "fidelity",
+          "seed": 2105,
+          "channel_factor": 2.5,
+          "median_km": 107.75,
+          "median_legacy": 97.75,
+          "primary_median": 107.75,
+          "primary_fallback_legacy": false,
+          "rmst130": 99.83166666666666,
+          "survival": {
+            "60": 0.86,
+            "80": 0.7733333333333333,
+            "100": 0.6
+          },
+          "fid_alive_mean": {
+            "50.0": 0.8944509688784499,
+            "60.0": 0.8743291592128802
+          },
+          "survivors_at_end": 42,
+          "ops": {
+            "writes": 6853,
+            "reads_cluster_reads": 104328,
+            "cycles": 41,
+            "verified_individuals": 1335,
+            "refused_individuals": 3012,
+            "rs_decode_calls": 0,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 60,
+          "fidelity_codec_ledger": {
+            "cycles": 41,
+            "verified": 1335,
+            "refused": 3012,
+            "restored": 6853
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 34258,
+        "reads_cluster_reads": 518952,
+        "cycles": 205,
+        "verified_individuals": 6673,
+        "refused_individuals": 14950,
+        "rs_decode_calls": 0,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 60,
+      "rmst130_pooled": 99.33200000000001,
+      "survival80_pooled": 0.7733333333333333
+    },
+    "rs4": {
+      "primary_median_pooled": 80.75,
+      "per_seed": {
+        "2101": {
+          "arm": "rs4",
+          "seed": 2101,
+          "channel_factor": 2.5,
+          "median_km": 89.5,
+          "median_legacy": 82.125,
+          "primary_median": 89.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 87.12333333333333,
+          "survival": {
+            "60": 0.7866666666666666,
+            "80": 0.6133333333333333,
+            "100": 0.3933333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7570769230769229,
+            "60.0": 0.7286505867014342
+          },
+          "survivors_at_end": 24,
+          "ops": {
+            "writes": 1761,
+            "reads_cluster_reads": 86280,
+            "cycles": 41,
+            "verified_individuals": 341,
+            "refused_individuals": 3254,
+            "rs_decode_calls": 85402,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2102": {
+          "arm": "rs4",
+          "seed": 2102,
+          "channel_factor": 2.5,
+          "median_km": 83.5,
+          "median_legacy": 77.5,
+          "primary_median": 83.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 80.54333333333334,
+          "survival": {
+            "60": 0.6866666666666666,
+            "80": 0.5266666666666666,
+            "100": 0.3466666666666667
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7565247252747253,
+            "60.0": 0.7197535474234502
+          },
+          "survivors_at_end": 15,
+          "ops": {
+            "writes": 1455,
+            "reads_cluster_reads": 76464,
+            "cycles": 41,
+            "verified_individuals": 286,
+            "refused_individuals": 2900,
+            "rs_decode_calls": 83119,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2103": {
+          "arm": "rs4",
+          "seed": 2103,
+          "channel_factor": 2.5,
+          "median_km": 78.0,
+          "median_legacy": 67.25,
+          "primary_median": 78.0,
+          "primary_fallback_legacy": false,
+          "rmst130": 79.14333333333333,
+          "survival": {
+            "60": 0.6466666666666666,
+            "80": 0.4866666666666667,
+            "100": 0.3333333333333333
+          },
+          "fid_alive_mean": {
+            "50.0": 0.744770580296896,
+            "60.0": 0.7198651863600316
+          },
+          "survivors_at_end": 18,
+          "ops": {
+            "writes": 1502,
+            "reads_cluster_reads": 74784,
+            "cycles": 41,
+            "verified_individuals": 287,
+            "refused_individuals": 2829,
+            "rs_decode_calls": 81231,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2104": {
+          "arm": "rs4",
+          "seed": 2104,
+          "channel_factor": 2.5,
+          "median_km": 81.5,
+          "median_legacy": 76.0,
+          "primary_median": 81.5,
+          "primary_fallback_legacy": false,
+          "rmst130": 83.50666666666666,
+          "survival": {
+            "60": 0.7533333333333333,
+            "80": 0.52,
+            "100": 0.37333333333333335
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7467166979362103,
+            "60.0": 0.7171545268890401
+          },
+          "survivors_at_end": 27,
+          "ops": {
+            "writes": 1722,
+            "reads_cluster_reads": 81240,
+            "cycles": 41,
+            "verified_individuals": 346,
+            "refused_individuals": 3039,
+            "rs_decode_calls": 81457,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        },
+        "2105": {
+          "arm": "rs4",
+          "seed": 2105,
+          "channel_factor": 2.5,
+          "median_km": 71.25,
+          "median_legacy": 66.25,
+          "primary_median": 71.25,
+          "primary_fallback_legacy": false,
+          "rmst130": 76.9,
+          "survival": {
+            "60": 0.66,
+            "80": 0.44666666666666666,
+            "100": 0.26666666666666666
+          },
+          "fid_alive_mean": {
+            "50.0": 0.7269888231426694,
+            "60.0": 0.7000777000777001
+          },
+          "survivors_at_end": 18,
+          "ops": {
+            "writes": 1462,
+            "reads_cluster_reads": 71328,
+            "cycles": 41,
+            "verified_individuals": 299,
+            "refused_individuals": 2673,
+            "rs_decode_calls": 81168,
+            "bp_calls": 0,
+            "bp_iters": 0
+          },
+          "stored_archive_symbols_per_cycle": 5,
+          "fidelity_codec_ledger": {
+            "cycles": 0,
+            "verified": 0,
+            "refused": 0,
+            "restored": 0
+          }
+        }
+      },
+      "ops_totals": {
+        "writes": 7902,
+        "reads_cluster_reads": 390096,
+        "cycles": 205,
+        "verified_individuals": 1559,
+        "refused_individuals": 14695,
+        "rs_decode_calls": 412377,
+        "bp_calls": 0,
+        "bp_iters": 0
+      },
+      "stored_archive_symbols_per_cycle": 5,
+      "rmst130_pooled": 81.44333333333334,
+      "survival80_pooled": 0.5186666666666666
+    }
+  },
+  "ratios_degraded": {
+    "rs4_vs_bp": 0.9787878787878788,
+    "rs4_vs_fidelity": 0.7384545038866027,
+    "rs4_vs_local": 1.0611038107752957,
+    "rs4_vs_none": 1.0590163934426229
+  },
+  "gates": {
+    "best_rs_parity_arm": "rs6",
+    "G467a_rs_pays": true,
+    "G467b_rs_beats_bp_and_fidelity": false,
+    "G467c_parity_cliff": false,
+    "G467d_degraded_rs4_ge_bp_secondary": false,
+    "quantization_artefact_confirmed": true
+  },
+  "verdict": "PARTIAL",
+  "deviations_from_prereg": []
+}

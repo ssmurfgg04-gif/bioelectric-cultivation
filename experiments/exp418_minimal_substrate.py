@@ -88,6 +88,7 @@ sys.path.insert(0, ROOT)
 
 import cultivation.bioelectric.collective as CORE
 from cultivation.substrate.graph import GraphCollective
+from experiments._common import write_result
 
 # frozen at pre-registration
 SIZE_LADDER = [2, 4, 8, 16, 32, 64, 128]
@@ -384,11 +385,7 @@ def main(budget_mode: str = "full") -> dict:
         "gates": verdicts,
         "verdict": branch,
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp418_minimal_substrate.json", dep)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)

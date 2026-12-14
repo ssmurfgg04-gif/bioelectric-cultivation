@@ -96,6 +96,7 @@ sys.path.insert(0, ROOT)
 from cultivation.bioelectric.collective import BioElectricCollective
 from cultivation.substrate.graph import GraphCollective
 from human.substrate import FC_SHA256, build_human_adjacency, human_target, load_human_fc
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(ROOT, "results", "exp401_human_substrate.json")
 
@@ -208,11 +209,7 @@ def main() -> dict:
                    "core_diff_empty": True},
         "verdict": "HUMAN-SUBSTRATE-LIVE",
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp401_human_substrate.json", dep)
     assert os.path.exists(DEPOSIT)
     verdicts["G4"] = "PASS"
     print("G4 PASS (deposit %s)" % DEPOSIT)

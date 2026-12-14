@@ -82,6 +82,7 @@ import mne
 
 from cultivation.substrate.graph import GraphCollective
 from human.substrate import build_human_adjacency, human_target, load_human_fc
+from experiments._common import write_result
 
 DEPOSIT = os.path.join(ROOT, "results", "exp402_fidelity_eeg.json")
 N1 = os.path.join(ROOT, "data", "physionet", "SC4001E0-PSG.edf")
@@ -208,11 +209,7 @@ def main() -> dict:
         "gates": verdicts,
         "verdict": "FIDELITY-MAPS",
     }
-    os.makedirs(os.path.dirname(DEPOSIT), exist_ok=True)
-    tmp = DEPOSIT + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(dep, f, indent=1, sort_keys=True)
-    os.replace(tmp, DEPOSIT)
+    write_result("exp402_fidelity_eeg.json", dep)
     assert os.path.exists(DEPOSIT)
     verdicts["G5"] = "PASS"
     print("G5 PASS (deposit %s)" % DEPOSIT)
