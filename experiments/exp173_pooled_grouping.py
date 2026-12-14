@@ -100,6 +100,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from experiments._common import (pin_floor as _pin_floor_impl, restore_floor as _restore_floor_impl, snapshot_floor)
 
 from experiments.exp159_hyperedge_walk import (  # noqa: E402
     build_pair, co_membership, project, connected, GADGET_SIZE,
@@ -119,20 +120,15 @@ import experiments.exp94_multizone_scale as _m94         # noqa: E402
 
 DEP163_FLOOR = -35.0
 PIN_MODULES = (_core_mod, _m142, _m145, _m148, _m94)
-_PIN_SAVE = {m.__name__: getattr(m, "NEURAL_SPEC_MIN", None)
-             for m in PIN_MODULES}
+_PIN_SAVE = snapshot_floor(PIN_MODULES)
 
 
 def pin_floor() -> None:
-    for m in PIN_MODULES:
-        if hasattr(m, "NEURAL_SPEC_MIN"):
-            m.NEURAL_SPEC_MIN = DEP163_FLOOR
+    _pin_floor_impl(PIN_MODULES, DEP163_FLOOR, _PIN_SAVE)
 
 
 def restore_floor() -> None:
-    for m in PIN_MODULES:
-        if hasattr(m, "NEURAL_SPEC_MIN"):
-            m.NEURAL_SPEC_MIN = _PIN_SAVE[m.__name__]
+    _restore_floor_impl(PIN_MODULES, _PIN_SAVE)
 
 
 OUT = os.path.join(ROOT, "results", "exp173_pooled_grouping.json")

@@ -114,3 +114,38 @@ def write_result(name: str, obj: dict, *, seeds=None, exp: str | None = None,
 def fig_path(name: str) -> str:
     os.makedirs(FIGURES_DIR, exist_ok=True)
     return os.path.join(FIGURES_DIR, name)
+
+
+# ---------------------------------------------------------------------------
+# Parameterized floor pinning (lifted from the 17 copy-pasted
+# pin_floor/restore_floor definitions in exp148-201-era experiments).
+# Originals were bound to caller globals (PIN_MODULES, a per-file
+# DEPnnn_FLOOR constant, and a module-level _PIN_SAVE dict); the lift
+# parameterizes exactly those bindings. Behavior is identical:
+# pin sets NEURAL_SPEC_MIN on every module that has the attribute,
+# restore puts back the snapshot values keyed by module __name__.
+def snapshot_floor(modules) -> dict:
+    """Capture {module.__name__: NEURAL_SPEC_MIN} for *modules*."""
+    return {m.__name__: getattr(m, "NEURAL_SPEC_MIN", None) for m in modules}
+
+
+def pin_floor(modules, floor_value, save: dict | None = None) -> dict:
+    """Pin NEURAL_SPEC_MIN=floor_value on modules that carry the attribute.
+
+    If *save* is given, record each module's pre-pin value in it first
+    (setdefault: an earlier snapshot is never overwritten).
+    """
+    if save is None:
+        save = {}
+    for m in modules:
+        if hasattr(m, "NEURAL_SPEC_MIN"):
+            save.setdefault(m.__name__, m.NEURAL_SPEC_MIN)
+            m.NEURAL_SPEC_MIN = floor_value
+    return save
+
+
+def restore_floor(modules, save: dict) -> None:
+    """Restore NEURAL_SPEC_MIN from a snapshot_floor/pin_floor save dict."""
+    for m in modules:
+        if hasattr(m, "NEURAL_SPEC_MIN"):
+            m.NEURAL_SPEC_MIN = save[m.__name__]

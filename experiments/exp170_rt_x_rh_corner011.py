@@ -110,6 +110,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from experiments._common import (pin_floor as _pin_floor_impl, restore_floor as _restore_floor_impl, snapshot_floor)
 
 from experiments.exp166_leading_edge import (  # noqa: E402
     CornerMedium, SEED_BASE as EXP166_SEED_BASE,
@@ -135,20 +136,15 @@ import experiments.exp94_multizone_scale as _m94         # noqa: E402
 
 DEP166_FLOOR = -35.0
 PIN_MODULES = (_core_mod, _m142, _m145, _m148, _m94)
-_PIN_SAVE = {m.__name__: getattr(m, "NEURAL_SPEC_MIN", None)
-             for m in PIN_MODULES}
+_PIN_SAVE = snapshot_floor(PIN_MODULES)
 
 
 def pin_floor() -> None:
-    for m in PIN_MODULES:
-        if hasattr(m, "NEURAL_SPEC_MIN"):
-            m.NEURAL_SPEC_MIN = DEP166_FLOOR
+    _pin_floor_impl(PIN_MODULES, DEP166_FLOOR, _PIN_SAVE)
 
 
 def restore_floor() -> None:
-    for m in PIN_MODULES:
-        if hasattr(m, "NEURAL_SPEC_MIN"):
-            m.NEURAL_SPEC_MIN = _PIN_SAVE[m.__name__]
+    _restore_floor_impl(PIN_MODULES, _PIN_SAVE)
 
 
 # ---- FIXED CONSTANTS ------------------------------------------------

@@ -233,3 +233,63 @@ def test_connectome_loader_cook_columns():
     assert np.allclose(A, A.T)
     i, j = names.index("PVPL"), names.index("hyp")
     assert A[i, j] == 44.0  # mirrored reports 47 and 41 -> mean, not sum 88
+
+
+def test_clamped_eps_double_application_characterization():
+    # Characterization (exp465 audit): clamped cells receive the eps
+    # theta-update TWICE per step (toward pre-clamp V, then toward the
+    # forced voltage), i.e. effective rate 2*eps. This is corpus-defining
+    # semantics since the file's creation commit; changing it would
+    # invalidate clamp-based deposits. Pin the behavior so any future
+    # change is a deliberate, visible decision.
+    from cultivation.bioelectric.collective import BioElectricCollective
+
+    def make(clamped):
+        c = BioElectricCollective(n=5, gamma=0.0, g_gap=0.0, eps=0.1,
+                                  mu_theta=0.0, noise_std=0.0,
+                                  theta_drift=0.0, seed=0)
+        c.theta[:] = -50.0
+        c.V[:] = -50.0
+        if clamped:
+            c.clamps = {0: -20.0}
+        return c
+
+    held = make(False)      # V[0] held at -20 manually: single eps term/step
+    clamped = make(True)    # clamp path: eps term twice/step
+    held.V[0] = -20.0
+    for _ in range(2):
+        held.step(0.25)
+        held.V[0] = -20.0   # re-hold after step (no clamp code ran)
+        clamped.step(0.25)
+    # held: -50 + 0.75 + 0.73125 (single application)
+    assert abs(held.theta[0] - (-48.51875)) < 1e-9
+    # clamped: second application uses post-first-update theta
+    #   step1: -49.25 ; step2: +0.73125 (pre-clamp V) +0.71296875 (forced V)
+    assert abs(clamped.theta[0] - (-47.80578125)) < 1e-9
+    assert clamped.theta[0] > held.theta[0]
+
+
+def test_common_pin_restore_floor():
+    # Parameterized lift (experiments._common): identical semantics to the
+    # 17 copy-pasted pin_floor/restore_floor originals.
+    import types
+
+    from experiments._common import pin_floor, restore_floor, snapshot_floor
+
+    m1 = types.ModuleType("fake_a")
+    m1.NEURAL_SPEC_MIN = -60.0
+    m2 = types.ModuleType("fake_b")  # no attribute: must be skipped
+    m3 = types.ModuleType("fake_c")
+    m3.NEURAL_SPEC_MIN = -45.0
+    modules = (m1, m2, m3)
+
+    save = snapshot_floor(modules)
+    assert save == {"fake_a": -60.0, "fake_b": None, "fake_c": -45.0}
+    pin_floor(modules, -35.0, save)
+    assert m1.NEURAL_SPEC_MIN == -35.0 and m3.NEURAL_SPEC_MIN == -35.0
+    assert not hasattr(m2, "NEURAL_SPEC_MIN")
+    # re-pin must not overwrite the original snapshot
+    pin_floor(modules, -30.0, save)
+    assert save["fake_a"] == -60.0
+    restore_floor(modules, save)
+    assert m1.NEURAL_SPEC_MIN == -60.0 and m3.NEURAL_SPEC_MIN == -45.0

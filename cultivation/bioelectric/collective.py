@@ -776,6 +776,16 @@ class BioElectricCollective:
         dynamics live well inside [-70, -10]); they only clip the
         pathological excursions a sustained artificial efferent (exp12's
         mind-body interface) can otherwise integrate without limit.
+
+        Clamped-cell plasticity semantics (corpus-defining, present since
+        this file's creation): clamped cells receive the eps term TWICE
+        per step -- once toward the pre-clamp V in the main theta update
+        above, once toward the forced voltage below -- so their effective
+        plasticity rate is 2*eps (measured: exp465, clean half-displacement
+        at eps*T ~= 0.3479; realised displacement at the P6 latch is an
+        invariant ~70.8%). Removing the second application would change
+        every clamp-based deposit; do not "fix" it without a full
+        revalidation round (see docs/REVIEW-exp465.md).
         """
         coupling = self.G @ self.V - self.V * self.deg
         dV = self.gamma * (self.theta - self.V) + coupling

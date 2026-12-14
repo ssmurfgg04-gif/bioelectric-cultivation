@@ -57,6 +57,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+from experiments._common import (pin_floor as _pin_floor_impl, restore_floor as _restore_floor_impl, snapshot_floor)
 
 OUT = os.path.join(ROOT, "results", "exp204_rh_rt_n400_tail.json")
 
@@ -80,20 +81,15 @@ import experiments.exp94_multizone_scale as _m94         # noqa: E402
 
 DEP160_FLOOR = -35.0
 PIN_MODULES = (_core_mod, _m136, _m142, _m145, _m148, _m156, _m94)
-_PIN_SAVE = {m.__name__: getattr(m, "NEURAL_SPEC_MIN", None)
-             for m in PIN_MODULES}
+_PIN_SAVE = snapshot_floor(PIN_MODULES)
 
 
 def pin_floor() -> None:
-    for m in PIN_MODULES:
-        if hasattr(m, "NEURAL_SPEC_MIN"):
-            m.NEURAL_SPEC_MIN = DEP160_FLOOR
+    _pin_floor_impl(PIN_MODULES, DEP160_FLOOR, _PIN_SAVE)
 
 
 def restore_floor() -> None:
-    for m in PIN_MODULES:
-        if hasattr(m, "NEURAL_SPEC_MIN"):
-            m.NEURAL_SPEC_MIN = _PIN_SAVE[m.__name__]
+    _restore_floor_impl(PIN_MODULES, _PIN_SAVE)
 
 
 # ---- the cohort: exp199's n=400 adversarial battery, VERBATIM --------
