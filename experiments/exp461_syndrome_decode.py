@@ -23,6 +23,8 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
+
+from experiments._common import write_result
 from scipy.stats import spearmanr
 
 from cultivation.bioelectric.aging import AgingParams
@@ -326,9 +328,7 @@ def main():
               f" d_sen={c['d_vs_sen']:+.3f} d_fid={c['d_vs_negfid']:+.3f} failrate={c['fail_rate']:.3f}")
     print(f"PRIMARY cells pass {n_pass}/{len(nondeg)} median d_sen={med_d_sen:+.3f} d_fid={med_d_fid:+.3f} -> {'PASS' if primary_pass else 'FAIL'}")
     print(f"S3 median_s ratio bcast/stasis = {ratio} supported(<=0.65 & e up)={s3_supported}")
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    with open(os.path.join(ROOT, "results", "exp461_syndrome_decode.json"), "w") as f:
-        json.dump(res, f, indent=1)
+    write_result("exp461_syndrome_decode.json", res)
     print("wrote results/exp461_syndrome_decode.json")
     return res
 

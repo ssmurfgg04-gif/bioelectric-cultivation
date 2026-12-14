@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from cultivation.bioelectric.aging import AgingCohort, AgingParams
+from experiments._common import write_result
 
 SEEDS = list(range(200, 220))
 K, YEARS, DT = 400, 130.0, 0.25
@@ -83,7 +84,7 @@ def main() -> dict:
         print(f"{k}: {'PASS' if v else 'FAIL'}")
     print(f"p = {p:.4g} -> P2 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp449_p2_maintenance.json", "w"), indent=1)
+    write_result("exp449_p2_maintenance.json", res)
     return res
 
 

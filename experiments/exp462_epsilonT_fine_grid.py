@@ -23,6 +23,8 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
+
+from experiments._common import write_result
 from scipy.optimize import minimize
 
 from experiments.exp448_p1_target_memory import DT, TAIL, _amputate_rounds
@@ -177,9 +179,7 @@ def main():
     print(f"includes ln2={has_ln2} includes 0.646={has_646} -> {verdict}")
     for g, v in gamma_fits.items():
         print(f"  gamma={g}: ET50={v['et50']:.3f} CI={[round(x,3) for x in v['ci95']]}")
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    with open(os.path.join(ROOT, "results", "exp462_epsilonT_fine_grid.json"), "w") as f:
-        json.dump(res, f, indent=1)
+    write_result("exp462_epsilonT_fine_grid.json", res)
     print("wrote results/exp462_epsilonT_fine_grid.json")
     return res
 

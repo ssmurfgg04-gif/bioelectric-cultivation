@@ -12,6 +12,7 @@ import numpy as np
 from scipy import stats
 
 from cultivation.bioelectric.aging import AgingCohort, AgingParams, hazard_and_fits
+from experiments._common import write_result
 
 HSYS = [0.05, 0.07, 0.10, 0.14, 0.20]
 SEEDS = [300, 301, 302, 303]
@@ -57,7 +58,7 @@ def main() -> dict:
         print(f"{k}: {'PASS' if v else 'FAIL'}")
     print(f"p = {p:.3g} -> P3 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp451_exploratory_h0_zero.json", "w"), indent=1)
+    write_result("exp451_exploratory_h0_zero.json", res)
     return res
 
 

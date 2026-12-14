@@ -15,6 +15,7 @@ from scipy.stats import binomtest
 from cultivation.bioelectric.collective import BioElectricCollective
 from cultivation.bioelectric.morphospace import wildtype_target
 from experiments.exp448_p1_target_memory import N, DT, _protocol
+from experiments._common import write_result
 
 DEFAULTS = {"gamma": 0.25, "g_gap": 0.20, "eps": 0.04, "mu_theta": 0.015,
             "noise_std": 0.30}
@@ -77,7 +78,7 @@ def main() -> dict:
     print(f"G5a {'PASS' if g5a else 'FAIL'} | G5b {'PASS' if g5b else 'FAIL'} | p={p:.3g} "
           f"-> P5 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp453_p5_p1_robustness.json", "w"), indent=1)
+    write_result("exp453_p5_p1_robustness.json", res)
     return res
 
 

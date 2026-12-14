@@ -15,6 +15,7 @@ import numpy as np
 from cultivation.bioelectric.collective import BioElectricCollective
 from cultivation.information.mutual_info import estimate_mi_joint
 from experiments.exp5_information import N, TARGETS, features, outcome_class
+from experiments._common import write_result
 
 SEEDS = list(range(500, 520))
 N_SAMPLES = 360
@@ -80,7 +81,7 @@ def main() -> dict:
     print(f"G4a {'PASS' if g['G4a'] else 'FAIL'} | G4b {'PASS' if g['G4b'] else 'FAIL'} | "
           f"p={p:.3g} -> P4 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp454_p4_information_loss.json", "w"), indent=1)
+    write_result("exp454_p4_information_loss.json", res)
     return res
 
 

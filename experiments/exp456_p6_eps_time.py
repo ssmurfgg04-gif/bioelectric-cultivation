@@ -15,6 +15,7 @@ from scipy.optimize import minimize
 
 from experiments.exp448_p1_target_memory import DT, TAIL, _amputate_rounds
 from experiments.exp453_p5_p1_robustness import _make, DEFAULTS
+from experiments._common import write_result
 
 EPS_M = [0.5, 0.75, 1.0, 1.5]
 TIMES = [6, 12, 16, 24, 32, 48]
@@ -71,7 +72,7 @@ def main() -> dict:
         print(f"{k}: {'PASS' if v else 'FAIL'}")
     print(f"p = {p:.3g} -> P6 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp456_p6_eps_time.json", "w"), indent=1)
+    write_result("exp456_p6_eps_time.json", res)
     return res
 
 

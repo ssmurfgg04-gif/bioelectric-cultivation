@@ -30,6 +30,7 @@ import argparse
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
+from experiments._common import write_result
 
 import numpy as np
 
@@ -94,9 +95,7 @@ def main(quick: bool = False) -> dict:
           f"± {out['baseline_beta_sd']:.4f} (SD over all baseline runs)")
     print("VERDICT:", out["verdict"])
     if not quick:
-        os.makedirs("results", exist_ok=True)
-        with open("results/exp447_beta_sensitivity.json", "w") as f:
-            json.dump(out, f, indent=1)
+        write_result("exp447_beta_sensitivity.json", out)
     return out
 
 

@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from cultivation.bioelectric.aging import AgingCohort, AgingParams
+from experiments._common import write_result
 
 PERIODS = [10, 20, 30, 40, 60]
 COMPLETE = [0.25, 0.5, 0.75, 1.0]
@@ -68,8 +69,7 @@ def main() -> dict:
     print("frontier (min c for escape):", frontier)
     print(f"G8a {'PASS' if g8a else 'FAIL'} (mono_R={mono_R}, mono_c={mono_c}) | "
           f"G8b {'PASS' if g8b else 'FAIL'} -> P8 {'PASS' if res['PASS'] else 'FAIL'}")
-    os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp458_p8_repair_frontier.json", "w"), indent=1, default=str)
+    write_result("exp458_p8_repair_frontier.json", res, default=str)
     return res
 
 

@@ -14,6 +14,7 @@ from scipy.stats import binomtest
 
 from cultivation.bioelectric.collective import BioElectricCollective
 from cultivation.bioelectric.morphospace import head_likeness, wildtype_target
+from experiments._common import write_result
 
 N, DT = 100, 0.1
 SEEDS = list(range(100, 120))
@@ -80,7 +81,7 @@ def main() -> dict:
     print("dose mean h:", {k: round(v, 3) for k, v in D.items()})
     print(f"p = {p:.3g}  -> P1 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp448_p1_target_memory.json", "w"), indent=1)
+    write_result("exp448_p1_target_memory.json", res)
     return res
 
 

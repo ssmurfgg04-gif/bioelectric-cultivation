@@ -13,6 +13,7 @@ import numpy as np
 
 from cultivation.bioelectric.aging import AgingCohort, AgingParams
 from experiments.exp457_p7_escape import _state_repair, _every
+from experiments._common import write_result
 
 SEEDS = [950, 951, 952, 953, 954]
 K, YEARS, DT = 200, 300.0, 0.25
@@ -59,8 +60,7 @@ def main() -> dict:
         print(f"{a:7s} alive@300 mean {np.mean(v['alive300']):.2f}  KM median [{med}]")
     print(f"G9a {'PASS' if g9a else 'FAIL'} | G9b {'PASS' if g9b else 'FAIL'} "
           f"-> P9 {'PASS' if res['PASS'] else 'FAIL'}")
-    os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp459_p9_which_clock.json", "w"), indent=1, default=str)
+    write_result("exp459_p9_which_clock.json", res, default=str)
     return res
 
 

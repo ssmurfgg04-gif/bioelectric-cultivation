@@ -12,6 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from cultivation.bioelectric.aging import AgingCohort, AgingParams
+from experiments._common import write_result
 
 SEEDS = [800, 801, 802, 803, 804]
 K, YEARS, DT, START = 200, 300.0, 0.25, 48.0
@@ -69,8 +70,7 @@ def main() -> dict:
         print(f"{a:15s} KM median [{med}]  alive@300 mean {np.mean(v['alive_300']):.2f}")
     print(f"G7a {'PASS' if g7a else 'FAIL'} | G7b {'PASS' if g7b else 'FAIL'} "
           f"-> P7 {'PASS' if res['PASS'] else 'FAIL'}")
-    os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp457_p7_escape.json", "w"), indent=1, default=str)
+    write_result("exp457_p7_escape.json", res, default=str)
     return res
 
 

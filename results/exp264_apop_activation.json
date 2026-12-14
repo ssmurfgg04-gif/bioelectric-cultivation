@@ -12420,7 +12420,9 @@
      ]
     ],
     "fisher_oddsratio": 0.3421565386948261,
-    "fisher_two_sided_p": 0.0,
+    "fisher_two_sided_p": 5e-324,
+        "fisher_two_sided_p_log10": -324.7549741703527,
+        "fisher_two_sided_p_note": "true p underflows float64 (log10 p ~ -324.75, n=30000); stored value is math.nextafter(0,1)=5e-324 as a positive underflow sentinel. Use fisher_two_sided_p_log10.",
     "settled_theta_sha256": "cb2a531f86861d2f9b27c668a1b632dec2461593084bcbf9ef950e4848e315fb"
    },
    "marks": {
@@ -35983,7 +35985,9 @@
    ]
   ],
   "fisher_oddsratio": 0.3421565386948261,
-  "fisher_two_sided_p": 0.0,
+  "fisher_two_sided_p": 5e-324,
+        "fisher_two_sided_p_log10": -324.7549741703527,
+        "fisher_two_sided_p_note": "true p underflows float64 (log10 p ~ -324.75, n=30000); stored value is math.nextafter(0,1)=5e-324 as a positive underflow sentinel. Use fisher_two_sided_p_log10.",
   "settled_theta_sha256": "cb2a531f86861d2f9b27c668a1b632dec2461593084bcbf9ef950e4848e315fb"
  },
  "grid": {
@@ -36035,7 +36039,9 @@
     ]
    ],
    "fisher_oddsratio": 0.3421565386948261,
-   "fisher_two_sided_p": 0.0,
+   "fisher_two_sided_p": 5e-324,
+        "fisher_two_sided_p_log10": -324.7549741703527,
+        "fisher_two_sided_p_note": "true p underflows float64 (log10 p ~ -324.75, n=30000); stored value is math.nextafter(0,1)=5e-324 as a positive underflow sentinel. Use fisher_two_sided_p_log10.",
    "n_points": 30000
   },
   "A3": {
@@ -36095,5 +36101,5 @@
   "the activation instrument routes exp148's executor name to the experiment's own verbatim copy of exp142's execute_signed for the instrumented decodes only; the production binding is restored and asserted around every decode; no file on disk modified but this module",
   "no wall-clock fields anywhere in this deposit; deterministic re-run recorded via pass B byte-identity"
  ],
- "deposit_fingerprint": "57d0b0c0b1d522136b22afd52dbd61e237d2bd12fde20fc76c580a753178c5de"
+ "deposit_fingerprint": "ae8d5b1c85f9d23dcf60bd0f1d1db3b5e71e3205122b294d868be756d572f52d"
 }

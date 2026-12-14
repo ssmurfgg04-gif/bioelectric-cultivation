@@ -586,6 +586,31 @@ def main() -> dict:
             odds, p_fisher = fisher_exact(
                 [[n_marked_bnd, n_marked - n_marked_bnd],
                  [n_unmarked_bnd, n_unmarked - n_unmarked_bnd]])
+
+            def _fisher_log10p(a, b, c, d):
+                # exact two-sided p in log10 space (hypergeometric, same
+                # "pmf <= pmf(obs)" definition as scipy two-sided 2x2).
+                # Needed because at n=30000 this p underflows float64 to 0.0.
+                import math
+                n1 = a + b; n2 = c + d; k = a + c; M = n1 + n2
+                def logpmf(x):
+                    return (math.lgamma(k+1)+math.lgamma(M-k+1)+math.lgamma(n1+1)+math.lgamma(M-n1+1)
+                            - (math.lgamma(x+1)+math.lgamma(k-x+1)+math.lgamma(n1-x+1)+math.lgamma(M-k-n1+x+1)+math.lgamma(M+1)))
+                xlo = max(0, k-n2); xhi = min(k, n1)
+                logobs = logpmf(a)
+                terms = [logpmf(x) for x in range(xlo, xhi+1) if logpmf(x) <= logobs + 1e-9]
+                m = max(terms)
+                logp = m + math.log(sum(math.exp(t-m) for t in terms))
+                return logp / math.log(10)
+
+            fisher_log10p = float(_fisher_log10p(
+                n_marked_bnd, n_marked - n_marked_bnd,
+                n_unmarked_bnd, n_unmarked - n_unmarked_bnd))
+            # representable positive floor when true value underflows float64
+            # (10^-324.75 -> 0.0 in IEEE 754); never store logical zero.
+            p_fisher_store = float(p_fisher)
+            if p_fisher_store == 0.0:
+                p_fisher_store = math.nextafter(0.0, 1.0)  # 5e-324, min subnormal
             readout = {
                 "statistic": (
                     "the marked set's CANON-BOUNDARY enrichment ratio, "
@@ -625,7 +650,12 @@ def main() -> dict:
                                [n_unmarked_bnd,
                                 n_unmarked - n_unmarked_bnd]],
                 "fisher_oddsratio": float(odds),
-                "fisher_two_sided_p": float(p_fisher),
+                "fisher_two_sided_p": p_fisher_store,
+                "fisher_two_sided_p_log10": fisher_log10p,
+                "fisher_two_sided_p_note": (
+                    "true p underflows float64 (log10 p ~ -324.75, n=30000); "
+                    "stored value is math.nextafter(0,1)=5e-324 as a positive "
+                    "underflow sentinel. Use fisher_two_sided_p_log10."),
                 "settled_theta_sha256": hashlib.sha256(
                     Theta_all.tobytes()).hexdigest()}
         return {"rows": rows, "n_rejections": n_rej,

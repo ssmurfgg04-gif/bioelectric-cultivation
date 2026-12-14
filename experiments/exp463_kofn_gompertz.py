@@ -25,6 +25,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
+from experiments._common import write_result
+
 from cultivation.bioelectric.aging import AgingCohort, AgingParams, hazard_and_fits
 
 SCALES = [0.5, 2 ** -0.5, 1.0, 2 ** 0.5, 2.0]
@@ -196,9 +198,7 @@ def main():
               f" beta lo->hi {s['beta_by_scale_entry35'][str(SCALES[0])]} -> {s['beta_by_scale_entry35'][str(SCALES[-1])]}"
               f" median lo->hi {s['median_km_by_scale'][str(SCALES[0])]} -> {s['median_km_by_scale'][str(SCALES[-1])]}")
     print(f"elasticity(k=1)={e_k1:+.3f} flip_ks={flip_ks} -> {'PASS' if passed else 'FAIL'}")
-    os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    with open(os.path.join(ROOT, "results", "exp463_kofn_gompertz.json"), "w") as f:
-        json.dump(res, f, indent=1)
+    write_result("exp463_kofn_gompertz.json", res)
     print("wrote results/exp463_kofn_gompertz.json")
     return res
 
