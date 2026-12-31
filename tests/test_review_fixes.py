@@ -269,6 +269,36 @@ def test_clamped_eps_double_application_characterization():
     assert clamped.theta[0] > held.theta[0]
 
 
+def test_clamp_plasticity_single_matches_published_equation():
+    # Round 9: clamp_plasticity="single" is dtheta/dt = eps*(V_clamp - theta)
+    # while clamped, once per step, so after N Euler steps the distance to
+    # the clamp voltage is (1 - eps*dt)^N of what it was.
+    from cultivation.bioelectric.collective import BioElectricCollective
+
+    kw = dict(n=5, gamma=0.0, g_gap=0.0, eps=0.04, mu_theta=0.0,
+              noise_std=0.0, theta_drift=0.0, seed=0)
+    c = BioElectricCollective(clamp_plasticity="single", **kw)
+    c.theta[:] = -50.0
+    c.V[:] = -50.0
+    c.clamp(slice(0, 1), -20.0)
+    c.run(24, dt=0.1)
+    assert abs(c.theta[0] - (-20.0 - 30.0 * (1 - 0.004) ** 240)) < 1e-9
+    assert c.V[0] == -20.0
+    # the legacy default is unchanged and moves about twice as far in log terms
+    d = BioElectricCollective(**kw)
+    d.theta[:] = -50.0
+    d.V[:] = -50.0
+    d.clamp(slice(0, 1), -20.0)
+    d.run(24, dt=0.1)
+    assert abs(d.theta[0] - (-20.0 - 30.0 * (1 - 0.004) ** 479)) < 1e-9
+    try:
+        BioElectricCollective(clamp_plasticity="other", **kw)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("unknown clamp_plasticity must be rejected")
+
+
 def test_common_pin_restore_floor():
     # Parameterized lift (experiments._common): identical semantics to the
     # 17 copy-pasted pin_floor/restore_floor originals.

@@ -117,7 +117,19 @@ class BioElectricCollective:
         adjacency: np.ndarray | None = None,
         seed: int | None = 0,
         blastema_readout_noise: float = 18.0,
+        clamp_plasticity: str = "legacy",
     ):
+        if clamp_plasticity not in ("legacy", "single"):
+            raise ValueError(f"clamp_plasticity must be 'legacy' or "
+                             f"'single', got {clamp_plasticity!r}")
+        # How a voltage-clamped cell's theta learns (see step()):
+        #   "legacy" - the eps term is applied twice per step while clamped
+        #              (effective rate 2*eps). Default, so every deposit up to
+        #              exp467 reproduces bit-exactly.
+        #   "single" - the published equation: dtheta/dt = eps*(V - theta) +
+        #              diffusion, with V held at the clamp voltage. Use this
+        #              for anything that quotes the model equations.
+        self.clamp_plasticity = clamp_plasticity
         self.n = n
         self.gamma = gamma  # intrinsic relaxation rate toward theta
         self.eps = eps  # homeostatic plasticity rate of theta
@@ -786,7 +798,15 @@ class BioElectricCollective:
         invariant ~70.8%). Removing the second application would change
         every clamp-based deposit; do not "fix" it without a full
         revalidation round (see docs/REVIEW-exp465.md).
+
+        That revalidation is Round 9 (docs/PRIMARIES_ROUND9.md): construct
+        with clamp_plasticity="single" to get one eps application per step,
+        i.e. the equation as published. The legacy default is unchanged.
         """
+        single = self.clamp_plasticity == "single" and bool(self.clamps)
+        if single:  # V is already at the clamp voltage when theta reads it
+            idx = np.fromiter(self.clamps.keys(), dtype=int)
+            self.V[idx] = np.fromiter(self.clamps.values(), dtype=float)
         coupling = self.G @ self.V - self.V * self.deg
         dV = self.gamma * (self.theta - self.V) + coupling
         noise = self.noise_std * np.sqrt(dt) * self.rng.standard_normal(self.n)
@@ -815,8 +835,9 @@ class BioElectricCollective:
             idx = np.fromiter(self.clamps.keys(), dtype=int)
             vals = np.fromiter(self.clamps.values(), dtype=float)
             self.V[idx] = vals
-            # clamped cells' plasticity sees the forced voltage
-            self.theta[idx] += dt * self.eps * (vals - self.theta[idx])
+            if not single:
+                # legacy second eps application toward the forced voltage
+                self.theta[idx] += dt * self.eps * (vals - self.theta[idx])
 
     def run(self, duration: float, dt: float = 0.1, record_every: int = 0) -> np.ndarray | None:
         """Integrate for `duration` time units. Optionally record trajectories."""
