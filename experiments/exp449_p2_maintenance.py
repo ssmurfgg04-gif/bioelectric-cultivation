@@ -2,6 +2,12 @@
 
 Gates frozen in docs/PRIMARIES.md (commit 6d64990) before this file ran.
 Run: python -m experiments.exp449_p2_maintenance
+
+SUPERSEDED by exp469 (Round 9, 2027-01-01). Kept unedited below this
+docstring so the deposit still reproduces. The `sustained` window test
+(`< 0.26` with dt = 0.25) is true at t and at t + 0.25, so the arm received
+28 applications (48, 48.25, ..., 100, 100.25), not the frozen 13, and the
+realised dose was not matched. See docs/CLAIMS_AUDIT.md A21-A22.
 """
 from __future__ import annotations
 
