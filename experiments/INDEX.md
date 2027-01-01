@@ -3,17 +3,28 @@
 ## Confirmatory (pre-registered in docs/PRIMARIES.md)
 | Script | Primary | Verdict |
 |---|---|---|
-| exp448_p1_target_memory.py | P1 target memory | PASS |
-| exp449_p2_maintenance.py | P2 sustained > one-shot | PASS |
+| exp448_p1_target_memory.py | P1 target memory | PASS, superseded by exp468 (double-ε clamp) |
+| exp449_p2_maintenance.py | P2 sustained > one-shot | superseded by exp469: dose was not matched |
 | exp450_p3_engine_variant.py | P3 Gompertz-rate repair | FAIL |
 | exp452_p3prime_odds_link.py | P3′ odds hazard link | FAIL |
-| exp453_p5_p1_robustness.py | P5 P1 parameter robustness | PASS |
+| exp453_p5_p1_robustness.py | P5 P1 parameter robustness | PASS, superseded by exp470 |
 | exp454_p4_information_loss.py | P4 information loss beyond noise | PASS (small) |
-| exp456_p6_eps_time.py | P6 ε × exposure-time threshold | PASS |
+| exp456_p6_eps_time.py | P6 ε × exposure-time threshold | PASS, superseded by exp471 |
 | exp457_p7_escape.py | P7 what must be repaired for escape | PASS |
 | exp458_p8_repair_frontier.py | P8 repair-budget frontier | PASS |
 | exp459_p9_which_clock.py | P9 noise clock carries synergy | PASS |
 | exp460_p10_noise_feedback.py | P10 damage→noise feedback, state repair alone | FAIL (near miss) |
+
+## Round 9 corrections (pre-registered in docs/PRIMARIES_ROUND9.md)
+| Script | Primary | Verdict |
+|---|---|---|
+| exp468_p1r_published_equations.py | P1R memory under the published equations | PASS |
+| exp469_p2r_matched_dose.py | P2R sustained > dose-matched one-shot | FAIL, reversed |
+| exp470_p5r_threshold_control.py | P5R threshold follows ε, not ε/γ | PASS |
+| exp471_p6r_eps_time.py | P6R threshold follows ε·T | PASS |
+| exp472_p11_mortality_form.py | P11 mortality is Gompertz-shaped | FAIL |
+
+Exploratory or diagnostic: exp473 (after the clamp ends), exp474 (P2R at equal delivered dose), exp475 (voltage against duration), exp476 (dose exp449 really delivered).
 
 ## Review diagnostics
 | Script | Purpose |

@@ -1,48 +1,41 @@
 # bioelectric-cultivation
 
-> ## Status (2026-11-16): exploratory simulation toolkit, claims under audit
+> ## Status (2027-01-01): exploratory simulation toolkit, claims audited twice
 >
-> This repository is a **simulation toolkit plus a set of open
-> hypotheses**. It is not a completed result. **Canonical status:
-> [docs/STATUS.md](docs/STATUS.md)** (distilled status + P1–P10
-> scoreboard; if anything here disagrees with it, STATUS.md +
-> CLAIMS_AUDIT win). An external review
-> ([docs/CLAIMS_AUDIT.md](docs/CLAIMS_AUDIT.md)) re-checked the headline
-> claims:
+> This repository is a **simulation toolkit plus a set of open hypotheses**, not
+> a completed result. **Canonical status: [docs/STATUS.md](docs/STATUS.md)**; if
+> anything here disagrees with it, STATUS.md and
+> [docs/CLAIMS_AUDIT.md](docs/CLAIMS_AUDIT.md) win.
 >
-> - **Stands:** the Level-1 qualitative reproductions (planarian
->   two-head memory, cancer normalisation), the Gompertz *form* of
->   emergent mortality, and the RS/GF(256) codec layer.
-> - **Withdrawn:** "β ≈ 0.09/yr, the human range". With the
->   truncation-corrected fit, β = 0.054 and no model parameter controls
->   it (exp447). Also withdrawn: the cross-species ρ = 1.00 (the presets
->   are ordered by lifespan by construction) and the stage percentages.
-> - **Narrowed:** the "human extension" runs on HCP *functional
->   connectivity*, not a connectome. It is a graph-robustness test, not
->   evidence of human transfer.
-> - **Post-hoc:** exp443's calibrated falsifier is tautological. d-02
->   failed its original gate (exp437).
+> **What holds**
+> - **Memory by exposure.** In a chain of coupled cells, a transient voltage clamp
+>   leaves a lasting change once learning rate × exposure time is large enough
+>   (ε·T ≈ 1.24 at the pass mark h > 0.7), provided regrown cells copy the stored
+>   target. 20/20 seeds at 48 h, 0/20 at 24 h
+>   ([Round 9](docs/PRIMARY_RESULTS_ROUND9.md)).
+> - **Known disagreement with experiment.** Gap-junction block alone gives 0/20
+>   here and 25% two-headed worms in Durant et al. 2017.
+> - The RS/GF(256) codec layer, by unit tests.
 >
-> **Pre-registered primaries** ([docs/PRIMARY_RESULTS.md](docs/PRIMARY_RESULTS.md)):
-> P1 target memory **PASS** (20/20 seeds; θ plasticity necessary);
-> P2 sustained > dose-matched one-shot maintenance **PASS**
-> (×1.087 vs ×1.044); P3 Gompertz-rate repair **FAIL** (diagnosed).
-> Round 2 ([docs/PRIMARY_RESULTS_ROUND2.md](docs/PRIMARY_RESULTS_ROUND2.md)):
-> P5 memory robust to parameters **PASS** (only ε matters); P4 information
-> loss beyond noise **PASS, small** (+0.08 bits; noise explains 92%);
-> P3′ odds-link Gompertz repair **FAIL** (single-onset dynamics).
-> Round 3: P6 memory threshold = plasticity × exposure time **PASS**
-> (collapse at ε·T ≈ 0.65; [docs/PRIMARY_RESULTS_ROUND3.md](docs/PRIMARY_RESULTS_ROUND3.md)).
-> Round 4: P7 negligible senescence in the model needs **both** state
-> repair and clock repair. Either alone adds ~25–30 yr; both every 10 yr →
-> 83% alive at 300 yr ([docs/PRIMARY_RESULTS_ROUND4.md](docs/PRIMARY_RESULTS_ROUND4.md)).
-> Round 5: the synergy is state × **noise** (junction loss is irrelevant to
-> lifespan); escape needs ≥75%-complete repair every 10 yr
-> ([docs/PRIMARY_RESULTS_ROUND5.md](docs/PRIMARY_RESULTS_ROUND5.md)).
-> Round 6: even if 90% of noise is damage-driven, damage repair alone
-> reaches only 47% alive at 300 yr. P10 **FAIL** (near miss); a noise
-> reset is still needed ([docs/PRIMARY_RESULTS_ROUND6.md](docs/PRIMARY_RESULTS_ROUND6.md)).
-> Draft preprint: [paper/preprint.md](paper/preprint.md).
+> **Withdrawn on 2027-01-01** (audit A21–A30)
+> - "Sustained maintenance beats the same dose given once": the doses were not
+>   matched. With the same allowance, one early treatment wins (×1.049 against
+>   ×1.010). Target correction alone does nothing (×0.9996); the gain comes from
+>   clearing senesced cells.
+> - "A slow target is necessary and sufficient", "threshold at ε/γ ≈ 0.12",
+>   "sigmoidal dose response" and "Gompertz-shaped mortality".
+>
+> **Withdrawn earlier:** β ≈ 0.09/yr "in the human range" (corrected β = 0.054, and
+> no parameter controls it), the cross-species ρ = 1.00, and the stage
+> percentages. The "human extension" runs on HCP *functional connectivity*: it is
+> a graph-robustness test, not evidence of human transfer. exp443's falsifier is
+> tautological.
+>
+> **Ageing-cohort rounds 4–6** (negligible senescence needs state *and* noise
+> repair; P7–P9 pass, P10 fails) are in `docs/PRIMARY_RESULTS_ROUND4–6.md`.
+> They are statements about the model only.
+>
+> Draft preprint: [paper/preprint.md](paper/preprint.md), rewritten 2027-01-01.
 >
 > Earlier status banners ("PROJECT COMPLETE", "101% PASSED") are retired.
 > The roadmap is in [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -52,7 +45,7 @@
 
 ## What's here
 - `cultivation/`: the library. Coupled V/θ cell collectives, the aging cohort model, information measures, and the Reed–Solomon/GF(256) coding layer.
-- `experiments/`: start from [experiments/INDEX.md](experiments/INDEX.md). The pre-registered primaries are exp448–exp457. Everything below exp447 is the exploratory record.
+- `experiments/`: start from [experiments/INDEX.md](experiments/INDEX.md). The pre-registered primaries are exp448–exp460 and the corrections exp468–exp472. Everything below exp447 is the exploratory record.
 - `docs/`:
   - [PRIMARIES*.md](docs/PRIMARIES.md): frozen hypotheses and gates.
   - [PRIMARY_RESULTS*.md](docs/PRIMARY_RESULTS.md): the results against those gates.
@@ -76,7 +69,7 @@
 ```bash
 pip install -r requirements-lock.txt
 python3 -m tests.run_tests
-python3 -m experiments.exp448_p1_target_memory   # any primary
+python3 -m experiments.exp468_p1r_published_equations   # any primary
 ```
 
 ## Rules

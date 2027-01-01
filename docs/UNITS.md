@@ -17,7 +17,8 @@ The unit follows from usage: `run(24)` is the "24 h" reprogramming protocol (exp
 | dt | — | 0.1 | h | Euler–Maruyama step |
 
 Ratio checks:
-- ε/γ = 0.16, so θ is about 6× slower than V. This is the separation the memory mechanism relies on.
+- ε/γ = 0.16, so θ is about 6× slower than V. *(Corrected 2027-01-01: the memory does **not** rely on this separation. With ε = 4γ at matched exposure the rewrite is still 20/20, exp468. What matters is ε × exposure time.)*
+- **Clamped cells.** By default `step()` applies ε twice per step to clamped cells, so their θ moves at 2ε. Pass `clamp_plasticity="single"` for the equation as published.
 - With 2g/γ = 1.6, coupling and relaxation are comparable. The pattern is neither fully local nor fully smoothed.
 
 ## Aging layer (`cultivation/bioelectric/aging.py`): t in **years**

@@ -92,6 +92,9 @@ channel's noise level, indefinitely. Measured: periodic budgeted
 maintenance extends median lifespan ~1.08-1.10x (exp6), and sustained
 maintenance from mid-life beats one-shot correction (exp3: one-shot x1.00,
 sustained x1.07) — the ongoing-practice structure the cultivation framing
-predicts. Honest caveat: in this mortality model, verification does not yet
+predicts. **[Corrected 2027-01-01, CLAIMS_AUDIT A21: withdrawn. The sustained
+arms were not dose-matched and exp3's fired twice per visit. With the same
+allowance, one early clearance beats spreading it out, and the gain comes from
+clearing senesced cells, not from correcting the target (exp469).]** Honest caveat: in this mortality model, verification does not yet
 pay (death depends on senesced burden and tracking, not pattern fidelity) —
 pattern-fidelity-dependent mortality is the follow-up that would test it.
