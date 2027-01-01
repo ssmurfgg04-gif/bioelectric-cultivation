@@ -36,7 +36,7 @@ def main():
     res = {"primary": "P12", "rmst": {f"R{R}_h{h}": v for (R, h), v in rm.items()},
            "optimal_R_with_harm": best_R, "gates": g, "PASS": all(g.values())}
     print(f"G12a {'PASS' if g12a else 'FAIL'} | G12b {'PASS' if g12b else 'FAIL'} -> P12 {'PASS' if res['PASS'] else 'FAIL'}")
-    json.dump(res, open("results/exp463_p12_costly_repair.json", "w"), indent=1, default=str)
+    json.dump(res, open("results/exp480_r7p12_costly_repair.json", "w"), indent=1, default=str)
 
 
 if __name__ == "__main__":

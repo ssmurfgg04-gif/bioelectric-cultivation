@@ -75,7 +75,7 @@ def main():
             print(f"best fit n,lam,k = {best[:3]}  median pred plateau {med_pred:.3f} (obs ~0.7)  ratio {ratio:.2f}")
             print(f"G13a {'PASS' if g['G13a'] else 'FAIL'} | G13b {'PASS' if g['G13b'] else 'FAIL'} -> P13 {'PASS' if res['PASS'] else 'FAIL'}")
     os.makedirs("results", exist_ok=True)
-    json.dump(res, open("results/exp461_p13_human_plateau.json", "w"), indent=1, default=str)
+    json.dump(res, open("results/exp477_r7p13_human_plateau.json", "w"), indent=1, default=str)
 
 
 if __name__ == "__main__":

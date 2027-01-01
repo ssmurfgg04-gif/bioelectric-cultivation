@@ -36,7 +36,7 @@ def main():
     res = {"primary": "P11", "rows": rows, "elasticity": float(lr.slope), "se": float(lr.stderr),
            "p_value": p, "gates": g, "PASS": all(g.values())}
     print(f"G11a {'PASS' if g['G11a'] else 'FAIL'} | G11b {'PASS' if g['G11b'] else 'FAIL'} -> P11 {'PASS' if res['PASS'] else 'FAIL'}")
-    json.dump(res, open("results/exp462_p11_rate_by_mechanism.json", "w"), indent=1, default=str)
+    json.dump(res, open("results/exp479_r7p11_rate_by_mechanism.json", "w"), indent=1, default=str)
 
 
 if __name__ == "__main__":

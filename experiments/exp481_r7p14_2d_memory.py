@@ -50,7 +50,7 @@ def main():
     print(f"A rewritten {(A>0.7).sum()}/20 (mean h {A.mean():.2f}) | B not {(B<0.35).sum()}/20 (mean {B.mean():.2f}) | C(eps=0) not {(C<0.35).sum()}/20 (mean {C.mean():.2f})")
     res = {"primary": "P14", "A": A.tolist(), "B": B.tolist(), "C": C.tolist(), "gates": g, "PASS": all(g.values())}
     print(" | ".join(f"{k} {'PASS' if v else 'FAIL'}" for k, v in g.items()), f"-> P14 {'PASS' if res['PASS'] else 'FAIL'}")
-    json.dump(res, open("results/exp464_p14_2d_memory.json", "w"), indent=1)
+    json.dump(res, open("results/exp481_r7p14_2d_memory.json", "w"), indent=1)
 
 
 if __name__ == "__main__":
