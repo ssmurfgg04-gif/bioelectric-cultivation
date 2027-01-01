@@ -25,7 +25,7 @@
 - [ ] **Zenodo DOI.** Connect the GitHub repo at zenodo.org → GitHub, then publish a release `v0.3.0`. `.zenodo.json` is ready.
 - [ ] **Wet-lab collaborator.** Send W1–W6 plus the protocol doc to a planarian lab. W5 separates this model from its closest relative; W6, small patch against large, is the sharpest test of whether real tissue is bistable; W4 needs a blocker-only control.
 - [ ] **Shrink the repo.** Approve a history rewrite (`git filter-repo`) to move `results/` (54 MB) and `research/data` (18 MB) to a Zenodo record. Not started, and it would rewrite every commit id.
-- [ ] **Close pull request 5** if GitHub leaves it open: its work is on main as of 2027-01-01 (`docs/ROUND7_MERGE_MAP.md`).
+- [x] **Pull request 5 is in.** GitHub closed it as merged when Round 7 landed on main, 2027-01-01 (`docs/ROUND7_MERGE_MAP.md`).
 
 ## Round 2 done (docs/PRIMARY_RESULTS_ROUND2.md)
 - [x] P5 robustness: PASS (ε cliff found)
