@@ -19,10 +19,13 @@
 
 ## Needs Jack (cannot be done from code)
 - [x] **Paper's scope decided (2027-01-01):** the ageing cohort is out; the paper covers the tissue model alone (audit A31).
-- [ ] **Post the preprint.** Read `paper/preprint.md`, add your full name and affiliation, state how AI was used, and submit it to bioRxiv or arXiv (q-bio.TO).
+- [x] **Name, affiliation and an AI-use statement** are on the paper (2027-01-01).
+- [ ] **Read the paper yourself** before it goes anywhere: `paper/preprint.md`, with `paper/preprint.pdf` beside it. Held by your decision of 2027-01-01 to keep it in the repository for now.
+- [ ] **Post it, when you want to.** bioRxiv or arXiv (q-bio.TO). Both ask about affiliation and AI use; the statement is already in the paper.
 - [ ] **Zenodo DOI.** Connect the GitHub repo at zenodo.org → GitHub, then publish a release `v0.3.0`. `.zenodo.json` is ready.
-- [ ] **Wet-lab collaborator.** Send W1–W4 plus the protocol doc to a planarian lab. W5 is the test that separates this model from its closest relative; W4 needs a blocker-only control.
-- [ ] **Shrink the repo.** Approve a history rewrite (`git filter-repo`) to move `results/` (54 MB) and `research/data` (18 MB) to a Zenodo record.
+- [ ] **Wet-lab collaborator.** Send W1–W6 plus the protocol doc to a planarian lab. W5 separates this model from its closest relative; W6, small patch against large, is the sharpest test of whether real tissue is bistable; W4 needs a blocker-only control.
+- [ ] **Shrink the repo.** Approve a history rewrite (`git filter-repo`) to move `results/` (54 MB) and `research/data` (18 MB) to a Zenodo record. Not started, and it would rewrite every commit id.
+- [ ] **Close pull request 5** if GitHub leaves it open: its work is on main as of 2027-01-01 (`docs/ROUND7_MERGE_MAP.md`).
 
 ## Round 2 done (docs/PRIMARY_RESULTS_ROUND2.md)
 - [x] P5 robustness: PASS (ε cliff found)

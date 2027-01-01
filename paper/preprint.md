@@ -32,17 +32,17 @@ Many models address this:
 ## 2. Model
 For cells i on a chain with adjacency A and coupling G = g·A:
 
-dV_i/dt = γ(θ_i − V_i) + Σ_j G_ij (V_j − V_i) + η_i(t)
+$$\frac{dV_i}{dt} = \gamma\,(\theta_i - V_i) + \sum_j G_{ij}\,(V_j - V_i) + \eta_i(t)$$
 
-dθ_i/dt = ε(V_i − θ_i) + s μ Σ_j A_ij (θ_j − θ_i)
+$$\frac{d\theta_i}{dt} = \varepsilon\,(V_i - \theta_i) + s\,\mu \sum_j A_{ij}\,(\theta_j - \theta_i)$$
 
-Here s is the gap-junction scale (1 normally, 0.05 under block), which also multiplies G. Defaults: γ = 0.25 h⁻¹, g = 0.20 h⁻¹, ε = 0.04 h⁻¹, μ = 0.015 h⁻¹, σ_η = 0.3 mV h^(−1/2), N = 100 cells, dt = 0.1 h. The starting pattern is −20 mV in the head quarter and −50 mV elsewhere. Units are in `docs/UNITS.md`.
+Here s is the gap-junction scale (1 normally, 0.05 under block), which also multiplies G. Defaults: $\gamma = 0.25\,\mathrm{h}^{-1}$, $g = 0.20\,\mathrm{h}^{-1}$, $\varepsilon = 0.04\,\mathrm{h}^{-1}$, $\mu = 0.015\,\mathrm{h}^{-1}$, $\sigma_\eta = 0.3\,\mathrm{mV}\,\mathrm{h}^{-1/2}$, $N = 100$ cells, $dt = 0.1$ h. The starting pattern is −20 mV in the head quarter and −50 mV elsewhere. Units are in `docs/UNITS.md`.
 
 **Clamp.** V is held at the clamp voltage in cells 75–99 and θ follows the equation above. *Earlier drafts stated this equation, but the code applied the ε term twice per step to clamped cells. All collective runs here use the corrected form (`clamp_plasticity="single"`).*
 
 **Cutting and regrowth.** Cells 85–99 are removed. New cells are added one at a time, and **each copies θ from the neighbour it grows from**, plus small noise. This rule is an assumption, and Section 4.1 shows that the memory rests on it.
 
-**Readout.** Tail head-likeness h = clip((mean V_tail + 40)/15, 0, 1). It is a clipped straight line. "Rewritten" means h > 0.7.
+**Readout.** Tail head-likeness $h = \mathrm{clip}\left( (\overline{V}_{tail} + 40) / 15, 0, 1 \right)$. It is a clipped straight line. "Rewritten" means h > 0.7.
 
 **Geometry.** Sections 4.1 and 4.2 use the 100-cell chain, where the clamped tail quarter is 25 cells deep. Section 4.4 also uses a 400-cell chain and a 20 × 20 sheet, both with a head fifth and a clamped tail quarter, so the sheet's clamped region is 5 rows deep.
 
@@ -92,7 +92,7 @@ Here s is the gap-junction scale (1 normally, 0.05 under block), which also mult
 | h > 0.9 | 1.84 | 1.79–1.91 |
 
 - **Other parameters matter little.** γ, g, μ and noise at ×0.5 to ×2 give 10/10 in all 16 cells. ε at ×0.71 gives 8/10 and at ×0.5 gives 1/10.
-- **Voltage trades against time** (`results/exp475_exploratory_voltage_duration.json`, exploratory). The exposure needed falls from 53 h at −25 mV to 11 h at 0 mV. The formula ε·T₅₀ = ln[(V_c + 50)/(V_c + 28.7)], with nothing refitted, is within 28% at all seven voltages.
+- **Voltage trades against time** (`results/exp475_exploratory_voltage_duration.json`, exploratory). The exposure needed falls from 53 h at −25 mV to 11 h at 0 mV. The formula $\varepsilon T_{50} = \ln\left[ (V_c + 50) / (V_c + 28.7) \right]$, with nothing refitted, is within 28% at all seven voltages.
 
 ### 4.3 Whether the rewrite lasts, and what decides it (P14R fails, `results/exp482_p14r_dimension.json`)
 Left alone after the clamp, with no cut, the rewritten tail holds in the 100-cell chain (h 0.97 at 200 h, 0.91 at three weeks) and in a 400-cell chain (1.00 at three weeks), but not in a 20 × 20 sheet whose tail quarter was clamped:
@@ -151,7 +151,7 @@ Details and designs are in `docs/DATA_CONTACT.md`.
 - **W6.** *New, from Section 4.3.* Treat a small patch of tissue and a large one with the same depolarisation and the same exposure: the small patch should drift back to trunk identity within days, the large one should hold. In the model the change comes between patches about 5 and 10 cells across. *Refuted by* small and large patches holding equally well, which is what a bistable circuit would predict.
 
 ## Use of AI
-AI agents wrote and ran much of the code and experiments under the author's direction. Claude (Anthropic) set the Round 9 gates, made the corrected runs and drafted this text. The author is responsible for every claim.
+AI agents wrote and ran much of the code and experiments under the author's direction. Claude (Anthropic) set the Round 9 and Round 10 gates, made the corrected runs and drafted this text. The author is responsible for every claim.
 
 ## References
 - Blattner M. (2026) Hidden regenerative state in planarians: a geometric model of bioelectric memory using Tangential Action Spaces. *bioRxiv* 2026.04.01.715890. doi:10.64898/2026.04.01.715890
