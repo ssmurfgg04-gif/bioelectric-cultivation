@@ -96,4 +96,6 @@ banners are retired (see Withdrawn).
   withdrawn claims may appear there; bracketed `[AUDIT 2026-11-16: …]`
   notes mark the known instances. Do not cite them as current verdicts.
 - Draft preprint: [paper/preprint.md](../paper/preprint.md) — rewritten
-  2027-01-01 on Round 9 figures. P7–P10 are left out on purpose.
+  2027-01-01 on Round 9 figures, and now about the **tissue model only**. The
+  ageing-cohort results were taken out of it (A31); they stay in this
+  repository. P7–P10 are left out on purpose.

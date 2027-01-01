@@ -36,6 +36,8 @@
 > They are statements about the model only.
 >
 > Draft preprint: [paper/preprint.md](paper/preprint.md), rewritten 2027-01-01.
+> It covers the tissue model only; the ageing-cohort results were taken out of
+> it (audit A31) and stay in `docs/PRIMARY_RESULTS_ROUND9.md`.
 >
 > Earlier status banners ("PROJECT COMPLETE", "101% PASSED") are retired.
 > The roadmap is in [docs/ROADMAP.md](docs/ROADMAP.md).

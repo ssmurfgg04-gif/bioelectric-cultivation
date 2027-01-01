@@ -11,7 +11,7 @@
 - [x] **Phase 5:** draft preprint (`paper/preprint.md`), `CITATION.cff`, `.zenodo.json`, `experiments/INDEX.md`
 
 ## Needs Jack (cannot be done from code)
-- [ ] **Decide the paper's scope.** Keep the ageing cohort (Sections 4.3–4.5) or cut it and post the memory result alone.
+- [x] **Paper's scope decided (2027-01-01):** the ageing cohort is out; the paper covers the tissue model alone (audit A31).
 - [ ] **Post the preprint.** Read `paper/preprint.md`, add your full name and affiliation, state how AI was used, and submit it to bioRxiv or arXiv (q-bio.TO).
 - [ ] **Zenodo DOI.** Connect the GitHub repo at zenodo.org → GitHub, then publish a release `v0.3.0`. `.zenodo.json` is ready.
 - [ ] **Wet-lab collaborator.** Send W1–W4 plus the protocol doc to a planarian lab. W5 is the test that separates this model from its closest relative; W4 needs a blocker-only control.

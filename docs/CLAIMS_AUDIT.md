@@ -113,6 +113,17 @@ The same slip had already been found and fixed in `cultivation/inverse/design.py
 ## A22: two ε updates per step
 `collective.step()` applies ε once toward the previous V and again toward the clamp voltage. REVIEW-exp465.md measured this on 2026-12-12, but the paper kept the single-ε equation. The legacy default is kept so that earlier deposits reproduce. `clamp_plasticity="single"` gives the published equation, and every collective result in the paper now uses it. Other clamp-based experiments (up to exp467) still carry the double rate.
 
+## A31: the ageing-cohort half was taken out of the paper (2027-01-01)
+The preprint no longer reports the ageing cohort. The runs, the results files and A21, A25, A26 and A27 stay exactly as they are; what changed is that the paper is about the tissue model only. Withdrawn from the paper: the abstract's ageing paragraph, the ageing-cohort model description, the P2R, P3, P3′ and P11 methods, results sections 4.3 and 4.4, and the discussion's ageing paragraph. P4 stays, described as what it is: the same equations on a 60-cell chain with no cutting.
+
+Why:
+1. **The half no longer supports the paper's claim.** Correcting the target does nothing for lifespan (×0.9996, 0.9989–1.0004, exp469). What remains is that clearing senesced cells helps and that earlier is better.
+2. **That result is already modelled better elsewhere.** Karin et al. 2019 (doi:10.1038/s41467-019-13192-4) show senescent cells slowing their own removal, with death at a threshold, reproducing the Gompertz law in mice and humans. This cohort model has no saturating removal.
+3. **Its mortality is not Gompertz-shaped** (exp472), so the section read as a limitation of the model rather than a finding.
+4. **Nothing joins the two models.** One runs in hours, the other in years, and no variable passes between them (`docs/UNITS.md`).
+
+The cohort results keep their home in `docs/PRIMARY_RESULTS_ROUND9.md` and in this audit. A later paper on the cohort model would have to start from Karin et al.
+
 ## Why the earlier audits missed these
 They checked the stored numbers against the documents, and those agreed. Nobody counted the treatments actually delivered, or ran the equations as printed. Two rules are added:
 
