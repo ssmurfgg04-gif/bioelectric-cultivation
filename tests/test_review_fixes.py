@@ -299,6 +299,44 @@ def test_clamp_plasticity_single_matches_published_equation():
         raise AssertionError("unknown clamp_plasticity must be rejected")
 
 
+def test_p2r_schedule_fires_once_per_visit():
+    # Round 9 (audit A21): exp449's window test was true at t and t + dt, so
+    # "13 visits" were 28. exp469 must fire exactly 13 times.
+    import numpy as np
+    from experiments.exp449_p2_maintenance import DT, YEARS
+    from experiments.exp469_p2r_matched_dose import Arm, VISITS, visit_index
+
+    times = np.arange(1, int(YEARS / DT) + 1) * DT
+    hits = [float(t) for t in times if visit_index(t) is not None]
+    assert hits == VISITS and len(hits) == 13
+    old = [t for t in times if t > 47 and abs((t - 48.0) % 4.0) < 0.26 and t < 100.5]
+    assert len(old) == 28
+
+    class Cohort:   # two people: 5 and 0 senesced cells at 48
+        K = 2
+
+        def __init__(self):
+            self.theta0 = np.zeros(8)
+            self.theta = np.ones((2, 8))
+            self.V = np.ones((2, 8))
+            self.alive = np.ones(2, bool)
+            self.senesced = np.zeros((2, 8), bool)
+            self.senesced[0, :5] = True
+
+    def run(mode):
+        arm, c = Arm(mode, 0.1, "budget"), Cohort()
+        for t in times:
+            arm(t, c)
+            if t >= 60:         # new cells after 48 never raise the allowance
+                c.senesced[:] = True
+        return arm
+
+    once, spread = run("once"), run("sustained")
+    assert (once.applications, once.cells) == (1, 5)
+    assert (spread.applications, spread.cells) == (13, 5)
+    assert list(spread.used) == [5, 0]
+
+
 def test_common_pin_restore_floor():
     # Parameterized lift (experiments._common): identical semantics to the
     # 17 copy-pasted pin_floor/restore_floor originals.

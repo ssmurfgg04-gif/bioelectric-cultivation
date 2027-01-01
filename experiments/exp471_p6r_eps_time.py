@@ -67,7 +67,7 @@ def main() -> dict:
              "G6Rc": all(abs(v / t7["epsT50"] - 1) <= 0.15
                          for v in t7["per_eps"].values())}
     p = float(binomtest(sum(pairs), 80, 0.5, alternative="greater").pvalue)
-    res = {"primary": "P6R", "eps_multipliers": EPS_M, "times_h": TIMES,
+    res = {"primary": "P6R", "eps_multipliers": EPS_M, "exposure_hours": TIMES,
            "h": H.tolist(), "rewritten_of_20": cnt.tolist(),
            "matched_pairs": dict(zip(map(str, PAIRS), pairs)),
            "threshold_by_pass_mark": thr, "gates": gates, "p_value": p,
