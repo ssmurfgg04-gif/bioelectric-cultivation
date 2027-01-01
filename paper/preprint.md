@@ -22,7 +22,9 @@ Many models address this:
 - **A slow memory variable.** Cortés-Poza (2026) couples bistable voltage, a gene network and adaptive gap junctions to an explicit slow tissue-memory variable, and lets the target pattern emerge instead of prescribing it. That paper proves three results for reduced subsystems and compares slow memory with near-instant memory in simulation.
 - **A hidden state carried between regenerations.** Blattner (2026) treats memory geometrically, fits a one-dimensional latent state to published octanol counts, and predicts a cryptic band of worms that look normal but give two heads when cut again.
 
-**What this paper adds.** The idea of a plastic or slow memory variable is not new and we do not claim it. Our model is simpler than those above and prescribes more: the head and trunk voltages are put in by hand. What we add is a test of that simple version. The gates were fixed before the runs, each assumption is removed in turn, the threshold is measured together with what it depends on, and the failures are reported, including one against published data.
+**What this paper adds.** The idea of a plastic or slow memory variable is not new and we do not claim it. Our model is simpler than those above and prescribes more: the head and trunk voltages are put in by hand. What we add is a test of that simple version. The gates were fixed before the runs, though not blind, since exploratory runs on other seeds had already shown the likely direction of most of them (Section 3). Each assumption is removed in turn, the threshold is measured together with what it depends on, and the failures are reported, including one against published data.
+
+**What this paper does not test.** Only the clamp route. The model has no link from gap-junction block to voltage, so it does not reproduce the octanol experiment described above, and Section 5 reports that as a failure.
 
 ## 2. Model
 For cells i on a chain with adjacency A and coupling G = g·A:
@@ -110,6 +112,9 @@ Details and designs are in `docs/DATA_CONTACT.md`.
 - **W3.** *Replaces the earlier W3, which existing data contradict.* If gap-junction block rewrites only by depolarising the tail, then preventing that depolarisation during octanol treatment should prevent lasting two-headedness. *Refuted by* lasting two heads without depolarisation. This adds a link the present model does not contain.
 - **W4.** Blocking the re-setting of resting potential during exposure abolishes the lasting change. We found no report of this experiment, but the idea follows from any model with voltage-to-expression feedback. It needs a **blocker-only arm**, because the synthesis inhibitor chloramphenicol makes two-headed planarians by itself (Kohl & Flickinger 1966). Knocking down specific channels would be cleaner than a general inhibitor.
 - **W5.** Weaker depolarisation can be made up for by longer exposure, along the curve in Section 4.2. *Refuted by* a voltage threshold that does not move with duration, as Cortés-Poza (2026) would suggest.
+
+## Use of AI
+AI agents wrote and ran much of the code and experiments under the author's direction. Claude (Anthropic) set the Round 9 gates, made the corrected runs and drafted this text. The author is responsible for every claim.
 
 ## References
 - Blattner M. (2026) Hidden regenerative state in planarians: a geometric model of bioelectric memory using Tangential Action Spaces. *bioRxiv* 2026.04.01.715890. doi:10.64898/2026.04.01.715890
