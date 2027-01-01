@@ -17,6 +17,7 @@ What decides the outcome is learning rate times exposure. The rewrite appears at
 Patterns of membrane voltage carried by gap-junction-coupled tissue help instruct large-scale anatomy (Levin 2021). In planaria, three days in the gap-junction blocker octanol gives 25% two-headed worms (N = 593). Cut again in plain water, two-headed worms stayed two-headed in 100 of 100 cases, and worms that looked normal gave two heads in 23% (N = 155) (Durant et al. 2017; first shown by Oviedo et al. 2010). The altered voltage pattern itself is still present three weeks after a three-day ionophore soak (Pezzulo et al. 2021).
 
 Many models address this:
+
 - **Bistable voltage circuits** and voltage-to-transcription feedback (Pietak & Levin 2017; Cervera et al. 2020; Pezzulo et al. 2021), and a two-system model of the random outcomes (Grodstein & Levin 2022).
 - **Stress passed through gap junctions** as the driver of repair (Blattner & Levin 2023).
 - **A slow memory variable.** Cortés-Poza (2026) couples bistable voltage, a gene network and adaptive gap junctions to an explicit slow tissue-memory variable, and lets the target pattern emerge instead of prescribing it. That paper proves three results for reduced subsystems and compares slow memory with near-instant memory in simulation.
@@ -94,6 +95,7 @@ On a 60-cell chain with no cutting, rising noise together with gap-junction loss
 In this model a transient voltage change lasts if it is held long enough for a plastic target to follow it, and if new tissue copies that target. Nothing else we varied was needed, including a separation of time scales.
 
 **Where the model disagrees with experiment.**
+
 1. **Block alone.** Octanol alone gives 25% two-headed worms (Durant et al. 2017). Here, block alone gives 0/20. Octanol-treated worms also develop a depolarised tail, and the model has no link from block to voltage. Without such a link it does not reproduce the founding experiment.
 2. **Short exposures.** Three hours of ionophore gave 12–13% two-headed worms (Durant et al. 2019). Here 3 h gives 0/20. To rewrite in 3 h at −20 mV, ε would have to be about ten times larger. That study did not, as far as we could tell, cut those worms again, so it does not show that the change lasted.
 3. **Random outcomes.** Worms give a stable mixture. This model gives nearly all or nothing, and has no cryptic state. Blattner (2026), Pezzulo et al. (2021) and Grodstein & Levin (2022) address that; we do not.
