@@ -1,5 +1,12 @@
 # Accidental discoveries: findings bigger than the claim they were attached to
 
+> **Superseded in part, 2027-01-01.** Candidate 2's constants come from runs
+> whose clamp applied ε twice per step, and its ε/γ cliff does not exist: with γ
+> varied 64-fold the rewrite holds 10/10 from ε/γ = 0.02 to 1.28 (exp470). The
+> threshold is ε·T, and its value depends on the pass mark: 0.84, 1.24 and 1.84
+> at h > 0.5, 0.7 and 0.9 (exp471). The "≈ ln 2" reading goes with the 0.65.
+> Candidate 1 stands and is strengthened (P3′, exp452). See CLAIMS_AUDIT A22, A24.
+
 **Scope & method.** Read-only mine of `experiments/` (exp1–exp460),
 `results/`, `docs/` (PRIMARY_RESULTS rounds 1–6, CLAIMS_AUDIT, FALSIFICATION
 ledger L1–L338, FIDELITY_CLOCK, PRICE_MAP_V2, THEORY, SYNTHESIS_FINAL,

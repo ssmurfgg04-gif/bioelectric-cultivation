@@ -10,7 +10,7 @@ This audit re-checks the README's headline claims against the code and the depos
 
 | # | Claim (README) | Status | Evidence |
 |---|---|---|---|
-| A1 | Gompertz-form mortality emerges | **STANDS** (form only) | exp3 AIC comparison |
+| A1 | Gompertz-form mortality emerges | **WITHDRAWN 2027-01-01** (was: STANDS, form only) | exp472: within 2 AIC of the best law in 1/20 cohorts; see A25 |
 | A2 | Mean fitted β = 0.090/yr, "the empirical human range" | **WITHDRAWN** | exp447 (below) |
 | A3 | β is set by the inflammaging engine h_sys | **WITHDRAWN** | exp3 C2=False; exp447 elasticity −0.10 |
 | A4 | Cross-species Spearman ρ = 1.00 | **WITHDRAWN as evidence** | presets constructed monotone in lifespan |
@@ -19,12 +19,12 @@ This audit re-checks the README's headline claims against the code and the depos
 | A7 | Stage scores "95% / 101% PASSED" | **WITHDRAWN** | no definition of the percentages exists |
 | A8 | Level-1 planarian memory and cancer-normalisation reproductions | **STANDS** (qualitative) | tests green; structure matches Durant 2017 / Chernet & Levin 2015 |
 | A9 | RS/GF(256) codec layer | **STANDS** | unit tests |
-| A10 | Target memory needs θ plasticity (P1) | **CONFIRMED** (pre-registered) | exp448: 20/20, ε=0 ablation 0/20 |
-| A11 | Sustained > one-shot maintenance (P2) | **CONFIRMED** (pre-registered) | exp449 |
+| A10 | Target memory needs θ plasticity (P1) | **NARROWED 2027-01-01** (was: CONFIRMED) | the ε=0 ablation is true by construction; see A22, A23 |
+| A11 | Sustained > one-shot maintenance (P2) | **WITHDRAWN 2027-01-01** (was: CONFIRMED) | dose was not matched; reversed when it is, exp469; see A21 |
 | A12 | A mechanism sets the Gompertz rate (P3) | **REFUTED** (pre-registered) | exp450, exp451 |
-| A13 | P1 memory robust to parameters (P5) | **CONFIRMED** — sensitive only to ε (cliff at ε/γ ≈ 0.12) | exp453 |
+| A13 | P1 memory robust to parameters (P5) | **CONFIRMED** — sensitive only to ε. "Cliff at ε/γ ≈ 0.12" **WITHDRAWN 2027-01-01** | exp453, exp470; see A24 |
 | A14 | Aging = information loss beyond noise (P4) | **CONFIRMED but narrowed** — GJ decay adds 0.08 bits; noise explains 92% | exp454 |
-| A16 | Memory threshold set by ε × exposure time (P6) | **CONFIRMED** (pre-registered) — collapses at ε·T ≈ 0.65 | exp456 |
+| A16 | Memory threshold set by ε × exposure time (P6) | **CONFIRMED**; value **CORRECTED 2027-01-01** from 0.65 to 1.24 at h > 0.7 | exp456, exp471; see A24 |
 | A17 | Model escape (negligible senescence) needs state + clock repair together (P7) | **CONFIRMED in-model** | exp457 |
 | A18 | Escape needs ≥75% repair every 10 yr; partial repair sub-proportional (P8) | **CONFIRMED in-model** | exp458 |
 | A19 | The noise clock, not junction loss, carries the synergy (P9) | **CONFIRMED in-model** | exp459 |
@@ -85,3 +85,37 @@ The earlier, non-tautological gate (exp437: nominal bar 9.42) said **DEAD**. The
 3. **Primary claims are capped at five**, with Holm–Bonferroni across them. Everything else is labelled exploratory.
 4. **Any README number needs ≥ 20 seeds and a 95% bootstrap CI.**
 5. **An agent that ran an experiment does not grade it.** A fresh reviewer checks the result against the frozen gate.
+
+---
+
+# Recheck of the preprint, 2027-01-01 (A21–A30)
+
+Every stored number behind the preprint was rerun and reproduced. These entries record claims that did not follow from the numbers, or that were wrong about the literature. Corrected runs were pre-registered in `docs/PRIMARIES_ROUND9.md` (commit b881868) and use fresh seeds.
+
+| # | Claim as it stood | Status | Old figure | New figure | Results file |
+|---|---|---|---|---|---|
+| A21 | Sustained correction beats "the same total dose given once" | **WITHDRAWN, reversed** | ×1.087 against ×1.044; +0.043 (0.038–0.047) | as described, 13 visits: ×1.059 against ×1.046, +0.013 (0.008–0.018). Same allowance: ×1.010 against ×1.049, **−0.040 (−0.044 to −0.035)** | exp469_p2r_matched_dose.json |
+| A22 | The clamp rewrites in 24 h under the stated equations | **CORRECTED** | 20/20 at 24 h | 0/20 at 24 h, 20/20 at 48 h | exp468_p1r_published_equations.json |
+| A23 | A **slow** target is **necessary and sufficient** | **NARROWED** | title claim | plastic, not slow: 20/20 with ε = 4γ. Necessary by construction. Not sufficient: 0/20 if regrown cells do not copy θ | exp468_p1r_published_equations.json |
+| A24 | Threshold at ε/γ ≈ 0.12 and ε·T ≈ 0.65–0.7 | **WITHDRAWN / CORRECTED** | 0.12; 0.65 | ε/γ irrelevant (10/10 from 0.02 to 1.28). ε·T₅₀ = 0.84, 1.24, 1.84 at h > 0.5, 0.7, 0.9 | exp470_p5r_threshold_control.json, exp471_p6r_eps_time.json |
+| A25 | Mortality is Gompertz-shaped | **WITHDRAWN** | "form stands" (A1) | Weibull best in 16/20, lognormal in 4, Gompertz in 0 | exp472_p11_mortality_form.json |
+| A26 | The failure to set the rate is caused by the capped hazard link | **WITHDRAWN** | stated in the abstract | P3′ removed the cap and failed too, elasticity −0.316 ± 0.020 | exp452_p3prime_odds_link.json |
+| A27 | "Sustained low-dose **target correction** extends lifespan" | **WITHDRAWN** | ×1.087 | target correction alone ×0.9996 (0.9989–1.0004); clearing alone ×1.060 | exp469_p2r_matched_dose.json |
+| A28 | The dose response is sigmoidal | **WITHDRAWN** | "sigmoidal" | linear within 0.006 up to the ceiling | exp468_p1r_published_equations.json |
+| A29 | W3: gap-junction block alone does not rewrite | **CONTRADICTED by published data** | listed as an open prediction | Durant et al. 2017: octanol alone gives 25% two-headed (N = 593), lasting. Model: 0/20 | exp468_p1r_published_equations.json |
+| A30 | W1's half-effect is "57% of the way from trunk (−40) to head (−20)" | **CORRECTED** | 57%, −28.6 mV | 70%, −28.9 mV; the model's trunk is −50 mV | exp468_p1r_published_equations.json |
+
+## A21/A27: how the dose went wrong
+exp449 tested `abs((t − 48) % 4) < 0.26` with dt = 0.25. That is true at t and again at t + 0.25, so the sustained arm was treated at 48, 48.25, 52, 52.25, …, 100.25: **28 applications, not the 13 in the frozen gate**. The one-shot was sized for 13. It was also offered "up to 39 cells", but a person carries only about 4 at age 48. Realised cells cleared per cohort on exp449's seeds: about 10,045 sustained against 1,480 one-shot.
+
+The same slip had already been found and fixed in `cultivation/inverse/design.py` (REVIEW-math-fixes.md, item 6), which noted it in frozen experiments and left them. exp3, 8, 17, 19, 23, 24, 25, 26 and 28 use the same test. None is cited by the preprint, and their treatment doses should be read as double until rerun.
+
+## A22: two ε updates per step
+`collective.step()` applies ε once toward the previous V and again toward the clamp voltage. REVIEW-exp465.md measured this on 2026-12-12, but the paper kept the single-ε equation. The legacy default is kept so that earlier deposits reproduce. `clamp_plasticity="single"` gives the published equation, and every collective result in the paper now uses it. Other clamp-based experiments (up to exp467) still carry the double rate.
+
+## Why the earlier audits missed these
+They checked the stored numbers against the documents, and those agreed. Nobody counted the treatments actually delivered, or ran the equations as printed. Two rules are added:
+
+6. **Deposit the realised dose.** Any intervention experiment records how many times it fired and what it delivered.
+7. **The methods section is executable.** A headline result is rerun from the equations as printed before it is quoted.
+

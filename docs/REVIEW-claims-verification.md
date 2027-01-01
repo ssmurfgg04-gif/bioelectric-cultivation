@@ -1,5 +1,13 @@
 # Claims Verification — independent re-check (2026-12-12)
 
+> **Partly superseded, 2027-01-01.** This re-check confirmed that the stored
+> numbers matched the documents, which they do. It did not count the treatments
+> an experiment actually delivered, or run the equations as printed. Both checks
+> failed later: P2's arms were not dose-matched and P1's clamp applied ε twice
+> per step. The P1, P2, P5 and P6 rows below are superseded by
+> PRIMARY_RESULTS_ROUND9.md; A1 and the W-predictions are superseded by
+> CLAIMS_AUDIT A21–A30.
+
 **Scope.** Every headline claim in `README.md`, `docs/PRIMARY_RESULTS.md`,
 `docs/PRIMARY_RESULTS_ROUND2–6.md`, `docs/CLAIMS_AUDIT.md` (A1–A20),
 `paper/preprint.md`, and `CITATION.cff` (no numeric claims — version/date

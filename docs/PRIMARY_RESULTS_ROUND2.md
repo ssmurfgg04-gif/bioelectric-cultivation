@@ -1,5 +1,7 @@
 # Primary Results, Round 2 (gates frozen in docs/PRIMARIES_ROUND2.md, commit 6d2231c)
 
+> **P5 corrected 2027-01-01 (exp470, [Round 9](PRIMARY_RESULTS_ROUND9.md)).** "The cliff sits at ε/γ ≈ 0.12" is withdrawn: this page's own sweep has 10/10 at γ × 2, where ε/γ = 0.08. The control is ε × exposure time. P5 ran with the double-ε clamp, so its ε·T values are about half of those under the published equations.
+
 | Primary | Verdict | Primary p | Holm threshold | Confirmed |
 |---|---|---|---|---|
 | P5: P1 robust to parameters (exp453) | **PASS** | 4 × 10⁻²⁷ | 0.0167 | ✅ |

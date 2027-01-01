@@ -1,5 +1,7 @@
 # Primary Result, Round 3 (gates frozen in docs/PRIMARIES_ROUND3.md, commit 3053b8c)
 
+> **Corrected 2027-01-01 (exp471, [Round 9](PRIMARY_RESULTS_ROUND9.md)).** ε·T₅₀ ≈ 0.65 holds only for the double-ε clamp and the pass mark h > 0.7. Under the published equations it is **1.24 (1.20–1.27)** at that mark, 0.84 at h > 0.5 and 1.84 at h > 0.9. θ has to move about 71% of the way to the clamp voltage, not "about half way".
+
 | Primary | Verdict | p |
 |---|---|---|
 | P6: memory threshold depends on plasticity × exposure time (exp456) | **PASS** (3/3 gates) | 9 × 10⁻¹³ |
