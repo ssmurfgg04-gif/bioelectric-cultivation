@@ -19,10 +19,15 @@ banners are retired (see Withdrawn).
   cancer normalisation (exp1/exp2; single-run per case, structure matches
   Durant 2017 / Chernet & Levin 2015). Memory half upgraded to 20-seed
   confirmatory status by P1 below.
-- **Memory by exposure (P1R, P5R, P6R).** In the model, a clamp leaves a lasting
+- **Memory by exposure (P1R, P5R, P6R).** In the model, a clamp writes a lasting
   change once ε × exposure time is large enough, provided regrown cells copy the
   stored target. The target need not be slow. This **disagrees with experiment**
   on gap-junction block alone (model 0/20, worms 25%).
+- **How long it lasts is set by the patch, not the dimension (P14R, round 10).**
+  Left alone, a rewritten patch 5 cells deep decays to h 0.53 in 200 h and 0.30
+  in three weeks; 10 cells deep or more holds. A chain and a 20 × 20 sheet agree
+  at matched depth. So the rewritten state is a long-lived transient, not an
+  attractor.
 - **RS/GF(256) codec layer** — modules + unit tests pass where runnable
   (full suite needs scipy/sklearn in the environment).
 
@@ -73,6 +78,26 @@ banners are retired (see Withdrawn).
 | P9 | Synergy is state × **noise** clock; junction repair irrelevant | **PASS** (state+noise 85% alive@300; state+junction 0%) | `exp459_p9_which_clock.py` | `results/exp459_p9_which_clock.json` |
 | P10 | With damage→noise feedback (φ=0.9), state repair alone escapes | **FAIL** near miss (47% alive@300, 0/5 seeds escape) | `exp460_p10_noise_feedback.py` | `results/exp460_p10_noise_feedback.json` |
 
+## Round 10 (gates in PRIMARIES_ROUND10.md)
+
+| # | Claim | Verdict | Results file |
+|---|---|---|---|
+| P14R | The rewrite persists in a 2-D sheet under the published equations | **FAIL**: sheet 0/20 at 200 h, chain 20/20 | `results/exp482_p14r_dimension.json` |
+
+Exploratory beside it: the cause is the depth of the rewritten patch, not θ diffusion and not the dimension (`results/exp483_exploratory_leak_mechanism.json`, `results/exp484_exploratory_depth.json`). Details in [PRIMARY_RESULTS_ROUND10.md](PRIMARY_RESULTS_ROUND10.md).
+
+## Round 7, merged from its branch on 2027-01-01 (gates in PRIMARIES_ROUND7.md)
+
+| # | Claim | Verdict | Results file |
+|---|---|---|---|
+| R7-P11 | Element failure rate sets the Gompertz rate | **FAIL** as frozen (elasticity 0.99, but Weibull-shaped) | `results/exp479_r7p11_rate_by_mechanism.json` |
+| R7-P12 | Interior optimal repair interval under harm | **FAIL** as frozen (optimum beyond the grid) | `results/exp480_r7p12_costly_repair.json` |
+| R7-P13 | Reliability model fits human median and β, and predicts the plateau | **FAIL** (0/150 sets) | `results/exp477_r7p13_human_plateau.json` |
+| R7-P13′ | Frailty repair of the above | **FAIL** (shape right, level ~4× low) | `results/exp478_r7p13prime_frailty.json` |
+| R7-P14 | Memory persists in 2-D | **FAIL** (superseded reading, see A36) | `results/exp481_r7p14_2d_memory.json` |
+
+Renames on merge: [ROUND7_MERGE_MAP.md](ROUND7_MERGE_MAP.md).
+
 ## Round 9 corrections (gates in PRIMARIES_ROUND9.md)
 
 | # | Claim | Verdict | Results file |
@@ -87,7 +112,7 @@ banners are retired (see Withdrawn).
 
 - Gates + results: [PRIMARIES.md](PRIMARIES.md) /
   [PRIMARY_RESULTS.md](PRIMARY_RESULTS.md) (and ROUNDS 2–6 and 9 siblings).
-- Audit detail: [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (A1–A30);
+- Audit detail: [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (A1–A36);
   independent re-check: [REVIEW-claims-verification.md](REVIEW-claims-verification.md);
   repo hygiene / reorganization plan: [REVIEW-organization.md](REVIEW-organization.md);
   directory map: [REPO_INDEX.md](REPO_INDEX.md).
@@ -95,7 +120,7 @@ banners are retired (see Withdrawn).
   [NIGHT_LOG.md](NIGHT_LOG.md) are **unaudited historical ledgers** —
   withdrawn claims may appear there; bracketed `[AUDIT 2026-11-16: …]`
   notes mark the known instances. Do not cite them as current verdicts.
-- Draft preprint: [paper/preprint.md](../paper/preprint.md) — rewritten
-  2027-01-01 on Round 9 figures, and now about the **tissue model only**. The
-  ageing-cohort results were taken out of it (A31); they stay in this
-  repository. P7–P10 are left out on purpose.
+- Draft preprint: [paper/preprint.md](../paper/preprint.md), with a PDF beside
+  it — rewritten 2027-01-01 on Round 9 and Round 10 figures, and about the
+  **tissue model only**. The ageing-cohort results were taken out of it (A31);
+  they stay in this repository. P7–P10 are left out on purpose.

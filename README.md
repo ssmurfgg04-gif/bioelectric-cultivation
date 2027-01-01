@@ -15,9 +15,19 @@
 >   ([Round 9](docs/PRIMARY_RESULTS_ROUND9.md)).
 > - **Known disagreement with experiment.** Gap-junction block alone gives 0/20
 >   here and 25% two-headed worms in Durant et al. 2017.
+> - **What keeps it is geometry.** Left alone, a rewritten patch 5 cells deep
+>   decays to h 0.53 in 200 h and 0.30 in three weeks; 10 cells or deeper holds.
+>   A chain and a 20 × 20 sheet agree at matched depth, so the rewritten state is
+>   a long-lived transient and not an attractor
+>   ([Round 10](docs/PRIMARY_RESULTS_ROUND10.md)).
 > - The RS/GF(256) codec layer, by unit tests.
 >
-> **Withdrawn on 2027-01-01** (audit A21–A30)
+> **Round 7** (reliability-theory ageing model, the fit to human mortality, costly
+> repair, the first 2-D test) sat on its own branch from November 2026 and was
+> merged on 2027-01-01 with its verdicts unchanged:
+> `docs/PRIMARY_RESULTS_ROUND7.md`, renames in `docs/ROUND7_MERGE_MAP.md`.
+>
+> **Withdrawn on 2027-01-01** (audit A21–A36)
 > - "Sustained maintenance beats the same dose given once": the doses were not
 >   matched. With the same allowance, one early treatment wins (×1.049 against
 >   ×1.010). Target correction alone does nothing (×0.9996); the gain comes from

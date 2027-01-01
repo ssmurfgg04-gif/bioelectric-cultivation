@@ -31,6 +31,13 @@
 
 Exploratory or diagnostic: exp473 (after the clamp ends), exp474 (P2R at equal delivered dose), exp475 (voltage against duration), exp476 (dose exp449 really delivered).
 
+## Round 10 (pre-registered in docs/PRIMARIES_ROUND10.md)
+| Script | Primary | Verdict |
+|---|---|---|
+| exp482_p14r_dimension.py | P14R the rewrite persists in a 2-D sheet | FAIL: sheet 0/20 at 200 h, chain 20/20 |
+
+Exploratory: exp483 (what makes it leak: not θ diffusion), exp484 (depth against dimension, chain and sheet side by side).
+
 ## Review diagnostics
 | Script | Purpose |
 |---|---|

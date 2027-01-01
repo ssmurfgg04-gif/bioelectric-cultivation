@@ -1,5 +1,12 @@
 # Roadmap (updated 2026-11-16, after phases 1–5)
 
+> **Updated 2027-01-01 (second pass).** Round 7 was merged from its branch with
+> its verdicts unchanged, and Round 10 re-tested its 2-D result: the rewrite
+> decays for a patch about 5 cells deep and holds at 10 or more, in a chain and
+> a sheet alike ([PRIMARY_RESULTS_ROUND10.md](PRIMARY_RESULTS_ROUND10.md),
+> audit A36). Next in the model: a bistable single-cell term, which is the only
+> way a small patch could hold.
+>
 > **Updated 2027-01-01.** Round 9 corrected P1, P2, P5 and P6 and withdrew "Gompertz-shaped" ([PRIMARY_RESULTS_ROUND9.md](PRIMARY_RESULTS_ROUND9.md), [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) A21–A30). Ticks below record what was done at the time.
 
 ## Done

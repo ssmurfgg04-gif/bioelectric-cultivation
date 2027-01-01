@@ -119,6 +119,14 @@ The same slip had already been found and fixed in `cultivation/inverse/design.py
 ## A22: two ε updates per step
 `collective.step()` applies ε once toward the previous V and again toward the clamp voltage. REVIEW-exp465.md measured this on 2026-12-12, but the paper kept the single-ε equation. The legacy default is kept so that earlier deposits reproduce. `clamp_plasticity="single"` gives the published equation, and every collective result in the paper now uses it. Other clamp-based experiments (up to exp467) still carry the double rate.
 
+## A36: "persistent" memory is persistent only for a deep enough patch (2027-01-01)
+**Claim as it stood:** the rewritten pattern persists; the paper's title said exposure time sets persistence.
+**Status: NARROWED, and Round 7's reading SUPERSEDED.**
+**New figures (exp482, P14R, gates frozen in 35f6198):** with no cut, a 100-cell chain holds at h 0.97 after 200 h and 0.91 after three weeks, a 400-cell chain at 1.00, and a 20 × 20 sheet with its tail quarter clamped falls to 0.53 at 200 h and 0.30 at three weeks, 0/20 rewritten. A 96 h clamp only delays it.
+**The cause (exp483, exp484, exploratory):** not θ diffusion, since μ = 0 still loses it; the depth of the rewritten patch. With the measured region fixed, a chain and a sheet agree at every depth: 5 deep decays to 0.53 at 200 h, 10 deep and more holds. The sheet failed because a quarter of 20 rows is 5 rows deep, where a quarter of a 100-cell chain is 25 cells.
+**Consequences:** the paper's title and abstract now say that exposure writes the pattern and patch depth keeps it; Section 4.3 reports the decay; a new prediction W6 follows. Round 7's verdict on R7-P14 (A35) stands as frozen, but its stated reading — that 2-D tissue kills the memory, so the cells must be made bistable — does not follow from a comparison that changed depth as well as dimension. A bistable single-cell term is still the natural next model, and Section 5 says what it would have to beat.
+**Results files:** exp482_p14r_dimension.json, exp483_exploratory_leak_mechanism.json, exp484_exploratory_depth.json.
+
 ## A31: the ageing-cohort half was taken out of the paper (2027-01-01)
 The preprint no longer reports the ageing cohort. The runs, the results files and A21, A25, A26 and A27 stay exactly as they are; what changed is that the paper is about the tissue model only. Withdrawn from the paper: the abstract's ageing paragraph, the ageing-cohort model description, the P2R, P3, P3′ and P11 methods, results sections 4.3 and 4.4, and the discussion's ageing paragraph. P4 stays, described as what it is: the same equations on a 60-cell chain with no cutting.
 
