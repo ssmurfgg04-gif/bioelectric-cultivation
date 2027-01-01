@@ -29,6 +29,12 @@ This audit re-checks the README's headline claims against the code and the depos
 | A18 | Escape needs ≥75% repair every 10 yr; partial repair sub-proportional (P8) | **CONFIRMED in-model** | exp458 |
 | A19 | The noise clock, not junction loss, carries the synergy (P9) | **CONFIRMED in-model** | exp459 |
 | A20 | With damage→noise feedback, state repair alone escapes (P10) | **NOT CONFIRMED** (near miss: 47% alive at φ = 0.9) | exp460 |
+| A32 | Reliability model fits human median + β and predicts the late plateau (R7-P13, R7-P13′) | **FAILED** — plateau shape right, level ~4× too low | exp477, exp478 |
+| A33 | Element failure rate sets the Gompertz rate (R7-P11) | **FAILED as frozen** — elasticity 0.99, but Weibull-shaped | exp479 |
+| A34 | Interior optimal repair interval under harm (R7-P12) | **FAILED as frozen**; exploratory optimum ~50–60 yr | exp480 |
+| A35 | P1 target memory persists in 2D (R7-P14) | **FAILED** — decays (h 0.53 at 200 h); 1D memory is a slow transient, not an attractor | exp481 |
+
+*(A32–A35 were written as A21–A24 on the `round7` branch in November 2026 and renumbered when that branch was merged on 2027-01-01, because A21–A31 were taken meanwhile. Their verdicts and wording are unchanged. See `docs/ROUND7_MERGE_MAP.md`.)*
 | A15 | Odds hazard link sets the Gompertz rate (P3′) | **REFUTED** — stochastic single-onset dynamics flatten hazard | exp452, exp455 |
 
 ---

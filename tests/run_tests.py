@@ -1,6 +1,6 @@
 """Test harness: python -m tests.run_tests [--full] [--list]
 
-Wires all 13 baseline test modules: the 12 always-on modules plus
+Wires all 14 baseline test modules: the 13 always-on modules plus
 test_falsification under --full. ``--list``/``--help`` prints the
 module list without running anything.
 """
@@ -17,6 +17,7 @@ if ROOT not in sys.path:
 
 BASE_MODULES = [
     "test_units",
+    "test_reliability",
     "test_fidelity",
     "test_d3_semantics",
     "test_survival_fit",
