@@ -1,0 +1,115 @@
+{
+  "exp": "exp483_exploratory_leak_mechanism",
+  "script": "exp483_exploratory_leak_mechanism.py",
+  "seeds": [
+    9600,
+    9601,
+    9602,
+    9603,
+    9604,
+    9605,
+    9606,
+    9607,
+    9608,
+    9609
+  ],
+  "argv": [
+    "/home/user/bec/experiments/exp483_exploratory_leak_mechanism.py"
+  ],
+  "git_commit": "35f6198",
+  "exploratory": true,
+  "read_hours_after_release": [
+    0.0,
+    20.0,
+    50.0,
+    100.0,
+    200.0,
+    504.0
+  ],
+  "arms": {
+    "mu_0": {
+      "mu_theta": 0.0,
+      "clamped_cells": 100,
+      "clamped_cells_touching_free_tissue": 20,
+      "mean_h": [
+        1.0,
+        0.9103470704442523,
+        0.842198846081485,
+        0.753514466360246,
+        0.624269221130245,
+        0.39563561339591297
+      ],
+      "rewritten_at_200h": 0
+    },
+    "mu_half": {
+      "mu_theta": 0.0075,
+      "clamped_cells": 100,
+      "clamped_cells_touching_free_tissue": 20,
+      "mean_h": [
+        1.0,
+        0.89555130861735,
+        0.8151837037176775,
+        0.7159205277904026,
+        0.5743607473657443,
+        0.340686521069122
+      ],
+      "rewritten_at_200h": 0
+    },
+    "mu_default": {
+      "mu_theta": 0.015,
+      "clamped_cells": 100,
+      "clamped_cells_touching_free_tissue": 20,
+      "mean_h": [
+        1.0,
+        0.882657198174873,
+        0.7924942319384132,
+        0.6836570752781138,
+        0.5313768638484878,
+        0.29959415952074026
+      ],
+      "rewritten_at_200h": 0
+    },
+    "mu_double": {
+      "mu_theta": 0.03,
+      "clamped_cells": 100,
+      "clamped_cells_touching_free_tissue": 20,
+      "mean_h": [
+        1.0,
+        0.8606135987250638,
+        0.7538467518058434,
+        0.6280652801522132,
+        0.4603369318303897,
+        0.24517254278123213
+      ],
+      "rewritten_at_200h": 0
+    },
+    "rows_10_19": {
+      "mu_theta": 0.015,
+      "clamped_cells": 200,
+      "clamped_cells_touching_free_tissue": 20,
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9996658366313904,
+        0.8542642335298322
+      ],
+      "rewritten_at_200h": 10
+    },
+    "rows_5_19": {
+      "mu_theta": 0.015,
+      "clamped_cells": 300,
+      "clamped_cells_touching_free_tissue": 20,
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rewritten_at_200h": 10
+    }
+  }
+}

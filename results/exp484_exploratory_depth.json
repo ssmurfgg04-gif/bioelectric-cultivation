@@ -1,0 +1,128 @@
+{
+  "exp": "exp484_exploratory_depth",
+  "script": "exp484_exploratory_depth.py",
+  "seeds": [
+    9700,
+    9701,
+    9702,
+    9703,
+    9704,
+    9705,
+    9706,
+    9707,
+    9708,
+    9709
+  ],
+  "argv": [
+    "/home/user/bec/experiments/exp484_exploratory_depth.py"
+  ],
+  "git_commit": "35f6198",
+  "exploratory": true,
+  "read_hours_after_release": [
+    0.0,
+    20.0,
+    50.0,
+    100.0,
+    200.0,
+    504.0
+  ],
+  "note": "measured region is the last 5 cells (chain) or last 5 rows (sheet) in every arm; depth is how far the clamped region reaches back from the end",
+  "arms": {
+    "chain/depth5": {
+      "mean_h": [
+        1.0,
+        0.8839328292686052,
+        0.7910933556695039,
+        0.678637123297991,
+        0.5283318509759171,
+        0.2532551829399929
+      ],
+      "rewritten_at_200h": 0,
+      "rewritten_at_504h": 0
+    },
+    "chain/depth10": {
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9921400228133914,
+        0.8080918193521747
+      ],
+      "rewritten_at_200h": 10,
+      "rewritten_at_504h": 10
+    },
+    "chain/depth15": {
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9936145445819238
+      ],
+      "rewritten_at_200h": 10,
+      "rewritten_at_504h": 10
+    },
+    "chain/depth25": {
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rewritten_at_200h": 10,
+      "rewritten_at_504h": 10
+    },
+    "sheet/depth5": {
+      "mean_h": [
+        1.0,
+        0.8839080175488958,
+        0.7916157431921408,
+        0.68298944461461,
+        0.5301188556025599,
+        0.29771927742454574
+      ],
+      "rewritten_at_200h": 0,
+      "rewritten_at_504h": 0
+    },
+    "sheet/depth10": {
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.999758574316032,
+        0.8527673799603747
+      ],
+      "rewritten_at_200h": 10,
+      "rewritten_at_504h": 10
+    },
+    "sheet/depth15": {
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rewritten_at_200h": 10,
+      "rewritten_at_504h": 10
+    },
+    "sheet/depth25": {
+      "mean_h": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rewritten_at_200h": 10,
+      "rewritten_at_504h": 10
+    }
+  }
+}
