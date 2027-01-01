@@ -35,7 +35,9 @@ def main() -> None:
     body = subprocess.run(["pandoc", str(MD), "-t", "typst", "--wrap=none"],
                           capture_output=True, text=True, check=True).stdout
     TYP.write_text(PREAMBLE + body)
-    typst.compile(str(TYP), output=str(PDF))
+    # pdf_tags=False: the tagged-PDF structure tree makes poppler warn
+    # "Suspects object is wrong type" on every read of the file.
+    typst.compile(str(TYP), output=str(PDF), pdf_tags=False)
     print(f"wrote {PDF.relative_to(ROOT)}")
 
 

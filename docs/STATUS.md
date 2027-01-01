@@ -23,11 +23,13 @@ banners are retired (see Withdrawn).
   change once ε × exposure time is large enough, provided regrown cells copy the
   stored target. The target need not be slow. This **disagrees with experiment**
   on gap-junction block alone (model 0/20, worms 25%).
-- **How long it lasts is set by the patch, not the dimension (P14R, round 10).**
-  Left alone, a rewritten patch 5 cells deep decays to h 0.53 in 200 h and 0.30
-  in three weeks; 10 cells deep or more holds. A chain and a 20 × 20 sheet agree
-  at matched depth. So the rewritten state is a long-lived transient, not an
-  attractor.
+- **Nothing holds a pattern; depth sets how long (P14R, P14S, rounds 10 and 11).**
+  A rewritten patch decays in about 8 × depth² hours: 90 h at 5 cells, 719 h at
+  10, 5,081 h at 25. That is what the equations give, since θ diffuses with
+  D = εg/γ + μ = 0.047 cells² per hour. A patch covering most of the tissue does
+  not decay only because the uniform state is then depolarised, and the
+  untreated head-to-tail gradient washes out as well (half-life 800 h in a
+  20 × 20 sheet). Every result here is about a transient.
 - **RS/GF(256) codec layer** — modules + unit tests pass where runnable
   (full suite needs scipy/sklearn in the environment).
 
@@ -78,6 +80,14 @@ banners are retired (see Withdrawn).
 | P9 | Synergy is state × **noise** clock; junction repair irrelevant | **PASS** (state+noise 85% alive@300; state+junction 0%) | `exp459_p9_which_clock.py` | `results/exp459_p9_which_clock.json` |
 | P10 | With damage→noise feedback (φ=0.9), state repair alone escapes | **FAIL** near miss (47% alive@300, 0/5 seeds escape) | `exp460_p10_noise_feedback.py` | `results/exp460_p10_noise_feedback.json` |
 
+## Round 11 (gates in PRIMARIES_ROUND11.md)
+
+| # | Claim | Verdict | Results file |
+|---|---|---|---|
+| P14S | Every patch decays, with a lifetime going as depth² | **FAIL as frozen**; the square law holds (exponent 2.14, 7–8 × depth² hours), the gates compared geometries at matched depth and should not have | `results/exp485_p14s_patch_lifetime.json` |
+
+Exploratory beside it: a patch covering most of the tissue does not decay (`results/exp486_exploratory_patch_fraction.json`), and the untreated pattern washes out too (`results/exp487_exploratory_untreated_washout.json`). Details in [PRIMARY_RESULTS_ROUND11.md](PRIMARY_RESULTS_ROUND11.md).
+
 ## Round 10 (gates in PRIMARIES_ROUND10.md)
 
 | # | Claim | Verdict | Results file |
@@ -112,7 +122,7 @@ Renames on merge: [ROUND7_MERGE_MAP.md](ROUND7_MERGE_MAP.md).
 
 - Gates + results: [PRIMARIES.md](PRIMARIES.md) /
   [PRIMARY_RESULTS.md](PRIMARY_RESULTS.md) (and ROUNDS 2–6 and 9 siblings).
-- Audit detail: [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (A1–A36);
+- Audit detail: [CLAIMS_AUDIT.md](CLAIMS_AUDIT.md) (A1–A37);
   independent re-check: [REVIEW-claims-verification.md](REVIEW-claims-verification.md);
   repo hygiene / reorganization plan: [REVIEW-organization.md](REVIEW-organization.md);
   directory map: [REPO_INDEX.md](REPO_INDEX.md).

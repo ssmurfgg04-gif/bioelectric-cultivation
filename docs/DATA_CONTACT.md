@@ -26,7 +26,7 @@ The model has no link from gap-junction block to voltage and no source of a stab
 | W3 | If block acts only by depolarising the tail, **preventing that depolarisation during octanol treatment** prevents lasting two heads | lasting two heads appear with the tail kept polarised | partly: after treatment, a hyperpolarising drug reset 34% of two-headed worms (Durant 2017) |
 | W4 | Blocking the re-setting of resting potential **during** the exposure abolishes the lasting change | the change lasts despite the block | no report found as of 2027-01-01 (PubMed and web; bioRxiv has no word search here) |
 | W5 | Weaker depolarisation is **made up for by longer exposure**: in the model 53 h at −25 mV, 30 h at −20, 11 h at 0 | the voltage needed does not change with duration, as the model of Cortés-Poza 2026 (doi:10.1007/s00285-026-02459-2) would suggest | no |
-| W6 | A **small rewritten patch reverts and a large one holds**. In the model the change comes between patches about 5 and 10 cells across: 5 deep falls to h 0.53 in 200 h and 0.30 in three weeks, 10 deep holds | small and large patches hold equally, which is what a bistable circuit predicts | no |
+| W6 | **Every rewritten patch reverts, and the time grows as the square of its size**: doubling the patch should roughly quadruple how long it lasts (in the model, 90 h at 5 cells, 719 h at 10, 5,081 h at 25) | lifetimes that do not grow with size, which is what a bistable circuit predicts, or that grow linearly | no |
 
 W3 rests on a link the present model does not contain. The other four follow from it as it stands.
 
@@ -43,7 +43,7 @@ The synthesis inhibitor chloramphenicol makes two-headed planarians **by itself*
 - Prefer RNAi against the specific channels that respond over a general transcription or translation inhibitor.
 - If the blocker-only arm gives two heads, the experiment cannot be read either way.
 
-W6 comes from exp482 to exp484 and is the sharpest test of whether real tissue is bistable, which this model is not.
+W6 comes from exp482 to exp487 and is the sharpest test of whether real tissue is bistable, which this model is not. The model's clock is not calibrated to planaria, so the test is the shape of the curve and not the hours: measure several patch sizes in the same animals and fit the exponent.
 
 W4 is not unique to this model. Any model with voltage-to-expression feedback implies it. **W5 is the one that separates this model from its closest relative.**
 

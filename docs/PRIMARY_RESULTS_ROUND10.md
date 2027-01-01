@@ -1,5 +1,7 @@
 # Primary Results, Round 10 (gates frozen in docs/PRIMARIES_ROUND10.md, commit 35f6198)
 
+> **Corrected the same day by Round 11** ([PRIMARY_RESULTS_ROUND11.md](PRIMARY_RESULTS_ROUND11.md), audit A37). Everything below was read at 200 h and 504 h. Followed to 12,000 h, **every small patch decays**: "10 cells deep or more holds" is wrong, and the lifetime goes as about 8 × depth² hours. θ diffusion contributes about a third of the decay, so the bullet below that dismisses it overstates. The finding that depth, not dimension, sets the loss stands.
+
 | Primary | Verdict | Primary p | Claim supported |
 |---|---|---|---|
 | P14R: the rewrite persists in a 2-D sheet under the published equations (exp482) | **FAIL** (G10a pass, G10b fail, G10c fail, G10d pass) | 1.9 × 10⁻⁶ | **no** |

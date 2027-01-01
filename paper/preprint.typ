@@ -6,11 +6,11 @@
 #show heading.where(level: 1): set text(size: 15pt)
 #show heading.where(level: 2): set text(size: 12pt)
 #show heading: set block(above: 1.2em, below: 0.7em)
-= Exposure time writes a bioelectric pattern memory; the size of the rewritten patch decides whether it lasts
-<exposure-time-writes-a-bioelectric-pattern-memory-the-size-of-the-rewritten-patch-decides-whether-it-lasts>
+= Exposure time writes a bioelectric pattern memory, and its lifetime grows as the square of the rewritten patch
+<exposure-time-writes-a-bioelectric-pattern-memory-and-its-lifetime-grows-as-the-square-of-the-rewritten-patch>
 #strong[Draft preprint (q-bio.TO), revised 2027-01-01.] Jack Kimani, independent researcher · Code: github.com/ssmurfgg04-gif/bioelectric-cultivation
 
-Every number below comes from a stored result file named beside it. Claims in earlier drafts that did not survive re-checking are listed in `docs/CLAIMS_AUDIT.md`, entries A21–A36.
+Every number below comes from a stored result file named beside it. Claims in earlier drafts that did not survive re-checking are listed in `docs/CLAIMS_AUDIT.md`, entries A21–A37.
 
 == Abstract
 <abstract>
@@ -22,7 +22,7 @@ Two assumptions carry the result. θ must be able to learn, which is true by con
 
 What decides whether the pattern is written is learning rate times exposure. The rewrite appears at ε·T ≈ 1.24 (95% CI 1.20–1.27) if it is scored at a head-likeness above 0.7, and that value moves from 0.84 to 1.84 with the pass mark. The ratio ε/γ does not matter.
 
-Whether it then lasts is a separate question, and the answer is the geometry of the rewritten patch. Left alone after the clamp, a patch 5 cells deep decays to h 0.53 by 200 h and 0.3 by three weeks, while one 10 cells deep or more holds. A chain and a 20 × 20 sheet behave the same way at the same depth, so the dimension does not matter in itself. The rewritten state is therefore a long-lived transient, not an attractor, and a model of lasting memory needs something this one does not have.
+How long it then lasts is a separate question, and nothing lasts for ever. Left alone after the clamp, a rewritten patch decays with a lifetime that grows as the square of its depth: the tail falls below h 0.7 after about 8 d² hours for a patch d cells deep, so 90 h at 5 cells, 700 h at 10 and 5,000 h at 25. That is what the equations predict, since after release the target diffuses with D \= εg/γ + μ \= 0.047 cells² per hour. A chain and a 20 × 20 sheet agree for small patches. A patch covering most of the tissue does not decay, but only because the uniform state the tissue is heading for is itself depolarised. The model holds no pattern at all: even an untreated head-to-tail gradient washes out, with a half-life of 800 h in the sheet. The rewritten state is a transient, not an attractor, and a model of lasting memory needs something this one does not have.
 
 == 1. Introduction
 <introduction>
@@ -55,11 +55,13 @@ Here s is the gap-junction scale (1 normally, 0.05 under block), which also mult
 
 #strong[Readout.] Tail head-likeness $h eq upright(c l i p) lr((lr((overline(V)_(t a i l) plus 40)) slash 15 comma 0 comma 1))$. It is a clipped straight line. "Rewritten" means h \> 0.7.
 
-#strong[Geometry.] Sections 4.1 and 4.2 use the 100-cell chain, where the clamped tail quarter is 25 cells deep. Section 4.4 also uses a 400-cell chain and a 20 × 20 sheet, both with a head fifth and a clamped tail quarter, so the sheet’s clamped region is 5 rows deep.
+#strong[Geometry.] Sections 4.1 and 4.2 use the 100-cell chain, where the clamped tail quarter is 25 cells deep. Section 4.3 also uses a 400-cell chain and a 20 × 20 sheet, both with a head fifth and a clamped tail quarter, so the sheet’s clamped region is 5 rows deep.
+
+#strong[No pattern-holding term.] Nothing in these equations pulls θ back toward a stored anatomy. Both V and θ diffuse, so any pattern relaxes toward a single uniform voltage equal to its spatial mean, in a time that grows with the square of the distance involved. Section 4.3 measures that, for the rewritten patch and for the untreated animal.
 
 == 3. Methods
 <methods>
-#strong[Pre-registration.] Gates were committed before each round: `docs/PRIMARIES_ROUND2.md` (P4) and `docs/PRIMARIES_ROUND9.md` (P1R, P5R, P6R; commit b881868) and `docs/PRIMARIES_ROUND10.md` (P14R; commit 35f6198). Round 9 replaces earlier versions of P1, P5 and P6 after errors were found. Its gates were #strong[not blind]: exploratory runs on other seeds had already shown the likely direction of most of them. It uses fresh seeds and Holm–Bonferroni correction over its five primaries, two of which (P2R and P11) concern the ageing-cohort model reported separately (`docs/PRIMARY_RESULTS_ROUND9.md`). P-values describe seed noise in a simulation, not evidence about animals.
+#strong[Pre-registration.] Gates were committed before each round: `docs/PRIMARIES_ROUND2.md` (P4) and `docs/PRIMARIES_ROUND9.md` (P1R, P5R, P6R; commit b881868) and `docs/PRIMARIES_ROUND10.md` (P14R; commit 35f6198) and `docs/PRIMARIES_ROUND11.md` (P14S; commit b6ebf50). Round 9 replaces earlier versions of P1, P5 and P6 after errors were found. Its gates were #strong[not blind]: exploratory runs on other seeds had already shown the likely direction of most of them. It uses fresh seeds and Holm–Bonferroni correction over its five primaries, two of which (P2R and P11) concern the ageing-cohort model reported separately (`docs/PRIMARY_RESULTS_ROUND9.md`). P-values describe seed noise in a simulation, not evidence about animals.
 
 #strong[P1R (exp468, 20 seeds per arm).] Clamp at −20 mV with the block at 0.05 for 48 h, then two rounds of cutting. Variants: 24 h; block only; ε \= 0; no block; regrowth without copying; ε \= γ and ε \= 4γ with the clamp shortened to keep ε·T at 1.92; clamp voltages from −40 to −10 mV; 1, 2, 5 and 10 cuts.
 
@@ -67,7 +69,7 @@ Here s is the gap-junction scale (1 normally, 0.05 under block), which also mult
 
 #strong[P6R (exp471, 800 runs).] Four values of ε, ten durations from 3 to 96 h, 20 seeds. Logistic fit on log(ε·T), with confidence intervals from resampling seeds.
 
-#strong[P14R (exp482, 20 seeds per arm).] Clamp and release as in P1R but with no cut, in three geometries, reading h at 0, 20, 50, 100, 200 and 504 h after release. Arms: 48 h clamp, 96 h clamp, block only, ε \= 0. Two exploratory runs follow it: exp483 varies θ diffusion and the depth of the clamped block, and exp484 holds the measured region fixed at the last 5 cells or rows and varies only depth, in a chain and a sheet side by side.
+#strong[P14R (exp482, 20 seeds per arm) and P14S (exp485, 10 seeds per arm).] Clamp and release as in P1R but with no cut, in a 100-cell chain, a 400-cell chain and a 20 × 20 sheet. P14R reads h out to 504 h, P14S every 50 h out to 12,000 h (500 days), with arms at four clamp depths. Four exploratory runs go with them: exp483 varies θ diffusion and the depth of the clamped block; exp484 holds the measured region fixed and varies only depth, in a chain and a sheet; exp486 varies the fraction of tissue rewritten; exp487 follows an untreated animal for 12,000 h.
 
 #strong[P4 (exp454, 20 seeds).] Mutual information between mid-course voltage and the final pattern, with rising noise and gap-junction loss switched on separately. This runs the same equations on a shorter chain (60 cells, three target patterns, no cutting), so its numbers are not comparable with P1R’s.
 
@@ -115,7 +117,7 @@ Here s is the gap-junction scale (1 normally, 0.05 under block), which also mult
 
 === 4.2 What sets the threshold (P5R and P6R, `results/exp470_p5r_threshold_control.json`, `results/exp471_p6r_eps_time.json`)
 <what-sets-the-threshold-p5r-and-p6r-resultsexp470_p5r_threshold_control.json-resultsexp471_p6r_eps_time.json>
-- #strong[It is not ε/γ.] With γ changed 64-fold, so that ε/γ runs from 1.28 down to 0.02, the rewrite holds in 10/10 at every value. With ε/γ fixed at 0.16, halving both rates drops it to 1/10.
+- #strong[It is not ε/γ.] With γ changed 64-fold, so that ε/γ runs from 1.28 down to 0.02, the rewrite is still there at the end of the protocol in 10/10 at every value. With ε/γ fixed at 0.16, halving both rates drops it to 1/10.
 - #strong[It is ε·T.] All four pairs with ε·T \= 1.92 give 20/20. At 48 h, half the learning rate gives 0/20 and 1.5 times gives 20/20.
 - #strong[The value depends on the pass mark:]
 
@@ -139,82 +141,70 @@ Here s is the gap-junction scale (1 normally, 0.05 under block), which also mult
 - #strong[Other parameters matter little.] γ, g, μ and noise at ×0.5 to ×2 give 10/10 in all 16 cells. ε at ×0.71 gives 8/10 and at ×0.5 gives 1/10.
 - #strong[Voltage trades against time] (`results/exp475_exploratory_voltage_duration.json`, exploratory). The exposure needed falls from 53 h at −25 mV to 11 h at 0 mV. The formula $epsilon T_50 eq ln lr([lr((V_c plus 50)) slash lr((V_c plus 28.7))])$, with nothing refitted, is within 28% at all seven voltages.
 
-=== 4.3 Whether the rewrite lasts, and what decides it (P14R fails, `results/exp482_p14r_dimension.json`)
-<whether-the-rewrite-lasts-and-what-decides-it-p14r-fails-resultsexp482_p14r_dimension.json>
-Left alone after the clamp, with no cut, the rewritten tail holds in the 100-cell chain (h 0.97 at 200 h, 0.91 at three weeks) and in a 400-cell chain (1.00 at three weeks), but not in a 20 × 20 sheet whose tail quarter was clamped:
+=== 4.3 How long the rewrite lasts (P14R and P14S both fail, `results/exp482_p14r_dimension.json`, `results/exp485_p14s_patch_lifetime.json`)
+<how-long-the-rewrite-lasts-p14r-and-p14s-both-fail-resultsexp482_p14r_dimension.json-resultsexp485_p14s_patch_lifetime.json>
+Left alone after the clamp, with no cut, nothing is permanent. Over the first three weeks the 100-cell chain looks stable (h 0.97 at 200 h, 0.91 at 504 h) while a 20 × 20 sheet whose tail quarter was clamped falls to 0.53 and then 0.30. Followed out to 12,000 h (500 days), every small patch goes, and what differs is the time it takes:
 
 #align(center)[#table(
   columns: 7,
   align: (col, row) => (auto,auto,auto,auto,auto,auto,auto,).at(col),
   inset: 6pt,
-  [After release], [0 h], [20 h], [50 h], [100 h], [200 h], [504 h],
-  [chain, 100 cells],
-  [1.00],
-  [1.00],
-  [1.00],
-  [1.00],
-  [0.97],
-  [0.91],
+  [Geometry], [Depth of the patch], [h at 200 h], [h at 2,000 h], [h at 12,000 h], [Time to h \< 0.7], [Time to h \< 0.35],
   [chain, 400 cells],
-  [1.00],
-  [1.00],
-  [1.00],
-  [1.00],
-  [1.00],
-  [1.00],
-  [sheet, 20 × 20],
-  [1.00],
-  [0.88],
-  [0.79],
-  [0.68],
-  [0.53],
-  [0.30],
-  [sheet, 96 h clamp],
-  [1.00],
-  [1.00],
-  [0.98],
-  [0.86],
-  [0.69],
-  [0.42],
-)
-]
-
-Block only and ε \= 0 stay at 0 throughout, as they should.
-
-- #strong[It is not a slow start.] Doubling the exposure to 96 h delays the loss and does not stop it.
-- #strong[It is not the number of cells.] The 400-cell chain is the same size as the sheet and holds.
-- #strong[It is not θ diffusion] (`results/exp483_exploratory_leak_mechanism.json`, exploratory). With μ \= 0 the pattern still goes (0.62 at 200 h against 0.53 at the default). What pulls it back is the voltage coupling across the boundary with unrewritten tissue, with θ following V.
-- #strong[It is the depth of the rewritten patch] (`results/exp484_exploratory_depth.json`, exploratory). Holding the measured region fixed at the last 5 cells of a chain or the last 5 rows of a sheet, and varying only how far the clamp reached back:
-
-#align(center)[#table(
-  columns: 5,
-  align: (col, row) => (auto,auto,auto,auto,auto,).at(col),
-  inset: 6pt,
-  [Depth of the rewritten patch], [Chain, h at 200 h], [Sheet, h at 200 h], [Chain at 504 h], [Sheet at 504 h],
   [5],
-  [0.53],
-  [0.53],
-  [0.25],
-  [0.30],
+  [0.52],
+  [0.00],
+  [0.00],
+  [90 h],
+  [373 h],
+  [chain, 400 cells],
   [10],
   [0.99],
-  [1.00],
-  [0.81],
-  [0.85],
+  [0.30],
+  [0.00],
+  [719 h],
+  [1,787 h],
+  [chain, 400 cells],
   [15],
   [1.00],
-  [1.00],
-  [0.99],
-  [1.00],
+  [0.64],
+  [0.03],
+  [1,680 h],
+  [4,193 h],
+  [chain, 400 cells],
   [25],
   [1.00],
-  [1.00],
-  [1.00],
-  [1.00],
+  [0.97],
+  [0.34],
+  [5,081 h],
+  [11,897 h],
+  [sheet, 20 × 20],
+  [5],
+  [0.53],
+  [0.14],
+  [0.12],
+  [91 h],
+  [403 h],
 )
 ]
 
-The chain and the sheet agree at every depth. The sheet failed because a quarter of a 20-row sheet is 5 rows deep, while a quarter of a 100-cell chain is 25 cells deep. #strong[Dimension enters only through depth.] A patch shallower than about 10 cells is a transient with a half-life near 200 h; the cuts in Section 4.1 all happen inside the first day or two, which is why they do not see it.
+- #strong[The lifetime grows as the square of the depth.] Fitting the chain over depths 10 to 25 gives an exponent of 2.14, and the time to h \< 0.7 is 7.2 to 8.1 × depth² hours. At depth 5 the measured region is the patch itself, so it starts losing at once and sits off that line.
+
+- #strong[The equations say the same.] After release the voltage settles onto the slow target, V ≈ θ − (g/γ)Lθ with L the graph Laplacian, so θ diffuses: dθ/dt ≈ −D·Lθ with
+
+  D \= ε·g/γ + μ \= 0.047 cells² per hour.
+
+  A patch of depth d loses its slowest mode at D(π/2d)², an e-folding time of 4d²/(π²D) \= 8.6 d² hours, beside the measured 7.2 to 8.1 d². Relaxation in a time proportional to the square of a domain is ordinary diffusion and is not a finding of this paper; the measured constant for these equations is.
+
+- #strong[θ diffusion is part of it.] μ is about a third of D. Setting μ \= 0 slows the loss (h 0.62 against 0.53 at 200 h) and does not stop it (`results/exp483_exploratory_leak_mechanism.json`, exploratory).
+
+- #strong[Chain and sheet agree for small patches] (91 h against 90 h at depth 5), so the dimension enters only through the depth and the fraction of tissue involved (`results/exp484_exploratory_depth.json`).
+
+- #strong[A patch covering most of the tissue does not decay], because the uniform state the tissue is heading for is itself depolarised: in a 400-cell chain, 25%, 50% and 75% rewritten all stand at h 1.00 after 500 days (`results/exp486_exploratory_patch_fraction.json`). That is the trunk being outnumbered, not a memory.
+
+- #strong[The untreated pattern washes out too] (`results/exp487_exploratory_untreated_washout.json`). With no clamp and no block, the head-to-tail gap of a 20 × 20 sheet falls from 19 mV to 0.1 mV with a half-life of 800 h, settling at −44.9 mV, the pattern’s own spatial mean of −44.0. In a 100-cell chain the gap halves over 500 days; in a 400-cell chain it has barely moved, because washout time grows with the square of the tissue.
+
+So this model holds no pattern, treated or untreated. What it offers is a clock: a rewritten patch survives for about 8 d² hours, and the animal’s own gradient survives for as long as its size allows. Sections 4.1 and 4.2 are about writing, and their cuts all fall inside the first day or two, which is why they never see this.
 
 === 4.4 What degradation costs the pattern (P4, `results/exp454_p4_information_loss.json`)
 <what-degradation-costs-the-pattern-p4-resultsexp454_p4_information_loss.json>
@@ -222,9 +212,9 @@ On a 60-cell chain with no cutting, rising noise together with gap-junction loss
 
 == 5. Discussion
 <discussion>
-In this model a transient voltage change is written if it is held long enough for a plastic target to follow it, and survives cutting if new tissue copies that target. Nothing else we varied was needed for the writing, including a separation of time scales. Keeping it is a different matter: the rewritten patch has to be deep enough that its boundary with unrewritten tissue cannot pull it back, and below about 10 cells it decays on a timescale of days.
+In this model a transient voltage change is written if it is held long enough for a plastic target to follow it, and survives cutting if new tissue copies that target. Nothing else we varied was needed for the writing, including a separation of time scales. Keeping it is a different matter, and the model cannot: a rewritten patch diffuses away in about 8 d² hours, and so, more slowly, does the animal’s own head-to-tail gradient.
 
-#strong[Not an attractor.] This is the clearest limit of the model. A bistable single-cell term, such as the voltage-gated channel feedback of Pietak & Levin (2017) or Cervera et al. (2020), would make a rewritten region hold at any size; linear relaxation to a plastic target cannot. The result here says what such a model would have to beat: in this one, persistence is bought with geometry.
+#strong[Not an attractor, and no stored anatomy.] This is the clearest limit of the model, and it is structural: nothing in the equations pulls the tissue back toward a pattern, so the only stable state is uniform. A bistable single-cell term, such as the voltage-gated channel feedback of Pietak & Levin (2017) or Cervera et al. (2020), would hold a rewritten region at any size and would also hold the untreated pattern. What this paper offers such a model is a quantitative target: beat a lifetime of 8 d² hours, and keep a gradient that here washes out with the square of the tissue.
 
 #strong[Where the model disagrees with experiment.]
 
@@ -236,7 +226,7 @@ In this model a transient voltage change is written if it is held long enough fo
 
 #strong[Persistence.] Pezzulo et al. (2021) report that the altered pattern was present at one and three weeks after treatment. They describe it as stronger at three weeks, but the two time points did not differ significantly. Our model matches that only for a deep rewritten region: a patch 10 cells or more across fades slightly over three weeks, while a 5-cell patch is gone (h 0.25–0.30). Since the worms’ altered region is most of the tail, the observation is consistent with the model, but it also shows what the model cannot do, which is hold a small patch.
 
-#strong[Limitations.] Prescribed head and trunk voltages, a regrowth rule that assumes inheritance, a clipped readout with an arbitrary pass mark, and no absolute voltage data from planaria to fit. The 2-D runs have no cutting, because the regrowth rule is written for a chain, so persistence across cuts is tested in one dimension only. This paper is about the tissue model only. The repository also holds an ageing-cohort model whose results were withdrawn from this paper (`docs/CLAIMS_AUDIT.md`, A31), and its human-graph, cross-species and "human-range" claims from earlier work are withdrawn.
+#strong[Limitations.] Prescribed head and trunk voltages, a regrowth rule that assumes inheritance, a clipped readout with an arbitrary pass mark, and no absolute voltage data from planaria to fit. The 2-D runs have no cutting, because the regrowth rule is written for a chain, so persistence across cuts is tested in one dimension only. This paper is about the tissue model only. Its most serious weakness is the one Section 4.3 measures: with no term holding a pattern, even the untreated animal’s gradient decays, so every result here is about a transient. The repository also holds an ageing-cohort model whose results were withdrawn from this paper (`docs/CLAIMS_AUDIT.md`, A31), and its human-graph, cross-species and "human-range" claims from earlier work are withdrawn.
 
 == 6. Predictions
 <predictions>
@@ -247,11 +237,11 @@ Details and designs are in `docs/DATA_CONTACT.md`.
 - #strong[W3.] #emph[Replaces the earlier W3, which existing data contradict.] If gap-junction block rewrites only by depolarising the tail, then preventing that depolarisation during octanol treatment should prevent lasting two-headedness. #emph[Refuted by] lasting two heads without depolarisation. This adds a link the present model does not contain.
 - #strong[W4.] Blocking the re-setting of resting potential during exposure abolishes the lasting change. We found no report of this experiment, but the idea follows from any model with voltage-to-expression feedback. It needs a #strong[blocker-only arm], because the synthesis inhibitor chloramphenicol makes two-headed planarians by itself (Kohl & Flickinger 1966). Knocking down specific channels would be cleaner than a general inhibitor.
 - #strong[W5.] Weaker depolarisation can be made up for by longer exposure, along the curve in Section 4.2. #emph[Refuted by] a voltage threshold that does not move with duration, as Cortés-Poza (2026) would suggest.
-- #strong[W6.] #emph[New, from Section 4.3.] Treat a small patch of tissue and a large one with the same depolarisation and the same exposure: the small patch should drift back to trunk identity within days, the large one should hold. In the model the change comes between patches about 5 and 10 cells across. #emph[Refuted by] small and large patches holding equally well, which is what a bistable circuit would predict.
+- #strong[W6.] #emph[New, from Section 4.3, and the sharpest test of whether real tissue is bistable.] Rewrite patches of several sizes and follow each until it reverts. In this model the time to revert grows as the square of the patch, so doubling the patch should roughly quadruple it. A bistable circuit predicts no dependence on size: every patch should hold. #emph[Refuted by] lifetimes that do not grow with size, or that grow linearly. The model’s clock is not calibrated to planaria: one cell and one hour here are model units, so the test is the shape of the curve, not the hours.
 
 == Use of AI
 <use-of-ai>
-AI agents wrote and ran much of the code and experiments under the author’s direction. Claude (Anthropic) set the Round 9 and Round 10 gates, made the corrected runs and drafted this text. The author is responsible for every claim.
+AI agents wrote and ran much of the code and experiments under the author’s direction. Claude (Anthropic) set the gates for the correction rounds 9 to 11, made those runs and drafted this text. The author is responsible for every claim.
 
 == References
 <references>

@@ -119,7 +119,17 @@ The same slip had already been found and fixed in `cultivation/inverse/design.py
 ## A22: two ε updates per step
 `collective.step()` applies ε once toward the previous V and again toward the clamp voltage. REVIEW-exp465.md measured this on 2026-12-12, but the paper kept the single-ε equation. The legacy default is kept so that earlier deposits reproduce. `clamp_plasticity="single"` gives the published equation, and every collective result in the paper now uses it. Other clamp-based experiments (up to exp467) still carry the double rate.
 
+## A37: nothing in this model holds a pattern; depth only sets how long (2027-01-01, supersedes part of A36)
+**Claim as it stood (A36, same day):** a rewritten patch 10 cells deep or more "holds", and the paper's title said the size of the patch decides whether the memory lasts.
+**Status: WRONG, and corrected.** A36's figures were read at 200 h and 504 h. Followed to 12,000 h (500 days), every small patch decays.
+**New figures (exp485, P14S, gates frozen in b6ebf50, 10 seeds, noise on):** in a 400-cell chain the tail falls below h 0.7 after 90 h at depth 5, 719 h at 10, 1,680 h at 15 and 5,081 h at 25, and below 0.35 after 373, 1,787, 4,193 and 11,897 h. The exponent of lifetime against depth is 2.14 over depths 10 to 25, and the time to h < 0.7 is 7.2 to 8.1 × depth² hours.
+**Derived, not just measured:** after release θ diffuses with D = εg/γ + μ = 0.047 cells² per hour, so the slowest mode of a patch of depth d decays at D(π/2d)², an e-folding time of 8.6 d² hours. The runs match. The square law itself is ordinary diffusion and is claimed as a property of this model class, not as a discovery.
+**Also corrected from A36:** θ diffusion is about a third of D, not irrelevant; with μ = 0 the loss is slower (0.62 against 0.53 at 200 h), not absent.
+**What looked like persistence:** a patch covering a large fraction of the tissue does not decay, because the uniform state the tissue is relaxing toward is itself depolarised (exp486: 25%, 50% and 75% of a chain all at h 1.00 after 500 days). And the untreated pattern washes out too (exp487: a 20 × 20 sheet's head-to-tail gap falls from 19 mV to 0.1 mV with a half-life of 800 h, settling at the pattern's own spatial mean). P14S's gates, which compared geometries at matched depth, failed for that reason; the gate design, not the model, was at fault.
+**Results files:** exp485_p14s_patch_lifetime.json, exp486_exploratory_patch_fraction.json, exp487_exploratory_untreated_washout.json.
+
 ## A36: "persistent" memory is persistent only for a deep enough patch (2027-01-01)
+*(Superseded in part by A37 the same day: "10 cells deep or more holds" is wrong, and the θ-diffusion bullet below overstated the case. The finding that depth, not dimension, governs the loss stands.)*
 **Claim as it stood:** the rewritten pattern persists; the paper's title said exposure time sets persistence.
 **Status: NARROWED, and Round 7's reading SUPERSEDED.**
 **New figures (exp482, P14R, gates frozen in 35f6198):** with no cut, a 100-cell chain holds at h 0.97 after 200 h and 0.91 after three weeks, a 400-cell chain at 1.00, and a 20 × 20 sheet with its tail quarter clamped falls to 0.53 at 200 h and 0.30 at three weeks, 0/20 rewritten. A 96 h clamp only delays it.

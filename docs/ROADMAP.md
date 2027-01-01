@@ -1,5 +1,12 @@
 # Roadmap (updated 2026-11-16, after phases 1–5)
 
+> **Updated 2027-01-01 (third pass).** Round 11 followed the rewritten patch for
+> 500 days: nothing holds a pattern, and the lifetime goes as the square of the
+> patch, about 8 d² hours, as the equations predict
+> ([PRIMARY_RESULTS_ROUND11.md](PRIMARY_RESULTS_ROUND11.md), audit A37). The
+> untreated gradient washes out too. A bistable single-cell term is now the one
+> change that would matter, and it has a figure to beat.
+>
 > **Updated 2027-01-01 (second pass).** Round 7 was merged from its branch with
 > its verdicts unchanged, and Round 10 re-tested its 2-D result: the rewrite
 > decays for a patch about 5 cells deep and holds at 10 or more, in a chain and

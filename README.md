@@ -15,11 +15,12 @@
 >   ([Round 9](docs/PRIMARY_RESULTS_ROUND9.md)).
 > - **Known disagreement with experiment.** Gap-junction block alone gives 0/20
 >   here and 25% two-headed worms in Durant et al. 2017.
-> - **What keeps it is geometry.** Left alone, a rewritten patch 5 cells deep
->   decays to h 0.53 in 200 h and 0.30 in three weeks; 10 cells or deeper holds.
->   A chain and a 20 × 20 sheet agree at matched depth, so the rewritten state is
->   a long-lived transient and not an attractor
->   ([Round 10](docs/PRIMARY_RESULTS_ROUND10.md)).
+> - **Nothing holds it.** A rewritten patch decays in about 8 × depth² hours
+>   (90 h at 5 cells, 719 h at 10, 5,081 h at 25), which is what the equations
+>   give for a target that diffuses at εg/γ + μ = 0.047 cells² per hour. Even the
+>   untreated head-to-tail gradient washes out, with a half-life of 800 h in a
+>   20 × 20 sheet. Every result here is about a transient
+>   ([Round 11](docs/PRIMARY_RESULTS_ROUND11.md)).
 > - The RS/GF(256) codec layer, by unit tests.
 >
 > **Round 7** (reliability-theory ageing model, the fit to human mortality, costly

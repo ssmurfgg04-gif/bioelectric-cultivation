@@ -36,7 +36,14 @@ Exploratory or diagnostic: exp473 (after the clamp ends), exp474 (P2R at equal d
 |---|---|---|
 | exp482_p14r_dimension.py | P14R the rewrite persists in a 2-D sheet | FAIL: sheet 0/20 at 200 h, chain 20/20 |
 
-Exploratory: exp483 (what makes it leak: not θ diffusion), exp484 (depth against dimension, chain and sheet side by side).
+Exploratory: exp483 (what makes it leak), exp484 (depth against dimension, chain and sheet side by side).
+
+## Round 11 (pre-registered in docs/PRIMARIES_ROUND11.md)
+| Script | Primary | Verdict |
+|---|---|---|
+| exp485_p14s_patch_lifetime.py | P14S every patch decays, lifetime as depth² | FAIL as frozen; the square law holds, the gates did not |
+
+Exploratory: exp486 (a patch covering most of the tissue), exp487 (the untreated pattern washes out too).
 
 ## Review diagnostics
 | Script | Purpose |
